@@ -14,8 +14,8 @@ describe("umamiAttributes", () => {
 
   it("sends events from the production host only, without the query or the # part", () => {
     expect(umamiAttributes({ prod: true, siteLive: "true" })).toEqual({
-      src: "https://umami.avelqor.com/script.js",
-      "data-website-id": "22cfb3b1-a92c-4bd9-bec2-c3bfc554e31a",
+      src: "https://cloud.umami.is/script.js",
+      "data-website-id": "78d80bd0-e0d2-4583-b5c7-6d1148d80e2f",
       "data-domains": "tools.avelqor.com",
       "data-exclude-search": "true",
       "data-exclude-hash": "true",

@@ -19,12 +19,15 @@ export const STUDIO_URL = "https://avelqor.com";
 export const ANALYTICS_TOKEN = "6570bc2c7d954a0caa914e5acfc95dad";
 
 /**
- * Umami, self-hosted at umami.avelqor.com: the tracker script, this site's website
- * ID and the only host that sends events. Public by design: they ship in the page.
+ * Umami Cloud: the tracker script, the origin the script posts events to (its `/api/send`
+ * endpoint, on a different origin from the script), this site's website ID and the only host
+ * that sends events. Public by design: they ship in the page. scripts/headers.ts allows the
+ * script origin in `script-src` and the send origin in `connect-src` on pages with the tag.
  */
 export const UMAMI = {
-  src: "https://umami.avelqor.com/script.js",
-  websiteId: "22cfb3b1-a92c-4bd9-bec2-c3bfc554e31a",
+  src: "https://cloud.umami.is/script.js",
+  sendOrigin: "https://gateway.umami.is",
+  websiteId: "78d80bd0-e0d2-4583-b5c7-6d1148d80e2f",
   host: "tools.avelqor.com",
 } as const;
 

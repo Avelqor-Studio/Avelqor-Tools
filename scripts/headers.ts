@@ -8,7 +8,9 @@
 // - `/*` carries the 404 page's policy, because Pages serves 404.html for any unmatched path; each
 //   other page detaches it (`! Content-Security-Policy`) and sets its own when its hashes differ.
 // - A page that loads the Umami script (production builds with SITE_LIVE=true) also
-//   allows its origin in `script-src` and `connect-src`; no other build mentions it.
+//   allows the script's origin in `script-src` and the origin it sends events to in
+//   `connect-src` (two different origins, each only in its own directive); no other page
+//   mentions either.
 // - A server-rendered `style` attribute fails the build: the policy has no
 //   `'unsafe-inline'` or `'unsafe-hashes'`, so the browser would drop it.
 // - `'wasm-unsafe-eval'` goes only to the built scripts that compile WebAssembly. Every
@@ -32,8 +34,12 @@ import { i18nConfig, type Locale, NOINDEX_PAGES } from "../src/i18n/config.ts";
 /** Cloudflare Web Analytics, added with the manual snippet. */
 const BEACON_SCRIPT = "https://static.cloudflareinsights.com";
 const BEACON_CONNECT = "https://cloudflareinsights.com";
-/** Umami: its script and its `/api/send` endpoint, only on pages that load it. */
-const UMAMI_ORIGIN = new URL(UMAMI.src).origin;
+/**
+ * Umami, only on pages that load it: the script's origin goes to `script-src`, the origin of its
+ * `/api/send` endpoint to `connect-src`.
+ */
+const UMAMI_SCRIPT = new URL(UMAMI.src).origin;
+const UMAMI_CONNECT = new URL(UMAMI.sendOrigin).origin;
 
 /** Cloudflare Pages limits for `_headers`: rules per file and characters per header line. */
 export const MAX_RULES = 100;
@@ -159,14 +165,15 @@ export function contentSecurityPolicy(
   { wasm = false }: { readonly wasm?: boolean } = {},
 ): string {
   const script = ["'self'", ...(wasm ? ["'wasm-unsafe-eval'"] : []), ...sources.scripts];
-  const umami = sources.umami ? [UMAMI_ORIGIN] : [];
+  const umamiScript = sources.umami ? [UMAMI_SCRIPT] : [];
+  const umamiConnect = sources.umami ? [UMAMI_CONNECT] : [];
   return [
     "default-src 'self'",
-    `script-src ${[...script, BEACON_SCRIPT, ...umami].join(" ")}`,
+    `script-src ${[...script, BEACON_SCRIPT, ...umamiScript].join(" ")}`,
     `style-src ${["'self'", ...sources.styles].join(" ")}`,
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    `connect-src ${["'self'", BEACON_CONNECT, ...umami].join(" ")}`,
+    `connect-src ${["'self'", BEACON_CONNECT, ...umamiConnect].join(" ")}`,
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

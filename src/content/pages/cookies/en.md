@@ -3,7 +3,7 @@ title: "Cookies"
 description: "Avelqor Tools sets no cookies. It stores one item in your browser, your theme choice, and counts page views without cookies. How to see and clear it."
 h1: "Cookies"
 summary: "The site sets no cookies. It stores one item in your browser, avelqor-theme, and only after you choose Light or Dark. Page views are counted without cookies."
-updated: 2026-11-23
+updated: 2026-12-05
 draft: false
 ---
 
@@ -21,7 +21,7 @@ This item is strictly necessary: it only remembers a choice you made, so the pag
 
 ## Analytics without cookies
 
-The site counts page views with Cloudflare Web Analytics and with Umami on a server we run. Neither script sets cookies or stores anything in your browser. Umami records page views without storing your IP address, and we see only aggregate totals. The [Privacy Policy](/privacy/) lists what each script reports.
+The site counts page views with Cloudflare Web Analytics and with Umami Cloud, an analytics service run by Umami Software, Inc. Neither script sets cookies or stores anything in your browser. Umami doesn't store your IP address in its analytics records, and we see only aggregate totals. The [Privacy Policy](/privacy/) lists what each script reports.
 
 ## What the tools don't store
 
@@ -29,7 +29,7 @@ The tools don't save your files or your inputs in browser storage. Some tools ke
 
 ## How we keep this page true
 
-An automated test opens a calculator page and the EXIF remover with Cloudflare's real analytics script, uses them and the theme choice, and then checks that the browser holds no cookie and nothing in storage besides `avelqor-theme`. It runs on every change to the site. Before adding Umami, we checked by hand that its script leaves no cookie and nothing in storage either. The automated test doesn't load it, because test builds leave it out.
+An automated test opens a calculator page and the EXIF remover with Cloudflare's real analytics script, uses them and the theme choice, and then checks that the browser holds no cookie and nothing in storage besides `avelqor-theme`. It runs on every change to the site. Before moving to Umami Cloud, we loaded its script in two browser engines and checked that, after it reported page views, it left no cookie and nothing in local storage, session storage or IndexedDB. The automated test doesn't load it, because test builds leave it out.
 
 ## How to clear it
 

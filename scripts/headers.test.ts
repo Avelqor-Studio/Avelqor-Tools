@@ -78,7 +78,7 @@ describe("inlineSources", () => {
   it("notes the Umami script by its exact URL, not by its origin", () => {
     const tag = (src: string) => `<script defer src="${src}" data-website-id="x"></script>`;
     expect(inlineSources(tag(UMAMI.src))).toMatchObject({ scripts: [], umami: true });
-    expect(inlineSources(tag("https://umami.avelqor.com/other.js")).umami).toBe(false);
+    expect(inlineSources(tag("https://cloud.umami.is/other.js")).umami).toBe(false);
   });
 
   it("skips data blocks and external scripts", () => {
@@ -135,15 +135,32 @@ describe("contentSecurityPolicy with Umami", () => {
   const directive = (policy: string, name: string) =>
     policy.split("; ").find((part) => part.startsWith(`${name} `));
 
-  it("allows its origin for the script and the events only on a page that loads it", () => {
+  it("allows the script and the event endpoint only on a page that loads it", () => {
     const policy = contentSecurityPolicy({ ...sources, umami: true });
     expect(directive(policy, "script-src")).toBe(
-      `script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com https://umami.avelqor.com`,
+      `script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com https://cloud.umami.is`,
     );
     expect(directive(policy, "connect-src")).toBe(
-      "connect-src 'self' https://cloudflareinsights.com https://umami.avelqor.com",
+      "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is",
     );
     expect(contentSecurityPolicy(sources)).not.toContain("umami");
+  });
+
+  it("gives script-src and connect-src each their own origin, never the other's", () => {
+    const scriptOrigin = new URL(UMAMI.src).origin;
+    const sendOrigin = new URL(UMAMI.sendOrigin).origin;
+    expect(scriptOrigin).not.toBe(sendOrigin);
+    const policy = contentSecurityPolicy({ ...sources, umami: true });
+    const script = directive(policy, "script-src")?.split(" ") ?? [];
+    const connect = directive(policy, "connect-src")?.split(" ") ?? [];
+    expect(script).toContain(scriptOrigin);
+    expect(script).not.toContain(sendOrigin);
+    expect(connect).toContain(sendOrigin);
+    expect(connect).not.toContain(scriptOrigin);
+    for (const part of policy.split("; ")) {
+      if (part.startsWith("script-src ") || part.startsWith("connect-src ")) continue;
+      expect(part, part).not.toContain("umami");
+    }
   });
 
   it("gives a page with the script its own rule when the 404 page has none", () => {
@@ -157,8 +174,12 @@ describe("contentSecurityPolicy with Umami", () => {
     );
     const map = rules(text);
     expect(value(map.get("/*"), "Content-Security-Policy")).not.toContain("umami");
-    expect(value(map.get("/"), "Content-Security-Policy")).toContain(
-      "connect-src 'self' https://cloudflareinsights.com https://umami.avelqor.com;",
+    const policy = value(map.get("/"), "Content-Security-Policy");
+    expect(policy).toContain(
+      `script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com https://cloud.umami.is;`,
+    );
+    expect(policy).toContain(
+      "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is;",
     );
   });
 });

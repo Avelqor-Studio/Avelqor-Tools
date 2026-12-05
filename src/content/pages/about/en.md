@@ -3,7 +3,7 @@ title: "About Avelqor Tools"
 description: "What Avelqor Tools is, how its tools process files and inputs in your browser, how examples are checked, how errors are corrected, and who publishes it."
 h1: "About Avelqor Tools"
 summary: "Avelqor Tools is a collection of free tools that run in your browser. Our code never uploads your files or inputs. The site is published and paid for by Suliaman İbrahim, from Türkiye."
-updated: 2026-11-23
+updated: 2026-12-05
 draft: false
 ---
 
@@ -17,7 +17,7 @@ There is no sign-up, watermark, usage limit or paywall.
 
 When you open a tool, your browser loads the page and the tool's code. The tool then runs in your browser. It reads your file or your inputs on your device and makes the result there. Our code never uploads your files or your inputs.
 
-The site counts page views with Cloudflare Web Analytics and with Umami on a server we run. Neither sets cookies, and neither receives your files or what you type into a tool. The [Privacy Policy](/privacy/) has the details.
+The site counts page views with Cloudflare Web Analytics and with Umami Cloud. Neither sets cookies, and neither receives your files or what you type into a tool. The [Privacy Policy](/privacy/) has the details.
 
 ## Editorial principles
 
