@@ -62,7 +62,7 @@ Cloudflare's script sets no cookies and stores nothing in your browser. An autom
 - **Why:** to see which pages are used, so we know what to fix and improve.
 - **Legal basis:** our legitimate interest in understanding how the site is used (GDPR Article 6(1)(f); KVKK Article 5(2)(f)).
 - **Recipient:** Umami Software, Inc., USA, which runs the Umami Cloud analytics service and processes this data for us under its [data processing agreement](https://umami.is/dpa). Umami uses other providers to run the service; its [subprocessor list](https://umami.is/subprocessors) names them.
-- **Retention:** Umami Cloud keeps the page views for 6 months, the data retention of its free plan, which we use. That period covers the analytics data itself; Umami deletes backups in its ordinary backup cycles. We look only at aggregate totals, such as page views per page and per country.
+- **Retention:** Umami Cloud keeps the page views for 6 months, the data retention of its Hobby plan, which we use. That period covers the production analytics data. Copies remaining in Umami's backups, archives or disaster-recovery systems are isolated from ordinary use and deleted in its ordinary backup cycles, unless the law requires them to be kept longer. We look only at aggregate totals, such as page views per page and per country.
 
 The Umami script sets no cookies and stores nothing in your browser either. It sends page views only from tools.avelqor.com, never from test or preview copies of the site. If a content blocker stops it, every tool works the same.
 
