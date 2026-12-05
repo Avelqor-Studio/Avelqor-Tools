@@ -1,0 +1,45 @@
+---
+// The author's articles on Who built this: published articles in the
+// page's locale, newest first, as cards. The caller leaves it out when there are none.
+import type { CollectionEntry } from "astro:content";
+import { type Locale, t } from "../../i18n";
+import { summarize } from "../../lib/blog";
+import ArticleCard from "./ArticleCard.astro";
+
+interface Props {
+  articles: readonly CollectionEntry<"articles">[];
+  locale: Locale;
+}
+
+const { articles, locale } = Astro.props;
+const summaries = articles.map((entry) =>
+  summarize(entry.id.split("/")[0] ?? entry.id, entry.data, entry.body ?? "", locale),
+);
+---
+
+<section class="articles" aria-labelledby="author-articles">
+  <h2 id="author-articles">{t("author.articles", {}, locale)}</h2>
+  <div class="grid">
+    {summaries.map((article) => (
+      <ArticleCard {article} {locale} />
+    ))}
+  </div>
+</section>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .articles {
+      display: grid;
+      gap: var(--space-4);
+      margin-block-start: var(--space-8);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      gap: var(--space-4);
+    }
+  }
+</style>

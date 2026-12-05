@@ -1,0 +1,11 @@
+---
+// English tool pages and hub pages at /<slug>/, all from the registry
+// (see _site-paths.ts). With no live tool nothing is built here.
+import type { GetStaticPaths } from "astro";
+import SitePage from "./_SitePage.astro";
+import { sitePaths } from "./_site-paths";
+
+export const getStaticPaths = (() => sitePaths("en")) satisfies GetStaticPaths;
+---
+
+<SitePage {...Astro.props} />

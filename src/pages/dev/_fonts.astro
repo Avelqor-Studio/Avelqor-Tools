@@ -1,0 +1,78 @@
+---
+// Dev-only font fixture at /dev/fonts/ (injected by astro.config.mjs under `astro dev` only) for
+// tests/e2e/dev-fonts.spec.ts. Kept small and fixed: the CLS check measures the fallback swap on
+// these samples alone, so the growing design preview cannot change its result.
+import { latinFontUrl } from "../../config/fonts";
+import "../../styles/index.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Font samples (dev fixture)</title>
+    <link rel="preload" href={latinFontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main class="fixture">
+      <h1>Font samples</h1>
+      <p data-testid="name-body">Suliaman İbrahim</p>
+      <p class="name-heading" data-testid="name-heading">
+        Suliaman İbrahim
+      </p>
+      <p class="sample">
+        Body text sample for the fallback swap. Pack my box with five dozen liquor jugs, then sphinx
+        of black quartz, judge my vow. Amazingly few discotheques provide jukeboxes. The five boxing
+        wizards jump quickly, and how vexingly quick daft zebras jump. Jackdaws love my big sphinx
+        of quartz while a wizard's job is to vex chumps quickly in fog.
+      </p>
+      <p data-testid="turkish">Çığ, şiş, İğne, Ödül, Ünlü, IĞDIR, ŞİŞLİ</p>
+      <!-- Text below the samples fills the viewport, so a metric mismatch moves it measurably. -->
+      <h2>Bold heading after the samples</h2>
+      <p class="sample">
+        Files stay on your device: nothing is uploaded, and every tool works offline once the page
+        has loaded. Convert HEIC photos to JPG, resize images, remove EXIF data or build a QR code
+        for a WiFi network or a contact card, then download the result.
+      </p>
+      <p class="sample">
+        Interest compounds monthly, quarterly or yearly; the table shows each year's deposits,
+        interest and balance, and the chart redraws as you type. Change the rate, the term or the
+        starting amount and compare the outcomes side by side.
+      </p>
+      <p class="sample small">
+        Small print at 14px: figures are estimates, rounded to the nearest cent, and assume a fixed
+        rate for the whole term.
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .fixture {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      padding: var(--space-8) var(--space-4);
+    }
+
+    .sample {
+      max-inline-size: 40rem;
+    }
+
+    .small {
+      font-size: var(--font-size-sm);
+    }
+
+    .name-heading {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+</style>

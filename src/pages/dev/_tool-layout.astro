@@ -1,0 +1,38 @@
+---
+// Dev-only ToolLayout fixture at /dev/tool-layout/ (injected by astro.config.mjs under `astro dev`
+// only): the demo tool with every named slot filled, so tests/e2e/dev-tool-layout.spec.ts can
+// check the section order. Next step, ad, worked example, FAQ and related tools are the real
+// components (demo registry, copy filled by resolveToolData); AdSlot is forced on with `enabled`,
+// as it renders with ADS_ENABLED=true. Never built, never in a sitemap.
+import AdSlot from "../../components/layout/AdSlot.astro";
+import Faq from "../../components/layout/Faq.astro";
+import NextStepCard from "../../components/layout/NextStepCard.astro";
+import RelatedTools from "../../components/layout/RelatedTools.astro";
+import ToolLayout from "../../components/layout/ToolLayout.astro";
+import WorkedExample from "../../components/layout/WorkedExample.astro";
+import { demoData, demoRegistry, demoSummaries, demoTool } from "./_tool-layout-demo";
+import ToolLayoutDemo from "./_ToolLayoutDemo.svelte";
+
+const links = {
+  tool: demoTool,
+  summaries: demoSummaries,
+  registry: demoRegistry,
+  locale: "en",
+} as const;
+---
+
+<ToolLayout tool={demoTool} data={demoData}>
+  <ToolLayoutDemo client:load />
+  <NextStepCard slot="next-step" {...links} />
+  <AdSlot slot="ad" locale="en" enabled />
+  <Fragment slot="how-it-works">
+    <h2>How it works</h2>
+    <p>
+      The tool multiplies the amount by two. In a real tool page this section is the Markdown body
+      of the content file, with the method, the formula and its limits.
+    </p>
+  </Fragment>
+  <WorkedExample slot="worked-example" rows={demoData.workedExample} locale="en" />
+  <Faq slot="faq" items={demoData.faq} locale="en" />
+  <RelatedTools slot="related" {...links} />
+</ToolLayout>

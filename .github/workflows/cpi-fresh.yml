@@ -1,0 +1,36 @@
+name: cpi-fresh
+
+# Once a day, fail when the CPI dataset (src/data/cpi/cpi.json) is stale (`pnpm check:cpi-fresh`).
+# Runs on main only and never on a PR, so a stale dataset doesn't block unrelated work; on PRs the
+# same test only warns. The fix is a CPI refresh (`pnpm data:cpi`).
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpi-fresh:
+    if: github.ref == 'refs/heads/main'
+    # ubuntu-24.04, not ubuntu-latest: the latter is Ubuntu 26.04, untested with Playwright 1.64.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: CPI dataset freshness
+        env:
+          CPI_FRESHNESS: hard
+        run: pnpm check:cpi-fresh

@@ -1,0 +1,28 @@
+# National Tax Agency (Japan): Consumption Tax, "Basic knowledge", No.10 Consumption Tax rate.
+url: https://www.nta.go.jp/english/taxes/consumption_tax/01.htm
+method: page
+keep: ^No.10 Consumption Tax rate
+keep: ^The Consumption Tax rate is as follows
+keep: ^Classification \| Applicable period
+keep: ^Until September 30,2019 \|
+keep: ^Standard tax rate \| Reduced tax rate
+keep: ^(National|Local) Consumption Tax rate \|
+keep: ^Total \|
+keep: ^\[Items subject to the reduced tax rate\]
+keep: (Food and drink excluding alcoholic drink|Newspapers issued twice a week)
+retrieved: 2026-11-30
+final-url: https://www.nta.go.jp/english/taxes/consumption_tax/01.htm
+sha256: 44f76370c3ecea474493af0ac718cdc4efa7a5f34b777558dd0521ebf01fa819
+bytes: 23604
+---
+No.10 Consumption Tax rate
+The Consumption Tax rate is as follows.
+Classification | Applicable period |
+Until September 30,2019 | From October 1,2019 |
+Standard tax rate | Reduced tax rate |
+National Consumption Tax rate | 6.3％ | 7.8％ | 6.24％ |
+Local Consumption Tax rate | 1.7％ (17/63 of the amount of National Consumption Tax) | 2.2％ (22/78 of the amount of National Consumption Tax) | 1.76％ (22/78 of the amount of National Consumption Tax) |
+Total | 8.0％ | 10.0％ | 8.0％ |
+[Items subject to the reduced tax rate]
+（1） Food and drink excluding alcoholic drink and dining out
+（2） Newspapers issued twice a week or more (restricted to those by subscription)

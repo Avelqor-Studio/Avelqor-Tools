@@ -1,0 +1,12 @@
+---
+// Umami analytics: renders nothing unless this is a production build with
+// SITE_LIVE=true. See umami-tag.ts.
+import { umamiAttributes } from "./umami-tag";
+
+const attributes = umamiAttributes({
+  prod: import.meta.env.PROD,
+  siteLive: process.env["SITE_LIVE"],
+});
+---
+
+{attributes && <script is:inline defer {...attributes} />}

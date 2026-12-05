@@ -1,0 +1,36 @@
+---
+// TypographicCover: an article cover made of type only, the tag set large
+// on the quiet tint. No stock photos, people, gradients or category colors. Decorative: the card
+// repeats the tag as text, so the cover is hidden from assistive technology.
+interface Props {
+  tag: string;
+}
+
+const { tag } = Astro.props;
+---
+
+<div class="cover" aria-hidden="true">
+  <span>{tag}</span>
+</div>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .cover {
+      display: flex;
+      align-items: flex-end;
+      min-block-size: 8.5rem;
+      padding: var(--space-4);
+      border-block-end: 1px solid var(--hairline);
+      background-color: var(--tint);
+    }
+
+    span {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      line-height: 1;
+      color: var(--muted);
+    }
+  }
+</style>

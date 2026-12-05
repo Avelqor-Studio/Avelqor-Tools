@@ -1,0 +1,13 @@
+// Pure logic for __ID__: no DOM and no I/O, so it runs in tests, the island and workers.
+
+export interface Input {
+  readonly value: number;
+}
+
+export interface Result {
+  readonly value: number;
+}
+
+export function compute(input: Input): Result {
+  return { value: input.value };
+}

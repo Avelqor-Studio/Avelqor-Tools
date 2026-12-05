@@ -1,0 +1,10 @@
+# Manitoba Finance, Taxation Division: "Retail Sales Tax".
+url: https://www.gov.mb.ca/finance/taxation/taxes/retail.html
+method: page
+keep: ^The general sales tax rate is
+retrieved: 2026-11-30
+final-url: https://www.gov.mb.ca/finance/taxation/taxes/retail.html
+sha256: b27a7f256de583f776ee00dc81c8ab53e14202475586c1a97d51462e023e857f
+bytes: 15223
+---
+The general sales tax rate is 7%.

@@ -1,0 +1,130 @@
+---
+// The 404 page body, shared by every locale: a sentence, a search form
+// that goes to the tools directory (works without JavaScript), and links to All tools and Home.
+// No ads, no JSON-LD.
+import { type Locale, t } from "../../i18n";
+import { sectionPath, type SiteContext } from "../../lib/site";
+import { loadSiteContext } from "../../lib/site/load";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+  site?: SiteContext;
+}
+
+const { locale } = Astro.props;
+const site = Astro.props.site ?? (await loadSiteContext(locale));
+const directory = site.directory && site.catalog.length > 0 ? sectionPath("tools", locale) : null;
+---
+
+<BaseLayout
+  title={t("notFound.title", {}, locale)}
+  description={t("notFound.description", {}, locale)}
+  {locale}
+  {site}
+  indexable={false}
+>
+  <div class="not-found">
+    <h1>{t("notFound.h1", {}, locale)}</h1>
+    <p class="lead">{t("notFound.text", {}, locale)}</p>
+    {directory && (
+      <form role="search" class="search" action={directory} method="get">
+        <label for="not-found-search">{t("search.label", {}, locale)}</label>
+        <div class="row">
+          <input id="not-found-search" type="search" name="q" autocomplete="off" />
+          <button type="submit">{t("search.submit", {}, locale)}</button>
+        </div>
+      </form>
+    )}
+    <ul role="list" class="links">
+      {directory && (
+        <li>
+          <a href={directory}>{t("notFound.allTools", {}, locale)}</a>
+        </li>
+      )}
+      <li>
+        <a href={sectionPath("", locale)}>{t("notFound.home", {}, locale)}</a>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .not-found {
+      display: grid;
+      gap: var(--space-6);
+      max-inline-size: 36rem;
+      padding-block: var(--space-8);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+
+    .lead {
+      font-size: var(--font-size-lg);
+      color: var(--muted);
+    }
+
+    .search {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    label {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .row {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    /* The field takes the space the button leaves. Without a zero minimum, its built-in width
+       (about 20 characters) kept the row wider than 320 px screens (WCAG 1.4.10). */
+    input {
+      flex: 1;
+      inline-size: 100%;
+      min-inline-size: 0;
+      min-block-size: 48px;
+      padding-inline: var(--space-3);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: var(--surface);
+      font: inherit;
+    }
+
+    input:focus-visible {
+      border-color: var(--focus);
+    }
+
+    /* Secondary button. */
+    button {
+      min-block-size: 48px;
+      padding-inline: var(--space-4);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: transparent;
+      font: inherit;
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--tint);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      padding: 0;
+      list-style: none;
+    }
+  }
+</style>

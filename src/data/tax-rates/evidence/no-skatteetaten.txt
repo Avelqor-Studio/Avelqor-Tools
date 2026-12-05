@@ -1,0 +1,13 @@
+# Skatteetaten (Norwegian Tax Administration): "Value added tax" rates.
+url: https://www.skatteetaten.no/en/rates/value-added-tax/
+method: page
+keep: ^(Normal rate|Foodstuffs|Water and wastewater services|Passenger transport, cinema tickets, letting of rooms\*) \|
+retrieved: 2026-11-30
+final-url: https://www.skatteetaten.no/en/rates/value-added-tax/
+sha256: 314e9e4030488b14c8f613d806a6c3c786ef100bbe73d7d2e1948c4aa14e3f41
+bytes: 73918
+---
+Normal rate | 25 % |
+Foodstuffs | 15 % |
+Water and wastewater services | 15 % |
+Passenger transport, cinema tickets, letting of rooms* | 12 % |

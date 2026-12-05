@@ -1,0 +1,70 @@
+---
+// ArticleMeta: the author (linking Who built this once it is published), Published and
+// Updated as <time>, and the reading time, in Western digits. The name comes from AUTHOR,
+// in Latin script on every locale and bidi-isolated. No reviewer row: there is no reviewer.
+import { AUTHOR } from "../../config/site";
+import { contentFormatters, type Locale, t, tParts } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  published: Date;
+  updated: Date;
+  readingMinutes: number;
+  /** Who built this, when published in this locale; else the name is plain text. */
+  authorHref: string | null;
+}
+
+const { locale, published, updated, readingMinutes, authorHref } = Astro.props;
+const format = contentFormatters(locale);
+const date = format.date({ dateStyle: "medium", timeZone: "UTC" });
+const iso = (value: Date) => value.toISOString().slice(0, 10);
+const dated = (key: "article.published" | "article.updated", value: Date) =>
+  tParts(key, locale).map((part) =>
+    "text" in part ? { text: part.text } : { time: iso(value), label: date.format(value) },
+  );
+---
+
+<div class="article-meta">
+  {authorHref ? (
+    <a class="author" href={authorHref}>
+      <bdi>{AUTHOR}</bdi>
+    </a>
+  ) : (
+    <span class="author">
+      <bdi>{AUTHOR}</bdi>
+    </span>
+  )}
+  <span>
+    {dated("article.published", published).map((part) =>
+      "text" in part ? part.text : <time datetime={part.time}>{part.label}</time>,
+    )}
+  </span>
+  <span>
+    {dated("article.updated", updated).map((part) =>
+      "text" in part ? part.text : <time datetime={part.time}>{part.label}</time>,
+    )}
+  </span>
+  <span>
+    {t("article.readingTime", { minutes: format.number().format(readingMinutes) }, locale)}
+  </span>
+</div>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-4);
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    .author {
+      font-weight: var(--font-weight-semibold);
+      color: var(--ink);
+    }
+  }
+</style>

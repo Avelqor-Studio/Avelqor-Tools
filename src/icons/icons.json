@@ -1,0 +1,191 @@
+{
+ "finance": {
+  "bytes": 364,
+  "prims": 3,
+  "dot": true,
+  "corner": true,
+  "mirrorInRtl": false
+ },
+ "education": {
+  "bytes": 325,
+  "prims": 3,
+  "dot": false,
+  "corner": true,
+  "mirrorInRtl": false
+ },
+ "image": {
+  "bytes": 350,
+  "prims": 3,
+  "dot": false,
+  "corner": true,
+  "mirrorInRtl": false
+ },
+ "qr": {
+  "bytes": 470,
+  "prims": 5,
+  "dot": true,
+  "corner": true,
+  "mirrorInRtl": false
+ },
+ "exif-remove": {
+  "bytes": 411,
+  "prims": 4,
+  "dot": true,
+  "corner": true,
+  "mirrorInRtl": false
+ },
+ "percent": {
+  "bytes": 260,
+  "prims": 3,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "calendar": {
+  "bytes": 313,
+  "prims": 3,
+  "dot": true,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "calculator": {
+  "bytes": 314,
+  "prims": 3,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "menu": {
+  "bytes": 201,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "chevron-down": {
+  "bytes": 192,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "chevron-forward": {
+  "bytes": 192,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": true
+ },
+ "arrow-forward": {
+  "bytes": 203,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": true
+ },
+ "close": {
+  "bytes": 198,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "theme-light": {
+  "bytes": 304,
+  "prims": 2,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "theme-dark": {
+  "bytes": 223,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "theme-system": {
+  "bytes": 278,
+  "prims": 3,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "language": {
+  "bytes": 289,
+  "prims": 3,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "copy": {
+  "bytes": 314,
+  "prims": 2,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "download": {
+  "bytes": 283,
+  "prims": 2,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "upload": {
+  "bytes": 282,
+  "prims": 2,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "check": {
+  "bytes": 200,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "alert": {
+  "bytes": 322,
+  "prims": 3,
+  "dot": true,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "info": {
+  "bytes": 274,
+  "prims": 3,
+  "dot": true,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "loader": {
+  "bytes": 197,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "plus": {
+  "bytes": 194,
+  "prims": 1,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "apps": {
+  "bytes": 427,
+  "prims": 5,
+  "dot": true,
+  "corner": false,
+  "mirrorInRtl": false
+ },
+ "external-link": {
+  "bytes": 308,
+  "prims": 2,
+  "dot": false,
+  "corner": false,
+  "mirrorInRtl": false
+ }
+}

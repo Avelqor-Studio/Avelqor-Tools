@@ -1,0 +1,244 @@
+/*
+ * Design tokens: colors (design direction v2, with the status colors), scales, spacing, radius
+ * and motion.
+ * The only file allowed to hold raw color values; components use these tokens only.
+ * Every color is declared in the light :root and again in both dark blocks (no light value leaks
+ * into dark mode). The two dark blocks hold identical values; contrast pairs for both schemes and
+ * that equality are enforced by tokens.test.ts.
+ */
+@layer tokens {
+  :root {
+    --avelqor-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Surfaces. --surface is the solid card and field color; in dark mode it is the bottom of
+       the card gradient and --surface-top its top. --card-gradient is the
+       only gradient: flat in light mode, where both stops are white. Cards set
+       background-color: var(--surface) under background-image: var(--card-gradient), so forced
+       colors (which drop gradients) keep a solid fill. --tint: hover and quiet fills. */
+    --paper: #f3f5f4;
+    --surface: #ffffff;
+    --surface-top: #ffffff;
+    --card-gradient: linear-gradient(to bottom, var(--surface-top), var(--surface));
+    --tint: #eceeee;
+
+    /* Text */
+    --ink: #0b1c26;
+    --muted: #4f5e66;
+
+    /* Lines. --hairline is decorative (separators), never an input border. */
+    --hairline: #dce3e3;
+    /* At least 3:1 on every surface. P2's #7d8b91 darkened one step per channel to reach 3:1
+       on --tint. */
+    --border-input: #7c8a90;
+
+    /* Accent: the petrol primary-button fill and its hover, text in --on-accent, and nothing
+       else. Links, focus, selection, results and charts are neutral. */
+    --accent: #0d5c6e;
+    --accent-hover: #0a4a59;
+    --on-accent: #ffffff;
+    --focus: var(--ink);
+
+    /* Selected chip, tab or segment, and selected text: inverted. */
+    --selected: var(--ink);
+    --on-selected: #ffffff;
+
+    /* Chart series (note for 027): a neutral base and the text color for the
+       result part. Aliases, so each follows its target into dark mode. At least 3:1 against the
+       card. */
+    --chart-neutral: var(--border-input);
+    --chart-result: var(--ink);
+
+    /* Status (text, icons, field-error borders) */
+    --danger: #b3261e;
+    --success: #2e7d1f;
+    --warning: #8a4b00;
+
+    /* Category colors: only on category and tool icons (--cat-<id>-icon)
+       and their plates (--cat-<id>-bg). Never on chips, filters, borders, text, links, buttons,
+       focus or section backgrounds; a name and an icon always come with the color. Components
+       read them through categoryColor() in src/tools/registry.ts. */
+    --cat-finance-icon: #2b6a47;
+    --cat-finance-bg: #e1f0e6;
+    --cat-business-icon: #2e5496;
+    --cat-business-bg: #e2e9f7;
+    --cat-image-icon: #983452;
+    --cat-image-bg: #f7e4ea;
+    --cat-qr-icon: #55595d;
+    --cat-qr-bg: #e9eaeb;
+    --cat-developer-icon: #6e3f9a;
+    --cat-developer-bg: #efe5f7;
+    --cat-text-icon: #6a5a10;
+    --cat-text-bg: #f2edd6;
+
+    /* Focus ring (at least 2px, at least 3:1 against the background it sits on) */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    /* Spacing: 4, 8, 12, 16, 24, 32, 48, 64 */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Typography: body 16px minimum, weights 400-800 only */
+    /* Avelqor Sans (Latin) first, then Avelqor Arabic (Arabic only, by unicode-range), then the
+       metric-matched fallbacks from fonts.css (Windows, Android, and Linux for Arabic), then
+       the system stack */
+    --font-sans:
+      "Avelqor Sans", "Avelqor Arabic", "Avelqor Sans Fallback", "Avelqor Sans Fallback Roboto",
+      "Avelqor Arabic Fallback", "Avelqor Arabic Fallback Arial", "Avelqor Arabic Fallback Noto",
+      "Avelqor Arabic Fallback DejaVu", "Avelqor Arabic Fallback FreeSerif", var(--avelqor-font);
+    /*
+     * System fonts only, no download. ui-monospace resolves only in Safari (SF Mono); other
+     * browsers ignore it and take the next name. Cascadia Mono, not Cascadia Code: Code turns
+     * != and -> into ligatures, so copied codes would not look like what is typed. x-height
+     * matched Inter within about 6% (Cascadia equal, Consolas 5% smaller), so no
+     * font-size-adjust.
+     */
+    --font-mono:
+      ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-display: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);
+    --line-height-body: 1.5;
+    --line-height-heading: 1.2;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /*
+     * Layout and prose. Prose: 18 px at 68ch, Arabic 19 px at
+     * 60ch; line height 1.65 and h2/h3 at 2xl/xl are the design values, applied in the article
+     * and text-page templates. Arabic body and heading line heights 1.7: the first value whose
+     * glyph ink stays inside the line box on the shipped Avelqor Arabic files (the pixel
+     * fixtures in scripts/fonts). Still provisional and unchanged in rendering: container, gutter
+     * and header height, the --z-* levels and the ad heights. Earlier
+     * design values: --line-height-body-ar 1.6, --line-height-heading-ar 1.4; --gutter
+     * var(--space-4) below 36rem, var(--space-6) above; --header-h 56px / 64px; --z-header 100,
+     * --z-popover 200, --z-cmp 300; --ad-h-mobile 280px, --ad-h-desktop 250px.
+     * Arabic text keeps letter-spacing 0, with no forced italic and no text-transform.
+     */
+    --measure-prose: 68ch;
+    --measure-prose-ar: 60ch;
+    --font-size-prose: var(--font-size-lg); /* 18px */
+    --font-size-prose-ar: 1.1875rem; /* 19px */
+    --line-height-prose: 1.65;
+    --line-height-body-ar: 1.7;
+    --line-height-heading-ar: 1.7;
+    --font-size-prose-h2: var(--font-size-2xl);
+    --font-size-prose-h3: var(--font-size-xl);
+    --container-max: 72rem; /* BaseLayout and Header width */
+    --gutter: var(--space-4);
+    --header-h: var(--space-16); /* the sticky header's bar height, fixed */
+
+    /* Provisional stacking order, lowest first: a control raised over its neighbors (the
+       focused segment), menus, the sticky header over the page and its menus, the
+       skip link over everything. */
+    --z-raised: 1;
+    --z-menu: 10;
+    --z-header: 20;
+    --z-skip-link: 100;
+
+    /* Provisional ad heights in pixels, today's AdSlot boxes: 300×250 below 728px of
+       slot width, 728×90 from there. Ads stay disabled. */
+    --ad-h-rectangle: 250px;
+    --ad-h-leaderboard: 90px;
+
+    /* Radius: controls (buttons, inputs, chips) and panels (cards, panels). No shadows except
+       popovers and menus. */
+    --r-control: 4px;
+    --r-panel: 6px;
+    /* The only shadow: menus and popovers. */
+    --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.16);
+
+    /* Motion: opacity and transform only */
+    --dur-1: 120ms;
+    --dur-2: 180ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /*
+   * Dark: the OS setting unless the page asks for light, and an explicit dark choice
+   * under either OS setting. data-theme on <html> is "light", "dark" or absent (System). Both
+   * blocks hold the same declarations; tokens.test.ts fails if they differ.
+   */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #000000;
+      --surface: #0b0b0b;
+      --surface-top: #161616;
+      --tint: #1c1c1c;
+      --ink: #ededed;
+      --muted: #a1a1a1;
+      --hairline: #262626;
+      --border-input: #6e6e6e;
+      --accent: #16788c;
+      --accent-hover: #137185;
+      --on-accent: #ffffff;
+      --on-selected: #000000;
+      --danger: #ff8a80;
+      --success: #9ad37c;
+      --warning: #f2b84b;
+      --cat-finance-icon: #6cbf94;
+      --cat-finance-bg: #163227;
+      --cat-business-icon: #96b5f0;
+      --cat-business-bg: #1c2a45;
+      --cat-image-icon: #f09cb4;
+      --cat-image-bg: #3a1f2a;
+      --cat-qr-icon: #bfc2c5;
+      --cat-qr-bg: #272b2e;
+      --cat-developer-icon: #cfa6ee;
+      --cat-developer-bg: #2e2340;
+      --cat-text-icon: #d9cf7c;
+      --cat-text-bg: #2b2915;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #000000;
+    --surface: #0b0b0b;
+    --surface-top: #161616;
+    --tint: #1c1c1c;
+    --ink: #ededed;
+    --muted: #a1a1a1;
+    --hairline: #262626;
+    --border-input: #6e6e6e;
+    --accent: #16788c;
+    --accent-hover: #137185;
+    --on-accent: #ffffff;
+    --on-selected: #000000;
+    --danger: #ff8a80;
+    --success: #9ad37c;
+    --warning: #f2b84b;
+    --cat-finance-icon: #6cbf94;
+    --cat-finance-bg: #163227;
+    --cat-business-icon: #96b5f0;
+    --cat-business-bg: #1c2a45;
+    --cat-image-icon: #f09cb4;
+    --cat-image-bg: #3a1f2a;
+    --cat-qr-icon: #bfc2c5;
+    --cat-qr-bg: #272b2e;
+    --cat-developer-icon: #cfa6ee;
+    --cat-developer-bg: #2e2340;
+    --cat-text-icon: #d9cf7c;
+    --cat-text-bg: #2b2915;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-1: 0ms;
+      --dur-2: 0ms;
+    }
+  }
+}

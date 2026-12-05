@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="https://example.com/fixture/style.css" type="text/css"?>
+<!-- Converter fixture: references external resources; the converter must fetch none of them. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+  <style>
+    @import url("https://example.com/fixture/import.css");
+    @font-face { font-family: Remote; src: url("https://example.com/fixture/font.woff2"); }
+    text { font-family: Remote, sans-serif; }
+  </style>
+  <rect width="64" height="64" fill="#107080"/>
+  <image href="https://example.com/fixture/photo.png" x="0" y="0" width="32" height="32"/>
+  <image xlink:href="https://example.com/fixture/photo-legacy.png" x="32" y="32" width="32" height="32"/>
+  <use href="https://example.com/fixture/sprite.svg#shape"/>
+  <rect width="64" height="64" fill="url(https://example.com/fixture/pattern.svg#p)" opacity="0.5"/>
+</svg>

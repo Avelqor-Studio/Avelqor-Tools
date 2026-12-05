@@ -1,0 +1,113 @@
+---
+// Prose: long-form text from Markdown, for articles and the text pages. 18 px at 68ch,
+// Arabic 19 px at 60ch, with the prose tokens. Headings keep their ids for
+// the table of contents. Links are the text color, underlined. No client JS.
+interface Props {
+  /** Text pages use the body size; articles use the prose size. */
+  size?: "prose" | "body";
+}
+
+const { size = "prose" } = Astro.props;
+---
+
+<div class:list={["prose", size]}>
+  <slot />
+</div>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .prose {
+      max-inline-size: var(--measure-prose);
+      line-height: var(--line-height-prose);
+    }
+
+    .prose.prose {
+      font-size: var(--font-size-prose);
+    }
+
+    .prose.body {
+      font-size: var(--font-size-md);
+    }
+
+    :global(:lang(ar)) .prose {
+      max-inline-size: var(--measure-prose-ar);
+      line-height: var(--line-height-body-ar);
+    }
+
+    :global(:lang(ar)) .prose.prose {
+      font-size: var(--font-size-prose-ar);
+    }
+
+    .prose > :global(* + *) {
+      margin-block-start: 1em;
+    }
+
+    .prose :global(h2) {
+      margin-block-start: 2em;
+      font-size: var(--font-size-prose-h2);
+      font-weight: var(--font-weight-bold);
+      scroll-margin-block-start: var(--space-4);
+    }
+
+    .prose :global(h3) {
+      margin-block-start: 1.5em;
+      font-size: var(--font-size-prose-h3);
+      font-weight: var(--font-weight-bold);
+      scroll-margin-block-start: var(--space-4);
+    }
+
+    :global(:lang(ar)) .prose :global(:is(h2, h3)) {
+      line-height: var(--line-height-heading-ar);
+    }
+
+    .prose :global(h2 + *),
+    .prose :global(h3 + *) {
+      margin-block-start: 0.5em;
+    }
+
+    .prose :global(:is(ul, ol)) {
+      padding-inline-start: 1.25em;
+    }
+
+    .prose :global(li + li) {
+      margin-block-start: 0.35em;
+    }
+
+    .prose :global(table) {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: var(--font-size-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cells wrap so a wide table (Cookies) never scrolls sideways at 320 px (WCAG 1.4.10),
+       as the tool pages' tables do. */
+    .prose :global(:is(th, td)) {
+      padding: var(--space-2);
+      border-block-end: 1px solid var(--hairline);
+      text-align: start;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .prose :global(th) {
+      font-weight: var(--font-weight-semibold);
+      color: var(--muted);
+    }
+
+    .prose :global(code) {
+      padding-inline: 0.2em;
+      border-radius: var(--r-control);
+      background-color: var(--tint);
+      font-size: 0.9em;
+    }
+
+    .prose :global(blockquote) {
+      padding-inline-start: var(--space-4);
+      border-inline-start: 2px solid var(--hairline);
+      color: var(--muted);
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+// The Arabic tools directory, /ar/tools/. Built only under the conditions in
+// src/pages/_directory-paths.ts.
+import DirectoryPage from "../../../components/directory/DirectoryPage.astro";
+import { directoryPaths } from "../../_directory-paths";
+
+export const getStaticPaths = () => directoryPaths("ar");
+
+const { site, locale, paths } = Astro.props;
+---
+
+<DirectoryPage {locale} {site} {paths} />

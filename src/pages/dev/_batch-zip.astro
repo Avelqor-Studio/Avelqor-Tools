@@ -1,0 +1,34 @@
+---
+// Dev-only batch and ZIP demo at /dev/batch-zip/ (injected by astro.config.mjs under `astro dev`
+// only). The meta CSP enforces `worker-src 'self'` so a blob: Worker, such as
+// fflate's async API would start, fails here as it does under the enforced header policy.
+// tests/e2e/dev-batch-zip.spec.ts runs the batch, cancel, ZIP and CSP checks. Never built.
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+import BatchZipDemo from "./_BatchZipDemo.svelte";
+---
+
+<BaseLayout
+  title="Batch and ZIP (preview)"
+  description="Worker protocol, batch runner and ZIP demo for development."
+>
+  <Fragment slot="head">
+    <meta http-equiv="Content-Security-Policy" content="worker-src 'self'" />
+    <meta name="robots" content="noindex" />
+  </Fragment>
+  <div class="page">
+    <h1>Batch and ZIP (preview)</h1>
+    <BatchZipDemo client:load />
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .page {
+      max-inline-size: 48rem;
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-4);
+    }
+  }
+</style>

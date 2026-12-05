@@ -1,0 +1,58 @@
+---
+// Byline: "By Suliaman İbrahim · Updated <date>", the name linking to Who built
+// this where it is published (authorLink: the page locale's, else the English page with
+// hreflang). The name comes from AUTHOR and is never case-converted.
+import { AUTHOR } from "../../config/site";
+import { contentFormatters, type Locale, tParts } from "../../i18n";
+import type { PageLink } from "../../lib/site";
+
+interface Props {
+  updated: Date;
+  locale: Locale;
+  /** The author page link (authorLink); the name is plain text without one. */
+  author: Omit<PageLink, "label"> | null;
+}
+
+const { updated, locale, author } = Astro.props;
+// `updated` is a calendar date (midnight UTC), so it is formatted in UTC.
+const datetime = updated.toISOString().slice(0, 10);
+const date = contentFormatters(locale).date({ dateStyle: "long", timeZone: "UTC" }).format(updated);
+
+const parts = tParts("byline.text", locale).map((part) => {
+  if ("text" in part || part.param === "author" || part.param === "date") return part;
+  throw new Error(`byline.text: unknown param "${part.param}"`);
+});
+---
+
+<footer class="byline">
+  <p>
+    {parts.map((part) =>
+      "text" in part ? (
+        part.text
+      ) : part.param === "author" ? (
+        author ? (
+          <a href={author.href} hreflang={author.hreflang} rel="author">
+            {AUTHOR}
+          </a>
+        ) : (
+          AUTHOR
+        )
+      ) : (
+        <time datetime={datetime}>{date}</time>
+      ),
+    )}
+  </p>
+</footer>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .byline {
+      padding-block-start: var(--space-4);
+      border-block-start: 1px solid var(--hairline);
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

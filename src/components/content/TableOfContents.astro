@@ -1,0 +1,135 @@
+---
+// Table of contents: the page's h2 headings as links to their ids, in one of two
+// forms. The layout renders both and shows one by width, like the article and
+// text-page templates do:
+// - `inline` (below 1100 px): a bordered details disclosure under the summary; it starts open and
+//   the reader may close it.
+// - `side` (from 1100 px): a plain list in the layout's own side column, sticky, and scrollable when
+//   it is taller than the viewport. It is not a disclosure, so keyboard and screen-reader users
+//   can't collapse it by accident.
+// The current section is marked with CSS only where the browser supports `:target-current`
+// (scroll-target-group); elsewhere no link is marked. No client JS.
+import { type Locale, t } from "../../i18n";
+import type { TocHeading } from "./toc";
+
+interface Props {
+  locale: Locale;
+  headings: readonly TocHeading[];
+  /** The UI string of the heading ("On this page"). */
+  label?: "article.toc" | "doc.toc";
+  variant: "inline" | "side";
+}
+
+const { locale, headings, label = "article.toc", variant } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2);
+const title = t(label, {}, locale);
+---
+
+{items.length > 0 && (
+  <nav class:list={["toc", `toc-${variant}`]} aria-label={title} data-toc={variant}>
+    {variant === "inline" ? (
+      <details class="toc-details" open>
+        <summary>{title}</summary>
+        <ol role="list">
+          {items.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ) : (
+      <>
+        <p class="toc-title" aria-hidden="true">
+          {title}
+        </p>
+        <ol role="list">
+          {items.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+  </nav>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .toc {
+      font-size: var(--font-size-sm);
+    }
+
+    summary,
+    .toc-title {
+      min-block-size: 44px;
+      display: flex;
+      align-items: center;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    summary {
+      cursor: pointer;
+    }
+
+    ol {
+      display: grid;
+      padding: 0;
+      border-inline-start: 1px solid var(--hairline);
+      list-style: none;
+      scroll-target-group: auto;
+    }
+
+    a {
+      display: block;
+      padding-block: var(--space-1);
+      padding-inline-start: var(--space-3);
+      margin-inline-start: -1px;
+      border-inline-start: 2px solid transparent;
+      color: var(--muted);
+      text-decoration-line: none;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--ink);
+      text-decoration-line: underline;
+    }
+
+    a:target-current {
+      border-inline-start-color: var(--ink);
+      color: var(--ink);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .toc-inline .toc-details {
+      padding-inline: var(--space-4);
+      padding-block-end: var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .toc-inline .toc-details:not([open]) {
+      padding-block-end: 0;
+    }
+
+    /* Sticky in the layout's side column, below the sticky header; the column (not
+       the page) holds it, so it never covers the text. Taller than the viewport, it scrolls on its own; the padding keeps focus rings
+       inside the scroll box. */
+    .toc-side {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + 1px + var(--space-6));
+      max-block-size: calc(100dvh - var(--header-h) - 1px - 2 * var(--space-6));
+      padding: var(--space-1);
+      margin: calc(-1 * var(--space-1));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+</style>

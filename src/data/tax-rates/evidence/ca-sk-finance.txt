@@ -1,0 +1,10 @@
+# Government of Saskatchewan: "Provincial Sales Tax".
+url: https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax
+method: page
+keep: ^Provincial Sales Tax \(PST\) is a
+retrieved: 2026-11-30
+final-url: https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax
+sha256: 0dc093eeb7694331015edfb8b209c26576d0a31ab1792351b810e6ef2ffe3b9c
+bytes: 54601
+---
+Provincial Sales Tax (PST) is a six per cent sales tax that applies to taxable goods and services consumed or used in Saskatchewan. It applies to goods and services purchased in the province as well as goods and services imported for consumption or use in Saskatchewan. New and used goods are subject to tax.

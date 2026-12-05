@@ -1,0 +1,31 @@
+/* Single-purpose classes, applied by hand. Last layer, so they win over component styles. */
+@layer utilities {
+  /*
+   * Results and codes: slashed zero and tabular figures, so 0 and O never read alike (Avelqor
+   * Sans' l, I and 1 are distinct shapes already; its digits are equal width). Not for running text.
+   */
+  .figures {
+    font-feature-settings: "zero";
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* Text for screen readers only, such as a field label shown by the layout another way. */
+  .visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+}
+
+@layer utilities {
+  /* Forward arrows and chevrons (icons.json `mirrorInRtl`) on right-to-left pages; Icon.svelte adds
+     the class, and no other icon mirrors. */
+  [dir="rtl"] .icon-mirror {
+    scale: -1 1;
+  }
+}

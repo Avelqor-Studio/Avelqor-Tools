@@ -1,0 +1,182 @@
+---
+// Page shell for every route: head, skip link, Header, <main>, Footer.
+// The theme bootstrap runs first in <head>, before any style, so a stored Light or Dark
+// choice applies before first paint; its hash is in the CSP (src/config/theme.ts).
+// SEO: a self-canonical equal to the JSON-LD `url` (Astro.site + the page path), hreflang
+// only where a reviewed translation is published, Open Graph and Twitter tags with the one
+// default social image (per-hub images come later).
+// A page that must not be indexed (the 404) passes `indexable={false}`: noindex, no canonical. So
+// is every page of a locale in `i18nConfig.noindex` and every page in `NOINDEX_PAGES`
+//, and it gets no hreflang.
+import { arabicFontUrl, latinFontUrl } from "../../config/fonts";
+import { SOCIAL_IMAGE, THEME_COLORS } from "../../config/site";
+import { THEME_SCRIPT } from "../../config/theme";
+import {
+  alternatesForPaths,
+  i18nConfig,
+  isIndexableLocale,
+  isIndexablePath,
+  type Locale,
+  type PagePaths,
+  t,
+  textDirection,
+} from "../../i18n";
+import { type SiteContext, sectionPath } from "../../lib/site";
+import { loadSiteContext } from "../../lib/site/load";
+import "../../styles/index.css";
+import arabicSpaceSource from "../../styles/arabic-space.css?raw";
+import Analytics from "./Analytics.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import ActionDialog from "./ActionDialog.astro";
+import SearchDialog from "./SearchDialog.astro";
+import Umami from "./Umami.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  /** This page's published paths per locale (src/lib/site/alternates.ts), for the language
+   switcher; omitted, it links only the locale homes. */
+  paths?: PagePaths;
+  /** The site context; built from the registry and content unless a dev fixture passes its own. */
+  site?: SiteContext;
+  /** The year in the footer's ©; fixtures pin it so screenshots stay comparable. */
+  year?: number;
+  /** False for pages search engines must not index (the 404): noindex and no canonical. A page in a
+   `noindex` locale or in `NOINDEX_PAGES` is never indexable. */
+  indexable?: boolean;
+  /** Open Graph type: "article" for blog articles, "website" otherwise. */
+  ogType?: "website" | "article";
+}
+
+const {
+  title,
+  description,
+  locale = i18nConfig.defaultLocale,
+  paths,
+  year,
+  indexable: indexablePage = true,
+  ogType = "website",
+} = Astro.props;
+const indexable = indexablePage && isIndexableLocale(locale) && isIndexablePath(Astro.url.pathname);
+const site = Astro.props.site ?? (await loadSiteContext(locale));
+if (!Astro.site) throw new Error("astro.config.mjs must set `site` for canonical URLs");
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const hreflang = indexable && paths ? alternatesForPaths(paths, Astro.site) : [];
+const socialImage = new URL(SOCIAL_IMAGE.path, Astro.site).href;
+const socialImageAlt = t("meta.socialImageAlt", {}, locale);
+// Inlined on Arabic pages without its comments and line breaks.
+const arabicSpaceCss = arabicSpaceSource
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\s*\n\s*/g, "")
+  .trim();
+---
+
+<!doctype html>
+<html lang={locale} dir={textDirection(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={THEME_SCRIPT} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {indexable ? (
+      <link rel="canonical" href={canonical} />
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    {hreflang.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Avelqor Tools" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {indexable && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content={SOCIAL_IMAGE.type} />
+    <meta property="og:image:width" content={String(SOCIAL_IMAGE.width)} />
+    <meta property="og:image:height" content={String(SOCIAL_IMAGE.height)} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <link rel="preload" href={latinFontUrl} as="font" type="font/woff2" crossorigin />
+    {
+      /* Arabic pages only: their text swaps from a fallback face otherwise. An English page
+         preloads the Latin file alone (Lighthouse resource-summary.font). */
+      locale === "ar" && (
+        <link rel="preload" href={arabicFontUrl} as="font" type="font/woff2" crossorigin />
+      )
+    }
+    {
+      /* Arabic pages only: the word space at its final width before the Latin file arrives, so an
+         Arabic line depends on the Arabic file alone (styles/arabic-space.css). */
+      locale === "ar" && <style is:inline set:html={arabicSpaceCss} />
+    }
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLORS.light} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS.dark} />
+    {import.meta.env.PROD && <Analytics />}
+    <Umami />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t("a11y.skipToContent", {}, locale)}
+    </a>
+    <Header {locale} {site} {paths} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer {locale} {site} {paths} {year} />
+    {
+      /* The header's search dialog sits after the footer, so its heading never comes before the
+         page's h1; src/scripts/header.ts opens it from the header trigger. */
+      site.catalog.length > 0 && site.directory && (
+        <SearchDialog {locale} catalog={site.catalog} directory={sectionPath("tools", locale)} />
+      )
+    }
+    <ActionDialog {locale} />
+  </body>
+</html>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .skip-link {
+      position: absolute;
+      inset-block-start: var(--space-2);
+      inset-inline-start: var(--space-2);
+      z-index: var(--z-skip-link);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--r-control);
+      color: var(--paper);
+      background-color: var(--ink);
+      font-weight: var(--font-weight-bold);
+      text-decoration: none;
+      translate: 0 calc(-100% - var(--space-4));
+    }
+
+    .skip-link:focus {
+      translate: 0 0;
+    }
+
+    .skip-link:hover,
+    .skip-link:active {
+      color: var(--paper);
+    }
+
+    main {
+      display: block;
+      inline-size: min(100% - 2 * var(--gutter), var(--container-max));
+      margin-inline: auto;
+      padding-block: var(--space-8);
+    }
+  }
+</style>

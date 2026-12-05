@@ -1,0 +1,18 @@
+# GOV.UK (HM Revenue & Customs): "VAT rates".
+url: https://www.gov.uk/vat-rates
+method: page
+keep: ^\| % of VAT \|
+keep: ^(Standard|Reduced|Zero) rate \|
+keep: ^The standard VAT rate is
+keep: ^The standard rate of VAT increased to
+retrieved: 2026-11-30
+final-url: https://www.gov.uk/vat-rates
+sha256: 75b760ad7468d4dfaabf2846c85f3e0a6d5eb3d0f16a5cd51553df28c573c9e6
+bytes: 64173
+---
+The standard VAT rate is 20%
+| % of VAT | What the rate applies to |
+Standard rate | 20% | Most goods and services |
+Reduced rate | 5% | Some goods and services, for example, children’s car seats and home energy |
+Zero rate | 0% | Zero-rated goods and services, for example, most food and children’s clothes |
+The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%).

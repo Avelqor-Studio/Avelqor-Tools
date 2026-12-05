@@ -1,0 +1,27 @@
+---
+// Dev-only article fixture at /dev/fixtures/article/<locale>/, injected by
+// astro.config.mjs under `astro dev` only: the real ArticleLayout with a labelled sample article,
+// sample tools for the "Tool used in this guide" card and unreviewed sample Arabic strings.
+// Never built.
+import ArticleLayout from "../../components/blog/ArticleLayout.astro";
+import { sampleArticle, sampleArticleData, sampleHeadings } from "./_fixtures/article";
+import { FIXTURE_YEAR, sampleSite } from "./_fixtures/data";
+import SampleArticleBody from "./_fixtures/SampleArticleBody.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "en" } }, { params: { locale: "ar" } }];
+}
+
+const locale = Astro.params.locale === "ar" ? "ar" : "en";
+---
+
+<ArticleLayout
+  article={sampleArticle(locale)}
+  data={sampleArticleData(locale)}
+  headings={sampleHeadings(locale)}
+  {locale}
+  site={sampleSite(12, locale)}
+  year={FIXTURE_YEAR}
+>
+  <SampleArticleBody {locale} />
+</ArticleLayout>

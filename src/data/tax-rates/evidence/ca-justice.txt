@@ -1,0 +1,12 @@
+# Justice Laws Website (Canada): Excise Tax Act, section 165 (GST).
+url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-165.html
+method: page
+keep: ^165 \(1\) 
+keep: ^\(3\) The tax rate in respect of a taxable supply that is a zero-rated supply is
+retrieved: 2026-11-30
+final-url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-165.html
+sha256: d8cfcab34d58b79b6b0fc5aa45360dc9b2345853ad07c5308a95661e83f0e750
+bytes: 51942
+---
+165 (1) Subject to this Part, every recipient of a taxable supply made in Canada shall pay to Her Majesty in right of Canada tax in respect of the supply calculated at the rate of 5% on the value of the consideration for the supply.
+(3) The tax rate in respect of a taxable supply that is a zero-rated supply is 0%.

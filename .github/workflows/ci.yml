@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    # ubuntu-24.04, not ubuntu-latest: the latter is Ubuntu 26.04, untested with Playwright 1.64.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: Lint (Biome)
+        run: pnpm lint
+
+      - name: Content lint (banned phrases, author name, placeholders)
+        run: pnpm lint:content
+
+      - name: Format check (Biome, Prettier)
+        run: pnpm format:check
+
+      - name: Type check (astro check, svelte-check)
+        run: pnpm check
+
+      - name: Unused files and dependencies (knip)
+        run: pnpm knip
+
+      # SITE_LIVE=true turns on the launch check in registry.test.ts.
+      - name: Unit tests (Vitest)
+        run: pnpm test
+        env:
+          SITE_LIVE: ${{ vars.SITE_LIVE }}
+
+      - name: Build
+        run: pnpm build
+
+      # Launch only: every source link on /licenses/ answers HTTP 200.
+      - name: Launch check (licenses source links)
+        if: vars.SITE_LIVE == 'true'
+        run: pnpm check:launch

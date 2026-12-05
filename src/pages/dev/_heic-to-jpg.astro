@@ -1,0 +1,97 @@
+---
+// Dev-only HEIC to JPG core preview at /dev/heic-to-jpg/ (injected by astro.config.mjs under
+// `astro dev` only). Not the island: a file input, the two options and one list
+// item per result, so tests/e2e/dev-heic-to-jpg.spec.ts runs the real Worker, libheif and the
+// browser's encoder. Files run one at a time, as the island will. Never built.
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="HEIC to JPG core (preview)"
+  description="HEIC decode Worker and encoder for development."
+>
+  <Fragment slot="head">
+    <meta http-equiv="Content-Security-Policy" content="worker-src 'self'" />
+    <meta name="robots" content="noindex" />
+  </Fragment>
+  <div class="page">
+    <h1>HEIC to JPG core (preview)</h1>
+    <p>
+      <label>
+        Files <input id="files" type="file" multiple />
+      </label>
+    </p>
+    <p>
+      <label>
+        Format
+        <select id="format">
+          <option value="jpeg">JPG</option>
+          <option value="png">PNG</option>
+        </select>
+      </label>
+      <label>
+        Quality <input id="quality" type="number" min="0.5" max="1" step="0.01" value="0.92" />
+      </label>
+    </p>
+    <p id="status" role="status">
+      Idle
+    </p>
+    <ol id="results"></ol>
+  </div>
+</BaseLayout>
+
+<script>
+  import { createHeicClient } from "../../tools/heic-to-jpg/client";
+  import { normalizeOptions } from "../../tools/heic-to-jpg/logic";
+
+  const client = createHeicClient();
+  const input = document.querySelector<HTMLInputElement>("#files");
+  const format = document.querySelector<HTMLSelectElement>("#format");
+  const quality = document.querySelector<HTMLInputElement>("#quality");
+  const status = document.querySelector<HTMLElement>("#status");
+  const results = document.querySelector<HTMLOListElement>("#results");
+  let done = 0;
+
+  input?.addEventListener("change", async () => {
+    const files = [...(input.files ?? [])];
+    // Cleared so picking the same file again (another format or quality) fires `change`.
+    input.value = "";
+    const options = normalizeOptions({ format: format?.value, quality: Number(quality?.value) });
+    if (status) status.textContent = "Converting";
+    for (const file of files) {
+      const outcome = await client.convert(file, options);
+      const item = document.createElement("li");
+      item.dataset["name"] = file.name;
+      item.dataset["code"] = outcome.ok ? "ok" : outcome.code;
+      item.textContent = `${file.name}: ${outcome.ok ? "converted" : outcome.code}`;
+      if (outcome.ok) {
+        const { blob, width, height, notes } = outcome.value;
+        Object.assign(item.dataset, {
+          width: String(width),
+          height: String(height),
+          type: blob.type,
+          notes: JSON.stringify(notes),
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.textContent = " Download";
+        item.append(link);
+      }
+      results?.append(item);
+      done++;
+    }
+    if (status) status.textContent = `Done ${done}`;
+  });
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .page {
+      max-inline-size: 48rem;
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "claim_generator_info": [{ "name": "avelqor-fixture-generator", "version": "1" }],
+  "assertions": [
+    {
+      "label": "c2pa.actions",
+      "data": {
+        "actions": [
+          {
+            "action": "c2pa.created",
+            "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/algorithmicMedia"
+          }
+        ]
+      }
+    }
+  ]
+}

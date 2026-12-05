@@ -1,0 +1,217 @@
+---
+// Article page: breadcrumb, tag, H1,
+// summary, ArticleMeta; Key points; a table of contents sticky from 1100 px and collapsible below;
+// prose at 18 px and 68ch (Arabic 19 px, 60ch); FAQ; sources; "Tool used in this guide" only for a
+// live tool; Copy link and the device share sheet. The default slot is the article's rendered
+// Markdown (figures and notes inside it use Figure and Callout). JSON-LD: BlogPosting with its
+// breadcrumb. Client JS: only the copy-link script.
+import { type Locale, type PagePaths, t } from "../../i18n";
+import type { ArticleSummary } from "../../lib/blog";
+import type { CatalogTool } from "../../lib/catalog";
+import type { ArticleData } from "../../lib/content/schemas";
+import { articlePageGraph, siteUrl } from "../../lib/schema";
+import { pageLink, sectionPath, type SiteContext } from "../../lib/site";
+import Prose from "../content/Prose.astro";
+import TableOfContents from "../content/TableOfContents.astro";
+import type { TocHeading } from "../content/toc";
+import BaseLayout from "../layout/BaseLayout.astro";
+import Breadcrumbs from "../layout/Breadcrumbs.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import CopyLinkButton from "../ui/CopyLinkButton.astro";
+import ArticleMeta from "./ArticleMeta.astro";
+import KeyTakeaways from "./KeyTakeaways.astro";
+import RelatedToolCard from "./RelatedToolCard.astro";
+import SourcesList from "./SourcesList.astro";
+
+interface Props {
+  article: ArticleSummary;
+  data: ArticleData;
+  headings: readonly TocHeading[];
+  locale: Locale;
+  site: SiteContext;
+  /** The article in the locales it is published in (articlePaths). */
+  paths?: PagePaths;
+  year?: number;
+}
+
+const { article, data, headings, locale, site, paths, year } = Astro.props;
+const crumbs = [
+  { name: t("breadcrumb.home", {}, locale), path: sectionPath("", locale) },
+  { name: t("blog.h1", {}, locale), path: sectionPath("blog", locale) },
+  { name: article.title, path: article.path },
+];
+const relatedTool: CatalogTool | null =
+  (data.relatedTool && site.catalog.find((tool) => tool.id === data.relatedTool)) || null;
+const author = pageLink(site, "who-built-this");
+const graph = articlePageGraph({
+  headline: data.h1,
+  description: data.description,
+  path: article.path,
+  published: data.published,
+  updated: data.updated,
+  locale,
+  site: siteUrl(Astro.site),
+  pages: site.pages,
+  crumbs,
+});
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  {locale}
+  {site}
+  ogType="article"
+  {...(paths ? { paths } : {})}
+  {...(year ? { year } : {})}
+>
+  <JsonLd slot="head" {graph} />
+  <div class="article-page">
+    <div class="main">
+      <Breadcrumbs items={crumbs} {locale} />
+      <header class="intro">
+        <p class="tags">
+          <span class="tag">{t(`tag.${data.tag}`, {}, locale)}</span>
+          {article.sample && <span class="tag sample">{t("article.sample", {}, locale)}</span>}
+        </p>
+        <h1>{data.h1}</h1>
+        <p class="summary">{data.summary}</p>
+        <ArticleMeta
+          {locale}
+          published={data.published}
+          updated={data.updated}
+          readingMinutes={article.readingMinutes}
+          authorHref={author && !author.hreflang ? author.href : null}
+        />
+      </header>
+      <KeyTakeaways points={data.keyPoints} {locale} />
+      <div class="toc-inline">
+        <TableOfContents {locale} {headings} variant="inline" />
+      </div>
+      <Prose>
+        <slot />
+      </Prose>
+      <RelatedToolCard tool={relatedTool} {locale} />
+      {data.faq.length > 0 && (
+        <section class="faq" aria-labelledby="article-faq">
+          <h2 id="article-faq">{t("article.faq", {}, locale)}</h2>
+          {data.faq.map(({ q, a }, index) => (
+            <details open={index === 0}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+      )}
+      <SourcesList sources={data.sources} {locale} />
+      <CopyLinkButton {locale} />
+    </div>
+    <div class="side">
+      <TableOfContents {locale} {headings} variant="side" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .article-page {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .main {
+      display: grid;
+      gap: var(--space-6);
+      min-inline-size: 0;
+      max-inline-size: var(--measure-prose);
+    }
+
+    :global(:lang(ar)) .main {
+      max-inline-size: var(--measure-prose-ar);
+    }
+
+    .side {
+      display: none;
+    }
+
+    /* From 1100 px the table of contents moves to a sticky side column. */
+    @media (min-width: 68.75rem) {
+      .article-page {
+        grid-template-columns: minmax(0, 1fr) 14rem;
+        gap: var(--space-16);
+      }
+
+      .side {
+        display: block;
+        padding-block-start: var(--space-12);
+      }
+
+      .toc-inline {
+        display: none;
+      }
+    }
+
+    .intro {
+      display: grid;
+      gap: var(--space-3);
+      padding-block-end: var(--space-6);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .tags {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .tag {
+      padding: 0 var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .sample {
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+
+    :global(:lang(ar)) h1 {
+      line-height: var(--line-height-heading-ar);
+    }
+
+    .summary {
+      font-size: var(--font-size-xl);
+      color: var(--muted);
+    }
+
+    .faq {
+      display: grid;
+    }
+
+    .faq h2 {
+      margin-block-end: var(--space-3);
+      font-size: var(--font-size-prose-h2);
+    }
+
+    .faq details {
+      padding-block: var(--space-3);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .faq summary {
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+    }
+
+    .faq details p {
+      margin-block-start: var(--space-2);
+      color: var(--muted);
+    }
+  }
+</style>

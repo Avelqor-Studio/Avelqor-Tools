@@ -1,0 +1,20 @@
+---
+// Dev-only preview of the compound interest island at /dev/compound-interest/ (injected by
+// astro.config.mjs under `astro dev` only), inside ToolLayout with the finance notice, as the
+// tool page renders it. tests/e2e/dev-compound-interest.spec.ts runs axe and keyboard checks
+// here. Never built, never in a sitemap.
+import ToolLayout from "../../components/layout/ToolLayout.astro";
+import CompoundInterest from "../../tools/compound-interest/CompoundInterest.svelte";
+import { demoData, demoTool } from "./_tool-layout-demo";
+
+const tool = { ...demoTool, related: [], nextStep: null, notice: "finance" } as const;
+const data = {
+  ...demoData,
+  h1: "Compound interest calculator (preview)",
+  subtitle: "The compound interest island on the tool page layout, for development only.",
+};
+---
+
+<ToolLayout {tool} {data}>
+  <CompoundInterest client:load />
+</ToolLayout>

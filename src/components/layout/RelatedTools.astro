@@ -1,0 +1,104 @@
+---
+// Related tools, the content of ToolLayout's `related` slot: up to six live
+// tools from the registry. Renders nothing when none is live, so the slot leaves no wrapper. A
+// tool without a page in the page locale links its English page: `hreflang`, the tool's name in the
+// page's language, a visible "(English)" mark and no subtitle. No English text is left on the card, so none needs its own `lang` or `dir`.
+// Icons are static SVG from Icon.svelte without a client directive: no script.
+import Icon from "../core/Icon.svelte";
+import { type Locale, t } from "../../i18n";
+import { TOOL_ICONS } from "../../tools/icons";
+import { type Registry, registry as siteRegistry } from "../../tools/registry";
+import type { ToolMeta } from "../../tools/types";
+import { relatedLinks, type ToolSummaries } from "./tool-links";
+
+interface Props {
+  tool: ToolMeta;
+  summaries: ToolSummaries;
+  locale: Locale;
+  /** The site registry by default; fixtures pass their own. */
+  registry?: Registry;
+}
+
+const { tool, summaries, locale, registry = siteRegistry } = Astro.props;
+const links = relatedLinks(tool, registry, summaries, locale);
+---
+
+{links.length > 0 && (
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">{t("related.heading", {}, locale)}</h2>
+    <ul role="list">
+      {links.map((link) => (
+        <li>
+          <Icon icon={TOOL_ICONS[link.tool.icon]} size={20} />
+          {link.hreflang ? (
+            <a href={link.path} hreflang={link.hreflang}>
+              {link.name} <span class="lang-mark">{t("lang.inEnglish", {}, locale)}</span>
+            </a>
+          ) : (
+            <a href={link.path}>{link.name}</a>
+          )}
+          {link.subtitle && <p>{link.subtitle}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .related {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      gap: var(--space-4);
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-2) var(--space-3);
+      align-content: start;
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    li :global(svg) {
+      margin-block-start: 0.15em;
+      color: var(--muted);
+    }
+
+    /* A card's title link, not a link in body text: ink, underlined on hover and focus. */
+    a {
+      font-weight: var(--font-weight-bold);
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    .lang-mark {
+      font-weight: var(--font-weight-regular);
+      color: var(--muted);
+    }
+
+    p {
+      grid-column: 2;
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

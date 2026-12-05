@@ -1,0 +1,107 @@
+---
+// Worked example, the content of ToolLayout's `worked-example` slot: the
+// example inputs and the results computed at build time from the tool's logic. Takes the rows of
+// `resolveToolData()`, so every value is already filled; rendered as text only, no script.
+import { type Locale, t } from "../../i18n";
+import type { ToolData } from "../../lib/content/schemas";
+
+interface Props {
+  rows: ToolData["workedExample"];
+  locale: Locale;
+}
+
+/** A run of 24 or more characters with no space: a payload that would widen a narrow screen. */
+const LONG_WORD = /\S{24,}/;
+
+const { rows, locale } = Astro.props;
+const groups = [
+  { heading: t("workedExample.inputs", {}, locale), items: rows.inputs, results: false },
+  { heading: t("workedExample.results", {}, locale), items: rows.results, results: true },
+];
+---
+
+<section class="worked-example" aria-labelledby="worked-example-title">
+  <h2 id="worked-example-title">{t("workedExample.heading", {}, locale)}</h2>
+  <div class="groups">
+    {groups.map((group) => (
+      <div class="group">
+        <h3>{group.heading}</h3>
+        <dl class:list={{ results: group.results }}>
+          {group.items.map(({ label, value }) => (
+            <div class="row">
+              <dt>{label}</dt>
+              <dd class:list={["figures", { payload: LONG_WORD.test(value) }]}>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .worked-example {
+      display: grid;
+      gap: var(--space-6);
+      max-inline-size: 48rem;
+      container-type: inline-size;
+    }
+
+    .groups {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    @container (min-inline-size: 36rem) {
+      .groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .group {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    h3 {
+      font-size: var(--font-size-md);
+      color: var(--muted);
+    }
+
+    dl {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-1) var(--space-4);
+    }
+
+    dd {
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* Only a value with a long unbroken run (a QR code's payload) may break anywhere. */
+    dd.payload {
+      overflow-wrap: anywhere;
+    }
+
+    /* Results: text color, heavier than the inputs. */
+    .results dd {
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+</style>

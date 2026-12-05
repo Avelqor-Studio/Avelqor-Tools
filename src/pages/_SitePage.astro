@@ -1,0 +1,76 @@
+---
+// One tool, hub or text page from sitePaths(), rendered the same in every locale. The `_` prefix
+// keeps this file out of the router; [slug].astro and ar/[slug].astro render it.
+import { render } from "astro:content";
+import ArticleList from "../components/blog/ArticleList.astro";
+import DocumentLayout from "../components/layout/DocumentLayout.astro";
+import HubLayout from "../components/layout/HubLayout.astro";
+import JsonLd from "../components/layout/JsonLd.astro";
+import ToolPage from "../components/layout/ToolPage.astro";
+import { profilePageGraph, siteUrl } from "../lib/schema";
+import type { SitePageId } from "../lib/site";
+import { textPagePaths } from "../lib/site/alternates";
+import { publishedArticles, publishedPages } from "../lib/site/load";
+import ToolIsland from "../tools/ToolIsland.astro";
+import type { SitePageProps } from "./_site-paths";
+
+type Props = SitePageProps;
+
+const props = Astro.props;
+const Intro = props.kind === "hub" ? (await render(props.entry)).Content : null;
+const page = props.kind === "page" ? await render(props.entry) : null;
+const pageId = props.kind === "page" ? props.entry.id.split("/")[0] : null;
+// Who built this is also the author page: the article list and a ProfilePage.
+const isAuthorPage = pageId === "who-built-this";
+const articles = isAuthorPage ? await publishedArticles(props.locale) : [];
+// The language switcher links the page's published counterparts; drafts are not among them.
+const pagePaths =
+  props.kind === "page" && pageId
+    ? textPagePaths(pageId, (await publishedPages()).get(pageId as SitePageId) ?? [props.locale])
+    : undefined;
+---
+
+{props.kind === "tool" ? (
+  <ToolPage
+    tool={props.tool}
+    data={props.data}
+    body={props.body}
+    summaries={props.summaries}
+    locale={props.locale}
+  >
+    <ToolIsland tool={props.tool} data={props.data} locale={props.locale} />
+  </ToolPage>
+) : props.kind === "hub" ? (
+  <HubLayout
+    hub={props.hub}
+    data={props.entry.data}
+    summaries={props.summaries}
+    locale={props.locale}
+  >
+    {Intro && <Intro />}
+  </HubLayout>
+) : (
+  page && (
+    <DocumentLayout
+      data={props.entry.data}
+      headings={page.headings}
+      locale={props.locale}
+      {...(pagePaths ? { paths: pagePaths } : {})}
+    >
+      {isAuthorPage && (
+        <JsonLd
+          slot="head"
+          graph={profilePageGraph({
+            site: siteUrl(Astro.site),
+            locale: props.locale,
+            pages: await publishedPages(),
+          })}
+        />
+      )}
+      <page.Content />
+      {isAuthorPage && articles.length > 0 && (
+        <ArticleList slot="after" {articles} locale={props.locale} />
+      )}
+    </DocumentLayout>
+  )
+)}

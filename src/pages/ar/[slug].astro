@@ -1,0 +1,12 @@
+---
+// Arabic tool pages and hub pages at /ar/<slug>/ with the English slugs, all from
+// the registry (see _site-paths.ts). A page is built only where reviewed Arabic content exists (its
+// `slugs` lists `ar`); until then nothing is built here.
+import type { GetStaticPaths } from "astro";
+import SitePage from "../_SitePage.astro";
+import { sitePaths } from "../_site-paths";
+
+export const getStaticPaths = (() => sitePaths("ar")) satisfies GetStaticPaths;
+---
+
+<SitePage {...Astro.props} />

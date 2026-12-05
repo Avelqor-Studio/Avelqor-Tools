@@ -1,0 +1,91 @@
+---
+// Next-step card, the content of ToolLayout's `next-step` slot. Renders nothing
+// unless the target is live, so the slot then leaves no wrapper. When the step passes settings,
+// the link is a small island that adds the user's current values to the target's fragment once
+// hydrated; otherwise it is a plain link, and the page ships no island for it. A
+// target without a page in the page locale links its English page as a plain link (its own starting
+// values), with `hreflang`, the name in the page's language, a visible "(English)" mark and no
+// subtitle.
+import { type Locale, t } from "../../i18n";
+import { type Registry, registry as siteRegistry } from "../../tools/registry";
+import type { ToolMeta } from "../../tools/types";
+import NextStepLink from "./NextStepLink.svelte";
+import { nextStepLink, type ToolSummaries } from "./tool-links";
+
+interface Props {
+  tool: ToolMeta;
+  summaries: ToolSummaries;
+  locale: Locale;
+  /** The site registry by default; fixtures pass their own. */
+  registry?: Registry;
+}
+
+const { tool, summaries, locale, registry = siteRegistry } = Astro.props;
+const next = nextStepLink(tool, registry, summaries, locale);
+---
+
+{next && (
+  <section class="next-step" aria-labelledby="next-step-title">
+    <h2 id="next-step-title">{t("nextStep.heading", {}, locale)}</h2>
+    <p class="target">
+      {next.hreflang ? (
+        <>
+          <a href={next.path} hreflang={next.hreflang}>
+            {next.name}
+          </a>{" "}
+          <span class="lang-mark">{t("lang.inEnglish", {}, locale)}</span>
+        </>
+      ) : next.settings ? (
+        <NextStepLink client:idle path={next.path} label={next.name} />
+      ) : (
+        <a href={next.path}>{next.name}</a>
+      )}
+    </p>
+    {next.subtitle && <p>{next.subtitle}</p>}
+    <p class="note">{t(next.note, {}, locale)}</p>
+  </section>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .next-step {
+      display: grid;
+      gap: var(--space-2);
+      max-inline-size: 48rem;
+      padding: var(--space-6);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    h2 {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--muted);
+    }
+
+    .target {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-heading);
+    }
+
+    /* The link is rendered by the island, outside this component's scope. */
+    .target :global(a) {
+      color: var(--ink);
+    }
+
+    .note {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    .lang-mark {
+      font-weight: var(--font-weight-regular);
+      color: var(--muted);
+    }
+  }
+</style>

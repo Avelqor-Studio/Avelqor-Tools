@@ -1,0 +1,17 @@
+---
+// One English article, /blog/<id>/. Only published articles build.
+import { render } from "astro:content";
+import ArticleLayout from "../../components/blog/ArticleLayout.astro";
+import { loadSiteContext } from "../../lib/site/load";
+import { articlePaths } from "../_blog-paths";
+
+export const getStaticPaths = () => articlePaths("en");
+
+const { entry, article, locale, paths } = Astro.props;
+const { Content, headings } = await render(entry);
+const site = await loadSiteContext(locale);
+---
+
+<ArticleLayout {article} data={entry.data} {headings} {locale} {site} {paths}>
+  <Content />
+</ArticleLayout>

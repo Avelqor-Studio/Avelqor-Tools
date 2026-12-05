@@ -1,0 +1,59 @@
+name: indexnow
+
+# After a push to main, once Cloudflare Pages has deployed that commit, submit the URLs that
+# entered or left the sitemap to IndexNow. Skipped unless the repository variable SITE_LIVE is
+# "true"; scripts/indexnow.ts refuses to submit without it as well.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    if: vars.SITE_LIVE == 'true'
+    # ubuntu-24.04, not ubuntu-latest: the latter is Ubuntu 26.04, untested with Playwright 1.64.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Two commits: the sitemap diff compares this push with the commit before it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      # The previous commit's sitemap; "none" when that commit built none (all URLs are new).
+      - name: Sitemap of the previous commit
+        run: |
+          git checkout --quiet HEAD~1
+          if pnpm build && [ -f dist/sitemap.xml ]; then
+            cp dist/sitemap.xml "$RUNNER_TEMP/old-sitemap.xml"
+          else
+            echo "none" > "$RUNNER_TEMP/old-sitemap.missing"
+          fi
+          git checkout --quiet "$GITHUB_SHA"
+          pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Sitemap of this commit
+        run: |
+          pnpm build
+          cp dist/sitemap.xml "$RUNNER_TEMP/new-sitemap.xml"
+
+      # Waits (up to 15 min) for https://tools.avelqor.com/version.txt to show this commit.
+      - name: Submit changed URLs
+        env:
+          SITE_LIVE: ${{ vars.SITE_LIVE }}
+        run: |
+          old="$RUNNER_TEMP/old-sitemap.xml"
+          if [ -f "$RUNNER_TEMP/old-sitemap.missing" ]; then old="none"; fi
+          node scripts/indexnow.ts --old "$old" --new "$RUNNER_TEMP/new-sitemap.xml" \
+            --wait-for "$GITHUB_SHA" --submit

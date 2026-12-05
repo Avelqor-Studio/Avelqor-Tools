@@ -1,0 +1,77 @@
+---
+// Share: the device share sheet where the browser has one, otherwise the
+// page link is copied and a polite status says so (the status lives in ActionDialog). Hidden and
+// holding its space until src/scripts/app-actions.ts runs; without JavaScript it could not work.
+// "icon" is the header's icon button, "row" a full-width row in the phone sheet.
+import { Share2 } from "lucide";
+import { type Locale, t } from "../../i18n";
+import Icon from "../core/Icon.svelte";
+
+interface Props {
+  locale: Locale;
+  variant: "icon" | "row";
+}
+
+const { locale, variant } = Astro.props;
+const label = t("share.page", {}, locale);
+---
+
+<button
+  type="button"
+  class:list={["share", variant]}
+  data-share-page
+  data-pending
+  data-done={t("copy.done", {}, locale)}
+  data-failed={t("copy.failed", {}, locale)}
+  aria-label={variant === "icon" ? label : undefined}
+  title={variant === "icon" ? label : undefined}
+>
+  <Icon icon={Share2} size={variant === "icon" ? 20 : 18} />
+  {variant === "row" && <span>{t("share.label", {}, locale)}</span>}
+</button>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    [data-pending] {
+      visibility: hidden;
+    }
+
+    .share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: transparent;
+      font: inherit;
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+    }
+
+    .share:hover {
+      background-color: var(--tint);
+    }
+
+    .share:active {
+      translate: 0 1px;
+    }
+
+    .icon {
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+    }
+
+    .row {
+      min-block-size: 48px;
+      padding-inline: var(--space-4);
+      border-color: var(--border-input);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+</style>

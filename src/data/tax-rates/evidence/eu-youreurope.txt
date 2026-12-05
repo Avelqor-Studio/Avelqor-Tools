@@ -1,0 +1,42 @@
+# Your Europe (European Commission): "VAT rates", table "List of VAT rates applied in EU member countries".
+url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+method: page
+keep: ^(Country code|Member State|Standard rate|Reduced rate|Super reduced rate|Parking rate) \|
+keep: ^List of VAT rates applied in EU member countries
+keep: ^(AT|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IT|LT|LU|LV|MT|NL|PL|PT|RO|SE|SI|SK) \|
+keep: ^Last checked:
+retrieved: 2026-11-30
+final-url: https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm
+sha256: 0606fac505dca684a25f5097f56e93f729288d44e2e85fa262ce67b0ef73bfd0
+bytes: 179525
+---
+List of VAT rates applied in EU member countries |
+Country code | Member State | Standard rate | Reduced rate | Super reduced rate | Parking rate |
+AT | Austria | 20 | 10 / 13 | - | 13 |
+BE | Belgium | 21 | 6 / 12 | - | 12 |
+BG | Bulgaria | 20 | 9 | - | - |
+CY | Cyprus | 19 | 5 / 9 | 3 | - |
+CZ | Czechia | 21 | 12 / 0 | - | - |
+DE | Germany | 19 | 7 | - | - |
+DK | Denmark | 25 | 0 | - | - |
+EE | Estonia | 24 | 9 | - | - |
+EL | Greece | 24 | 6 / 13 / 17 | 4 | - |
+ES | Spain | 21 | 10 | 4 | - |
+FI | Finland | 25.5 | 10 / 13.5 | - | - |
+FR | France | 20 | 5.5 / 10 | 2.1 | - |
+HR | Croatia | 25 | 5 / 13 | - | - |
+HU | Hungary | 27 | 5 / 18 | - | - |
+IE | Ireland | 23 | 9 / 13.5 | - | - |
+IT | Italy | 22 | 5 / 10 | 4 | - |
+LT | Lithuania | 21 | 5 / 12 | - | - |
+LU | Luxembourg | 17 | 8 | 3 | 14 |
+LV | Latvia | 21 | 5 / 12 | - | - |
+MT | Malta | 18 | 5 / 7 | - | 12 |
+NL | Netherlands | 21 | 9 | - | - |
+PL | Poland | 23 | 5 / 8 | - | - |
+PT | Portugal | 23 | 6 / 13 | - | 13 |
+RO | Romania | 21 | 11 | - | - |
+SE | Sweden | 25 | 6 / 12 | - | - |
+SI | Slovenia | 22 | 5 / 9.5 | - | - |
+SK | Slovakia | 23 | 5 / 19 | - | - |
+Last checked: 13/07/2026

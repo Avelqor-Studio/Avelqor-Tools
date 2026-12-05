@@ -1,0 +1,12 @@
+# Federal Register of Legislation (Australia): A New Tax System (Goods and Services Tax) Act 1999, compilation in force from 2026-01-01, section 9-70.
+url: https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html
+method: page
+keep: ^9.70 +The amount of GST on taxable supplies
+keep: ^The amount of GST on a \*taxable supply is
+retrieved: 2026-11-30
+final-url: https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html
+sha256: ed0d3850efda768c856d89f1721eb63a098d0f6179094bc5e55c1fc7e4ca8f46
+bytes: 2266188
+---
+9‑70 The amount of GST on taxable supplies
+The amount of GST on a *taxable supply is 10% of the *value of the taxable supply.

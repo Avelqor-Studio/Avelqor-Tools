@@ -1,0 +1,18 @@
+# Federal Tax Administration (ESTV/FTA): "Swiss VAT rates".
+url: https://www.estv.admin.ch/en/vat-rates-switzerland
+method: page
+keep: ^(Current VAT rates|Normal rate: |The normal rate is |Reduced rate: |A reduced rate of |Special rate: |Accommodation services \(overnight)
+keep: ^Foodstuffs \(except alcoholic beverages\)
+retrieved: 2026-11-30
+final-url: https://www.estv.admin.ch/en/vat-rates-switzerland
+sha256: 125fc1fbcbcf8dc522e3a55c042bc67b530891b159797006e9413610ec968882
+bytes: 257453
+---
+Current VAT rates
+Normal rate: 8,1 %
+The normal rate is 8,1 %.
+Reduced rate: 2,6 %
+A reduced rate of 2,6 % applies for certain categories of goods and services, particularly:
+Foodstuffs (except alcoholic beverages) according to the Foodstuffs Act of 20 June 2014 (exception: the normal rate applies for foodstuffs that form part of restaurant services);
+Special rate: 3,8 %
+Accommodation services (overnight stays with breakfast) in the hotel and accommodation business (e.g. letting of holiday apartments) are subject to a rate of 3,8 %.

@@ -1,0 +1,23 @@
+{
+  "ri.invested": "Amount invested",
+  "ri.invested.hint": "What you put in, including fees and other costs of buying.",
+  "ri.returned": "Amount returned",
+  "ri.returned.hint": "What the investment is worth now or what you sold it for, after fees, with any income it paid you.",
+  "ri.years": "Years held",
+  "ri.years.hint": "Optional. Whole years, from 0 to 100.",
+  "ri.months": "Extra months",
+  "ri.months.hint": "Optional. From 0 to 11, added to the years.",
+  "ri.result.roi": "ROI",
+  "ri.result.gain": "Gain",
+  "ri.result.loss": "Loss",
+  "ri.result.annual": "Annualized ROI",
+  "ri.note.roi": "The gain as a share of the amount invested, over the whole period.",
+  "ri.note.annual": "The yearly rate that compounds to the same result over the period you entered.",
+  "ri.annual.hidden": "Not shown",
+  "ri.note.short": "Shown for 12 months or more. A yearly rate from a shorter period assumes the same return repeats all year, so it can look much larger or smaller than a full year would be.",
+  "ri.note.noLength": "Enter how long you held the investment to see the yearly rate.",
+  "ri.message.loss": "You got back less than you put in, so this investment made a loss.",
+  "ri.message.even": "You got back what you put in: no gain and no loss.",
+  "ri.error.zero": "Enter an amount above 0. ROI is not defined when nothing was invested.",
+  "ri.error.total": "The ROI is too large to show exactly. Enter a larger amount invested."
+}

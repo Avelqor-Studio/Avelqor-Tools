@@ -1,0 +1,138 @@
+---
+// ArticleCard with TypographicCover: an article's tag, title, summary, date and
+// reading time on a card. The cover is typographic (no stock photos or people).
+// `feature` is the blog index's newest post, wider and with the summary. Dates are <time> with
+// Western digits. Hover changes the border only. No client JS.
+import { contentFormatters, type Locale, t } from "../../i18n";
+import type { ArticleSummary } from "../../lib/blog";
+import TypographicCover from "./TypographicCover.astro";
+
+interface Props {
+  article: ArticleSummary;
+  locale: Locale;
+  feature?: boolean;
+  headingLevel?: 2 | 3;
+}
+
+const { article, locale, feature = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+const format = contentFormatters(locale);
+const date = format.date({ dateStyle: "medium", timeZone: "UTC" }).format(article.published);
+const minutes = t(
+  "article.readingTime",
+  { minutes: format.number().format(article.readingMinutes) },
+  locale,
+);
+const tag = t(`tag.${article.tag}`, {}, locale);
+---
+
+<article class:list={["article-card", { feature }]} data-tag={article.tag}>
+  <TypographicCover {tag} />
+  <div class="text">
+    <p class="tags">
+      <span class="tag">{tag}</span>
+      {article.sample && <span class="tag sample">{t("article.sample", {}, locale)}</span>}
+    </p>
+    <Heading class="title">
+      <a href={article.path}>{article.title}</a>
+    </Heading>
+    {feature && <p class="summary">{article.summary}</p>}
+    <p class="meta">
+      <time datetime={article.published.toISOString().slice(0, 10)}>{date}</time>
+      <span aria-hidden="true"> · </span>
+      <span>{minutes}</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .article-card {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .article-card:hover {
+      border-color: var(--border-input);
+    }
+
+    .article-card:has(a:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--focus);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    @container (min-inline-size: 40rem) {
+      .feature {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    .text {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
+      padding: var(--space-4);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .tag {
+      padding: 0 var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .sample {
+      color: var(--muted);
+    }
+
+    .title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .feature .title {
+      font-size: var(--font-size-xl);
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    a:focus-visible {
+      outline: none;
+    }
+
+    .article-card:hover a {
+      text-decoration-line: underline;
+    }
+
+    .summary,
+    .meta {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

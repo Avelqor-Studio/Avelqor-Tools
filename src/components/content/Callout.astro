@@ -1,0 +1,39 @@
+---
+// Callout: a note inside prose, such as the article's "Note": role="note" (not a landmark,
+// so several per page stay valid) on the card
+// surface; no color beyond the neutral tokens. No client JS.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="callout" role="note">
+  <p class="title">{title}</p>
+  <div class="body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .callout {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+      font-size: var(--font-size-md);
+    }
+
+    .title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+</style>

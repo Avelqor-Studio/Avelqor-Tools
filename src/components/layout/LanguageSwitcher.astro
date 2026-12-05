@@ -1,0 +1,127 @@
+---
+// Language switcher: a link per other locale, to this page's published
+// counterpart (any path, articles included) or else that locale's home, by native name (no
+// flags), with lang, dir and hreflang ("English" keeps its own direction on an Arabic page).
+// The current locale is marked with aria-current and, in the compact form, shown only to screen
+// readers. Renders nothing while no other locale has a reviewed page or home. Works without JS.
+import {
+  i18nConfig,
+  type Locale,
+  languageLinksForPaths,
+  localeHomes,
+  type PagePaths,
+  type Slugs,
+  t,
+  textDirection,
+} from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  /** This page's published paths per locale (src/lib/site/alternates.ts); omitted, only locale
+   homes are linked. */
+  paths?: PagePaths | undefined;
+  /** Locale homes with reviewed content (dev fixtures pass their own). */
+  homes?: Slugs | undefined;
+  /** Header form: only the other languages are visible. */
+  compact?: boolean;
+  /** A nav landmark (header); false gives a labelled group, so a page has one "Language" nav. */
+  landmark?: boolean;
+}
+
+const { locale, paths = {}, homes = localeHomes, compact = false, landmark = true } = Astro.props;
+const Wrapper = landmark ? "nav" : "div";
+const role = landmark ? undefined : "group";
+
+/** Native names, never translated. */
+const NATIVE_NAMES: Readonly<Partial<Record<Locale, string>>> = {
+  en: "English",
+  ar: "العربية",
+};
+
+const links = languageLinksForPaths(paths, i18nConfig, homes);
+const others = links.filter((link) => link.locale !== locale);
+---
+
+{others.length > 0 && (
+  <Wrapper
+    class:list={["languages", { compact }]}
+    {role}
+    aria-label={t("lang.switcherLabel", {}, locale)}
+  >
+    <ul role="list">
+      <li class="current">
+        <span lang={locale} aria-current="true">
+          {NATIVE_NAMES[locale] ?? locale}
+        </span>
+      </li>
+      {others.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            lang={link.locale}
+            dir={textDirection(link.locale)}
+            hreflang={link.locale}
+          >
+            {NATIVE_NAMES[link.locale] ?? link.locale}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Wrapper>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0;
+      list-style: none;
+    }
+
+    a,
+    span {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      font-size: var(--font-size-sm);
+    }
+
+    /* A nav link like the header's and footer's: no underline until hover or focus (WCAG 1.4.1
+       holds through the nav context, as for the footer link lists). */
+    a {
+      text-decoration-line: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    span {
+      color: var(--muted);
+    }
+
+    /* A language's name in a script the page is not written in (العربية on an English page) uses
+       that script's local fallback faces: one word never makes the page download the script's web
+       font, nor shifts the header when that font swaps in. */
+    :global(html:not(:lang(ar))) :lang(ar) {
+      font-family:
+        "Avelqor Arabic Fallback", "Avelqor Arabic Fallback Arial", system-ui, sans-serif;
+    }
+
+    /* The header shows only the other languages; the current one stays for screen readers. */
+    .compact .current {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

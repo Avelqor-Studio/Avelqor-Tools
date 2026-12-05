@@ -1,0 +1,4 @@
+/* Fixture for scripts/logical-props.test.ts: one physical declaration. */
+.card {
+  margin-left: 1rem;
+}

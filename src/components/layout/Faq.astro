@@ -1,0 +1,45 @@
+---
+// FAQ, the content of ToolLayout's `faq` slot: the frontmatter questions as
+// plain text, no script. `data-faq` marks the exact visible text that the FAQPage JSON-LD
+// must repeat. `#faq` is an in-page anchor; url-state leaves it alone.
+import { type Locale, t } from "../../i18n";
+import type { ToolData } from "../../lib/content/schemas";
+
+interface Props {
+  items: ToolData["faq"];
+  locale: Locale;
+}
+
+const { items, locale } = Astro.props;
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">{t("faq.heading", {}, locale)}</h2>
+  {items.map(({ q, a }) => (
+    <div class="item">
+      <h3 data-faq="question">{q}</h3>
+      <p data-faq="answer">{a}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .faq {
+      display: grid;
+      gap: var(--space-6);
+      max-inline-size: 48rem;
+    }
+
+    .item {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    h3 {
+      font-size: var(--font-size-lg);
+    }
+  }
+</style>

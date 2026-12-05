@@ -1,0 +1,45 @@
+---
+// Dev-only right-to-left fixture of the Arabic pilot's islands at
+// /dev/fixtures/finance/<tool>/ for the compound interest, loan and profit margin calculators,
+// injected by astro.config.mjs under `astro dev` only. Each island renders on the Arabic page shell
+// (lang="ar" dir="rtl") with the sample site context and labelled sample strings: the chrome's from
+// ui.ar.sample.json, the island's generated (island-samples.ts). The island gets its strings the way
+// a published Arabic page passes them (localeStrings, ToolIsland.astro). Never built.
+// tests/e2e/dev-rtl-finance.spec.ts runs the RTL audit here.
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+import { localeStrings, useSampleStrings } from "../../i18n";
+import CompoundInterest from "../../tools/compound-interest/CompoundInterest.svelte";
+import LoanCalculator from "../../tools/loan-calculator/LoanCalculator.svelte";
+import ProfitMarginCalculator from "../../tools/profit-margin-calculator/ProfitMarginCalculator.svelte";
+import { registry } from "../../tools/registry";
+import { FIXTURE_YEAR, sampleSite } from "./_fixtures/data";
+import { FINANCE_FIXTURE_TOOLS, sampleIslandStrings } from "./_fixtures/island-samples";
+import arSample from "./_fixtures/ui.ar.sample.json";
+
+export const getStaticPaths = () => FINANCE_FIXTURE_TOOLS.map((tool) => ({ params: { tool } }));
+
+const id = Astro.params.tool as (typeof FINANCE_FIXTURE_TOOLS)[number];
+const tool = registry.getTool(id);
+if (!tool) throw new Error(`No tool "${id}"`);
+useSampleStrings("ar", { ...arSample, ...sampleIslandStrings(tool.strings) });
+
+const locale = "ar";
+const strings = localeStrings(locale, tool.strings);
+const site = sampleSite(3, locale);
+---
+
+<BaseLayout
+  title={`عنوان تجريبي: ${id}`}
+  description="وصف تجريبي لصفحة اختبار الاتجاه من اليمين إلى اليسار."
+  {locale}
+  {site}
+  year={FIXTURE_YEAR}
+  indexable={false}
+>
+  <h1>عنوان تجريبي</h1>
+  <div data-fixture-island={id}>
+    {id === "compound-interest" && <CompoundInterest client:load {locale} {strings} />}
+    {id === "loan-calculator" && <LoanCalculator client:load {locale} {strings} />}
+    {id === "profit-margin-calculator" && <ProfitMarginCalculator client:load {locale} {strings} />}
+  </div>
+</BaseLayout>

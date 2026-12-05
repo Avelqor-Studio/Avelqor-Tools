@@ -1,0 +1,1697 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-11-30",
+  "sources": {
+    "eu-youreurope": {
+      "authority": "European Commission (Your Europe)",
+      "title": "List of VAT rates applied in EU member countries",
+      "url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+      "method": "page"
+    },
+    "eu-tedb": {
+      "authority": "European Commission, DG TAXUD (Taxes in Europe Database)",
+      "title": "TEDB VAT retrieval service (retrieveVatRates), requested for 2026-11-30",
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/",
+      "method": "service"
+    },
+    "gb-hmrc": {
+      "authority": "HM Revenue & Customs (GOV.UK)",
+      "title": "VAT rates",
+      "url": "https://www.gov.uk/vat-rates",
+      "method": "page"
+    },
+    "no-skatteetaten": {
+      "authority": "Skatteetaten (Norwegian Tax Administration)",
+      "title": "Value added tax: rates",
+      "url": "https://www.skatteetaten.no/en/rates/value-added-tax/",
+      "method": "page"
+    },
+    "ch-estv": {
+      "authority": "Federal Tax Administration (ESTV)",
+      "title": "Swiss VAT rates",
+      "url": "https://www.estv.admin.ch/en/vat-rates-switzerland",
+      "method": "page"
+    },
+    "is-skatturinn": {
+      "authority": "Skatturinn (Iceland Revenue and Customs)",
+      "title": "Value added tax",
+      "url": "https://www.skatturinn.is/english/companies/value-added-tax/",
+      "method": "page"
+    },
+    "ae-fta": {
+      "authority": "Federal Tax Authority (UAE)",
+      "title": "VAT",
+      "url": "https://tax.gov.ae/en/taxes/vat.aspx",
+      "method": "page"
+    },
+    "bh-nbr": {
+      "authority": "National Bureau for Revenue (Bahrain)",
+      "title": "VAT FAQs (Arabic)",
+      "url": "https://www.nbr.gov.bh/vat_faqs",
+      "method": "page"
+    },
+    "au-legislation": {
+      "authority": "Federal Register of Legislation (Australian Government)",
+      "title": "A New Tax System (Goods and Services Tax) Act 1999, compilation from 2026-01-01, section 9-70",
+      "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "method": "page"
+    },
+    "nz-ird": {
+      "authority": "Inland Revenue (New Zealand)",
+      "title": "Goods and services tax (GST)",
+      "url": "https://www.ird.govt.nz/gst",
+      "method": "page"
+    },
+    "sg-iras": {
+      "authority": "Inland Revenue Authority of Singapore (IRAS)",
+      "title": "Current GST rates",
+      "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+      "method": "page"
+    },
+    "ca-justice": {
+      "authority": "Department of Justice Canada (Justice Laws Website)",
+      "title": "Excise Tax Act, section 165",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-15/section-165.html",
+      "method": "page"
+    },
+    "ca-mb-finance": {
+      "authority": "Manitoba Finance, Taxation Division",
+      "title": "Retail Sales Tax",
+      "url": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html",
+      "method": "page"
+    },
+    "ca-sk-finance": {
+      "authority": "Government of Saskatchewan",
+      "title": "Provincial Sales Tax",
+      "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+      "method": "page"
+    },
+    "jp-nta": {
+      "authority": "National Tax Agency (Japan)",
+      "title": "Consumption Tax, Basic knowledge, No.10 Consumption Tax rate",
+      "url": "https://www.nta.go.jp/english/taxes/consumption_tax/01.htm",
+      "method": "page"
+    }
+  },
+  "rates": [
+    {
+      "country": "AT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "20",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "AT | Austria | 20 | 10 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>AT</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>20.0</value></rate>"
+      }
+    },
+    {
+      "country": "AT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "10",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "AT | Austria | 20 | 10 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>AT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>10.0</value></rate>"
+      }
+    },
+    {
+      "country": "AT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "AT | Austria | 20 | 10 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>AT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.0</value></rate>"
+      }
+    },
+    {
+      "country": "BE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BE | Belgium | 21 | 6 / 12 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BE</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "BE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "6",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BE | Belgium | 21 | 6 / 12 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>6.0</value></rate>"
+      }
+    },
+    {
+      "country": "BE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BE | Belgium | 21 | 6 / 12 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "BE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "parking",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BE | Belgium | 21 | 6 / 12 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BE</memberState><type>REDUCED</type><rate><type>PARKING_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "BG",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "20",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BG | Bulgaria | 20 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BG</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>20.0</value></rate>"
+      }
+    },
+    {
+      "country": "BG",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "9",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "BG | Bulgaria | 20 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>BG</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.0</value></rate>"
+      }
+    },
+    {
+      "country": "CY",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "19",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CY | Cyprus | 19 | 5 / 9 | 3 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CY</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>19.0</value></rate>"
+      }
+    },
+    {
+      "country": "CY",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CY | Cyprus | 19 | 5 / 9 | 3 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CY</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "CY",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "9",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CY | Cyprus | 19 | 5 / 9 | 3 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CY</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.0</value></rate>"
+      }
+    },
+    {
+      "country": "CY",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "3",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CY | Cyprus | 19 | 5 / 9 | 3 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CY</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>3.0</value></rate>"
+      }
+    },
+    {
+      "country": "CZ",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "CZK",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CZ | Czechia | 21 | 12 / 0 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CZ</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "CZ",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "CZK",
+      "rateType": "reduced-1",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "CZ | Czechia | 21 | 12 / 0 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>CZ</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "DE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "19",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "DE | Germany | 19 | 7 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>DE</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>19.0</value></rate>"
+      }
+    },
+    {
+      "country": "DE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "7",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "DE | Germany | 19 | 7 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>DE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>7.0</value></rate>"
+      }
+    },
+    {
+      "country": "DK",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "DKK",
+      "rateType": "standard",
+      "rate": "25",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "DK | Denmark | 25 | 0 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>DK</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>25.0</value></rate>"
+      }
+    },
+    {
+      "country": "EE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "24",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EE | Estonia | 24 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EE</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>24.0</value></rate>"
+      }
+    },
+    {
+      "country": "EE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "9",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EE | Estonia | 24 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.0</value></rate>"
+      }
+    },
+    {
+      "country": "GR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "24",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EL | Greece | 24 | 6 / 13 / 17 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EL</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>24.0</value></rate>"
+      }
+    },
+    {
+      "country": "GR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "6",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EL | Greece | 24 | 6 / 13 / 17 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EL</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>6.0</value></rate>"
+      }
+    },
+    {
+      "country": "GR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EL | Greece | 24 | 6 / 13 / 17 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EL</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.0</value></rate>"
+      }
+    },
+    {
+      "country": "GR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "4",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "EL | Greece | 24 | 6 / 13 / 17 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>EL</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>4.0</value></rate>"
+      }
+    },
+    {
+      "country": "ES",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "ES | Spain | 21 | 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>ES</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "ES",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "10",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "ES | Spain | 21 | 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>ES</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>10.0</value></rate>"
+      }
+    },
+    {
+      "country": "ES",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "4",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "ES | Spain | 21 | 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>ES</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>4.0</value></rate>"
+      }
+    },
+    {
+      "country": "FI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "25.5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FI | Finland | 25.5 | 10 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FI</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>25.5</value></rate>"
+      }
+    },
+    {
+      "country": "FI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "10",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FI | Finland | 25.5 | 10 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FI</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>10.0</value></rate>"
+      }
+    },
+    {
+      "country": "FI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13.5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FI | Finland | 25.5 | 10 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FI</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.5</value></rate>"
+      }
+    },
+    {
+      "country": "FR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "20",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FR | France | 20 | 5.5 / 10 | 2.1 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FR</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>20.0</value></rate>"
+      }
+    },
+    {
+      "country": "FR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5.5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FR | France | 20 | 5.5 / 10 | 2.1 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FR</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.5</value></rate>"
+      }
+    },
+    {
+      "country": "FR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "10",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FR | France | 20 | 5.5 / 10 | 2.1 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FR</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>10.0</value></rate>"
+      }
+    },
+    {
+      "country": "FR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "2.1",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "FR | France | 20 | 5.5 / 10 | 2.1 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>FR</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>2.1</value></rate>"
+      }
+    },
+    {
+      "country": "HR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "25",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HR | Croatia | 25 | 5 / 13 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HR</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>25.0</value></rate>"
+      }
+    },
+    {
+      "country": "HR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HR | Croatia | 25 | 5 / 13 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HR</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "HR",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HR | Croatia | 25 | 5 / 13 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HR</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.0</value></rate>"
+      }
+    },
+    {
+      "country": "HU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "HUF",
+      "rateType": "standard",
+      "rate": "27",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HU | Hungary | 27 | 5 / 18 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HU</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>27.0</value></rate>"
+      }
+    },
+    {
+      "country": "HU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "HUF",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HU | Hungary | 27 | 5 / 18 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HU</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "HU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "HUF",
+      "rateType": "reduced-2",
+      "rate": "18",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "HU | Hungary | 27 | 5 / 18 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>HU</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>18.0</value></rate>"
+      }
+    },
+    {
+      "country": "IE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "23",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IE | Ireland | 23 | 9 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IE</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>23.0</value></rate>"
+      }
+    },
+    {
+      "country": "IE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "9",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IE | Ireland | 23 | 9 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.0</value></rate>"
+      }
+    },
+    {
+      "country": "IE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13.5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IE | Ireland | 23 | 9 / 13.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.5</value></rate>"
+      }
+    },
+    {
+      "country": "IT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "22",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IT | Italy | 22 | 5 / 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IT</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>22.0</value></rate>"
+      }
+    },
+    {
+      "country": "IT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IT | Italy | 22 | 5 / 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "IT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "10",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IT | Italy | 22 | 5 / 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>10.0</value></rate>"
+      }
+    },
+    {
+      "country": "IT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "4",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "IT | Italy | 22 | 5 / 10 | 4 | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>IT</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>4.0</value></rate>"
+      }
+    },
+    {
+      "country": "LT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LT | Lithuania | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LT</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "LT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LT | Lithuania | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "LT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LT | Lithuania | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "LU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "17",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LU | Luxembourg | 17 | 8 | 3 | 14 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LU</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>17.0</value></rate>"
+      }
+    },
+    {
+      "country": "LU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "8",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LU | Luxembourg | 17 | 8 | 3 | 14 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LU</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>8.0</value></rate>"
+      }
+    },
+    {
+      "country": "LU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "super-reduced",
+      "rate": "3",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LU | Luxembourg | 17 | 8 | 3 | 14 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LU</memberState><type>REDUCED</type><rate><type>SUPER_REDUCED_RATE</type><value>3.0</value></rate>"
+      }
+    },
+    {
+      "country": "LU",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "parking",
+      "rate": "14",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LU | Luxembourg | 17 | 8 | 3 | 14 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LU</memberState><type>REDUCED</type><rate><type>PARKING_RATE</type><value>14.0</value></rate>"
+      }
+    },
+    {
+      "country": "LV",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LV | Latvia | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LV</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "LV",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LV | Latvia | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LV</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "LV",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "LV | Latvia | 21 | 5 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>LV</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "MT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "18",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "MT | Malta | 18 | 5 / 7 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>MT</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>18.0</value></rate>"
+      }
+    },
+    {
+      "country": "MT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "MT | Malta | 18 | 5 / 7 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>MT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "MT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "7",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "MT | Malta | 18 | 5 / 7 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>MT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>7.0</value></rate>"
+      }
+    },
+    {
+      "country": "MT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "parking",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "MT | Malta | 18 | 5 / 7 | - | 12 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>MT</memberState><type>REDUCED</type><rate><type>PARKING_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "NL",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "NL | Netherlands | 21 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>NL</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "NL",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "9",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "NL | Netherlands | 21 | 9 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>NL</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.0</value></rate>"
+      }
+    },
+    {
+      "country": "PL",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "PLN",
+      "rateType": "standard",
+      "rate": "23",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PL | Poland | 23 | 5 / 8 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PL</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>23.0</value></rate>"
+      }
+    },
+    {
+      "country": "PL",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "PLN",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PL | Poland | 23 | 5 / 8 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PL</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "PL",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "PLN",
+      "rateType": "reduced-2",
+      "rate": "8",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PL | Poland | 23 | 5 / 8 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PL</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>8.0</value></rate>"
+      }
+    },
+    {
+      "country": "PT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "23",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PT | Portugal | 23 | 6 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PT</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>23.0</value></rate>"
+      }
+    },
+    {
+      "country": "PT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "6",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PT | Portugal | 23 | 6 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>6.0</value></rate>"
+      }
+    },
+    {
+      "country": "PT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "13",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PT | Portugal | 23 | 6 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PT</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>13.0</value></rate>"
+      }
+    },
+    {
+      "country": "PT",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "parking",
+      "rate": "13",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "PT | Portugal | 23 | 6 / 13 | - | 13 |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>PT</memberState><type>REDUCED</type><rate><type>PARKING_RATE</type><value>13.0</value></rate>"
+      }
+    },
+    {
+      "country": "RO",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "RON",
+      "rateType": "standard",
+      "rate": "21",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "RO | Romania | 21 | 11 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>RO</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>21.0</value></rate>"
+      }
+    },
+    {
+      "country": "RO",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "RON",
+      "rateType": "reduced-1",
+      "rate": "11",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "RO | Romania | 21 | 11 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>RO</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>11.0</value></rate>"
+      }
+    },
+    {
+      "country": "SE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "SEK",
+      "rateType": "standard",
+      "rate": "25",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SE | Sweden | 25 | 6 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SE</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>25.0</value></rate>"
+      }
+    },
+    {
+      "country": "SE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "SEK",
+      "rateType": "reduced-1",
+      "rate": "6",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SE | Sweden | 25 | 6 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>6.0</value></rate>"
+      }
+    },
+    {
+      "country": "SE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "SEK",
+      "rateType": "reduced-2",
+      "rate": "12",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SE | Sweden | 25 | 6 / 12 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SE</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>12.0</value></rate>"
+      }
+    },
+    {
+      "country": "SI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "22",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SI | Slovenia | 22 | 5 / 9.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SI</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>22.0</value></rate>"
+      }
+    },
+    {
+      "country": "SI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SI | Slovenia | 22 | 5 / 9.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SI</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "SI",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "9.5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SI | Slovenia | 22 | 5 / 9.5 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SI</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>9.5</value></rate>"
+      }
+    },
+    {
+      "country": "SK",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "standard",
+      "rate": "23",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SK | Slovakia | 23 | 5 / 19 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SK</memberState><type>STANDARD</type><rate><type>DEFAULT</type><value>23.0</value></rate>"
+      }
+    },
+    {
+      "country": "SK",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SK | Slovakia | 23 | 5 / 19 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SK</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>5.0</value></rate>"
+      }
+    },
+    {
+      "country": "SK",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "EUR",
+      "rateType": "reduced-2",
+      "rate": "19",
+      "source": "eu-youreurope",
+      "checked": "2026-11-30",
+      "excerpt": "SK | Slovakia | 23 | 5 / 19 | - | - |",
+      "crossCheck": {
+        "source": "eu-tedb",
+        "excerpt": "<memberState>SK</memberState><type>REDUCED</type><rate><type>REDUCED_RATE</type><value>19.0</value></rate>"
+      }
+    },
+    {
+      "country": "GB",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "GBP",
+      "rateType": "standard",
+      "rate": "20",
+      "effective": {
+        "date": "2011-01-04",
+        "excerpt": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%)."
+      },
+      "source": "gb-hmrc",
+      "checked": "2026-11-30",
+      "excerpt": "Standard rate | 20% | Most goods and services |"
+    },
+    {
+      "country": "GB",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "GBP",
+      "rateType": "reduced-1",
+      "rate": "5",
+      "label": "Some goods and services, for example children’s car seats and home energy",
+      "source": "gb-hmrc",
+      "checked": "2026-11-30",
+      "excerpt": "Reduced rate | 5% | Some goods and services, for example, children’s car seats and home energy |"
+    },
+    {
+      "country": "GB",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "GBP",
+      "rateType": "zero",
+      "rate": "0",
+      "label": "For example, most food and children’s clothes",
+      "source": "gb-hmrc",
+      "checked": "2026-11-30",
+      "excerpt": "Zero rate | 0% | Zero-rated goods and services, for example, most food and children’s clothes |"
+    },
+    {
+      "country": "NO",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "NOK",
+      "rateType": "standard",
+      "rate": "25",
+      "source": "no-skatteetaten",
+      "checked": "2026-11-30",
+      "excerpt": "Normal rate | 25 % |"
+    },
+    {
+      "country": "NO",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "NOK",
+      "rateType": "reduced-1",
+      "rate": "12",
+      "label": "Passenger transport, cinema tickets, letting of rooms",
+      "source": "no-skatteetaten",
+      "checked": "2026-11-30",
+      "excerpt": "Passenger transport, cinema tickets, letting of rooms* | 12 % |"
+    },
+    {
+      "country": "NO",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "NOK",
+      "rateType": "reduced-2",
+      "rate": "15",
+      "label": "Foodstuffs; water and wastewater services",
+      "source": "no-skatteetaten",
+      "checked": "2026-11-30",
+      "excerpt": "Foodstuffs | 15 % | Water and wastewater services | 15 % |"
+    },
+    {
+      "country": "CH",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "CHF",
+      "rateType": "standard",
+      "rate": "8.1",
+      "source": "ch-estv",
+      "checked": "2026-11-30",
+      "excerpt": "Normal rate: 8,1 % The normal rate is 8,1 %."
+    },
+    {
+      "country": "CH",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "CHF",
+      "rateType": "reduced-1",
+      "rate": "2.6",
+      "label": "Certain goods and services, particularly foodstuffs (except alcoholic beverages)",
+      "source": "ch-estv",
+      "checked": "2026-11-30",
+      "excerpt": "Reduced rate: 2,6 % A reduced rate of 2,6 % applies for certain categories of goods and services, particularly:"
+    },
+    {
+      "country": "CH",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "CHF",
+      "rateType": "reduced-2",
+      "rate": "3.8",
+      "label": "Special rate: accommodation services (overnight stays with breakfast)",
+      "source": "ch-estv",
+      "checked": "2026-11-30",
+      "excerpt": "Special rate: 3,8 % Accommodation services (overnight stays with breakfast) in the hotel and accommodation business (e.g. letting of holiday apartments) are subject to a rate of 3,8 %."
+    },
+    {
+      "country": "IS",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "ISK",
+      "rateType": "standard",
+      "rate": "24",
+      "source": "is-skatturinn",
+      "checked": "2026-11-30",
+      "excerpt": "The standard rate of VAT in Iceland is 24%."
+    },
+    {
+      "country": "IS",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "ISK",
+      "rateType": "reduced-1",
+      "rate": "11",
+      "source": "is-skatturinn",
+      "checked": "2026-11-30",
+      "excerpt": "The reduced rate of VAT in Iceland is 11% and applies to the sales of following goods and services:"
+    },
+    {
+      "country": "AE",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "AED",
+      "rateType": "standard",
+      "rate": "5",
+      "source": "ae-fta",
+      "checked": "2026-11-30",
+      "excerpt": "VAT 5% (AED)"
+    },
+    {
+      "country": "BH",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "BHD",
+      "rateType": "standard",
+      "rate": "10",
+      "effective": {
+        "date": "2022-01-01",
+        "excerpt": "واعتبارًا من 1 يناير 2022، تم تعديل النسبة الأساسية للقيمة المضافة على أن تكون بنسبة 10%."
+      },
+      "source": "bh-nbr",
+      "checked": "2026-11-30",
+      "excerpt": "النسبة الأساسية (10%):"
+    },
+    {
+      "country": "AU",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "AUD",
+      "rateType": "standard",
+      "rate": "10",
+      "source": "au-legislation",
+      "checked": "2026-11-30",
+      "excerpt": "The amount of GST on a *taxable supply is 10% of the *value of the taxable supply."
+    },
+    {
+      "country": "NZ",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "NZD",
+      "rateType": "standard",
+      "rate": "15",
+      "source": "nz-ird",
+      "checked": "2026-11-30",
+      "excerpt": "GST is charged at a rate of 15%."
+    },
+    {
+      "country": "SG",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "SGD",
+      "rateType": "standard",
+      "rate": "9",
+      "source": "sg-iras",
+      "checked": "2026-11-30",
+      "excerpt": "The current GST rate in Singapore is 9%."
+    },
+    {
+      "country": "SG",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "SGD",
+      "rateType": "zero",
+      "rate": "0",
+      "label": "Zero-rated supplies",
+      "source": "sg-iras",
+      "checked": "2026-11-30",
+      "excerpt": "When to charge 0% GST (Zero-rate)"
+    },
+    {
+      "country": "CA",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "5",
+      "source": "ca-justice",
+      "checked": "2026-11-30",
+      "excerpt": "every recipient of a taxable supply made in Canada shall pay to Her Majesty in right of Canada tax in respect of the supply calculated at the rate of 5% on the value of the consideration for the supply."
+    },
+    {
+      "country": "CA",
+      "level": "national",
+      "tax": "gst",
+      "taxName": "Goods and services tax",
+      "currency": "CAD",
+      "rateType": "zero",
+      "rate": "0",
+      "label": "Zero-rated supplies",
+      "source": "ca-justice",
+      "checked": "2026-11-30",
+      "excerpt": "The tax rate in respect of a taxable supply that is a zero-rated supply is 0%."
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-MB",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Retail sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "7",
+      "source": "ca-mb-finance",
+      "checked": "2026-11-30",
+      "excerpt": "The general sales tax rate is 7%."
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-SK",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Provincial sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "6",
+      "source": "ca-sk-finance",
+      "checked": "2026-11-30",
+      "excerpt": "Provincial Sales Tax (PST) is a six per cent sales tax"
+    },
+    {
+      "country": "JP",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Consumption tax (national and local)",
+      "currency": "JPY",
+      "rateType": "standard",
+      "rate": "10",
+      "effective": {
+        "date": "2019-10-01",
+        "excerpt": "Until September 30,2019 | From October 1,2019 | Standard tax rate | Reduced tax rate |"
+      },
+      "source": "jp-nta",
+      "checked": "2026-11-30",
+      "excerpt": "Total | 8.0％ | 10.0％ | 8.0％ |"
+    },
+    {
+      "country": "JP",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Consumption tax (national and local)",
+      "currency": "JPY",
+      "rateType": "reduced-1",
+      "rate": "8",
+      "label": "Food and drink excluding alcoholic drink and dining out; newspapers issued twice a week or more, by subscription",
+      "effective": {
+        "date": "2019-10-01",
+        "excerpt": "Until September 30,2019 | From October 1,2019 | Standard tax rate | Reduced tax rate |"
+      },
+      "source": "jp-nta",
+      "checked": "2026-11-30",
+      "excerpt": "Total | 8.0％ | 10.0％ | 8.0％ |"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# IRAS (Singapore): "Current GST rates".
+url: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates
+method: page
+keep: ^The current GST rate in Singapore is
+keep: ^\d{1,2} \w{3} \d{4} (to \d{1,2} \w{3} \d{4}|onwards) \| \d+% \|
+keep: ^When to charge 0% GST
+retrieved: 2026-11-30
+final-url: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates
+sha256: 8e6155d2065e62189c90683ad43c14a3ad6d9da32c8e0195228bbf78f40b6d8e
+bytes: 262002
+---
+When to charge 0% GST (Zero-rate)
+The current GST rate in Singapore is 9%. GST-registered businesses are required to charge and account for GST at 9% on all sales of goods and services in Singapore unless the sale can be zero-rated or exempted under the GST law.
+1 Apr 1994 to 31 Dec 2002 | 3% |
+1 Jan 2003 to 31 Dec 2003 | 4% |
+1 Jan 2004 to 30 Jun 2007 | 5% |
+1 Jul 2007 to 31 Dec 2022 | 7% |
+1 Jan 2023 to 31 Dec 2023 | 8% |

@@ -1,0 +1,385 @@
+---
+// Home. Start-aligned hero: H1,
+// one sentence, the search (ToolSearch island) and three true facts. Then the live tools as cards,
+// "Browse by category" (two or more published hubs), "How it works" with a diagram, the latest
+// articles once one is published, and a closing card with one primary button. Every list reads the
+// site context and disappears when empty; no "Soon" strings. The optional live-tool preview
+// is not here: the hero is text and search until it lands.
+// JSON-LD: WebSite and Person only, no SearchAction.
+import Button from "../core/Button.svelte";
+import { type Locale, pagePaths, t } from "../../i18n";
+import { type ArticleSummary } from "../../lib/blog";
+import { BROWSE_BY_CATEGORY_MIN_HUBS, groupByCategory, searchEntries } from "../../lib/catalog";
+import { organizationNode, personNode, siteUrl, websiteNode } from "../../lib/schema";
+import { sectionPath, type SiteContext } from "../../lib/site";
+import ArticleCard from "../blog/ArticleCard.astro";
+import BaseLayout from "../layout/BaseLayout.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import CategoryCard from "../ui/CategoryCard.astro";
+import ToolCard from "../ui/ToolCard.svelte";
+import ToolSearch from "./ToolSearch.svelte";
+
+interface Props {
+  locale: Locale;
+  site: SiteContext;
+  /** Published articles in this locale, newest first. */
+  articles: readonly ArticleSummary[];
+  year?: number;
+}
+
+const { locale, site, articles, year } = Astro.props;
+const directory = sectionPath("tools", locale);
+const hasTools = site.catalog.length > 0;
+const groups = groupByCategory(site.catalog, site.hubPaths, locale);
+const published = groups.filter((group) => group.hubPath !== null);
+const showCategories = published.length >= BROWSE_BY_CATEGORY_MIN_HUBS;
+const latest = articles.slice(0, 3);
+const graph = {
+  "@context": "https://schema.org" as const,
+  "@graph": [
+    websiteNode(siteUrl(Astro.site), locale),
+    organizationNode(siteUrl(Astro.site)),
+    personNode(siteUrl(Astro.site), locale, site.pages),
+  ],
+};
+const searchLabels = {
+  label: t("search.label", {}, locale),
+  submit: t("search.submit", {}, locale),
+  none: t("search.results.none", {}, locale),
+  one: t("search.results.one", {}, locale),
+  other: t("search.results.other", { count: "{count}" }, locale),
+  emptyTitle: t("search.empty.title", {}, locale),
+  emptyText: t("search.empty.text", {}, locale),
+  browse: t("search.browse", {}, locale),
+};
+const facts = [
+  t("home.fact.local", {}, locale),
+  t("home.fact.account", {}, locale),
+  t("home.fact.free", {}, locale),
+];
+---
+
+<BaseLayout
+  title={t("home.title", {}, locale)}
+  description={t("home.description", {}, locale)}
+  {locale}
+  {site}
+  paths={pagePaths(site.homes)}
+  {...(year ? { year } : {})}
+>
+  <JsonLd slot="head" {graph} />
+  <div class="home">
+    <section class="hero" aria-labelledby="home-title">
+      <h1 id="home-title">{t("home.h1", {}, locale)}</h1>
+      <p class="lead">{t("home.lead", {}, locale)}</p>
+      {hasTools && site.directory && (
+        <ToolSearch
+          client:load
+          entries={searchEntries(site.catalog)}
+          labels={searchLabels}
+          action={directory}
+        />
+      )}
+      <ul class="facts" role="list" aria-label={t("home.facts", {}, locale)}>
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+      </ul>
+    </section>
+
+    {hasTools && (
+      <section class="section" aria-labelledby="home-tools">
+        <div class="section-head">
+          <h2 id="home-tools">{t("home.tools", {}, locale)}</h2>
+          {site.directory && <a href={directory}>{t("nav.allTools", {}, locale)}</a>}
+        </div>
+        <div class="cards">
+          {site.catalog.map((tool) => (
+            <ToolCard {tool} sampleLabel={t("card.sample", {}, locale)} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {showCategories && (
+      <section class="section" aria-labelledby="home-categories">
+        <h2 id="home-categories">{t("home.categories", {}, locale)}</h2>
+        <div class="cards">
+          {published.map((group) => (
+            <CategoryCard
+              category={group.id}
+              name={group.name}
+              href={group.hubPath ?? ""}
+              count={group.tools.length}
+              {locale}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="how card" aria-labelledby="home-how">
+      <div class="how-text">
+        <h2 id="home-how">{t("home.how.title", {}, locale)}</h2>
+        <ol>
+          <li>{t("home.how.step1", {}, locale)}</li>
+          <li>{t("home.how.step2", {}, locale)}</li>
+          <li>{t("home.how.step3", {}, locale)}</li>
+        </ol>
+      </div>
+      <figure class="diagram">
+        <figcaption class="visually-hidden">{t("home.how.diagram", {}, locale)}</figcaption>
+        <div class="device" aria-hidden="true">
+          <span class="frame-label">{t("home.how.device", {}, locale)}</span>
+          <div class="flow">
+            <span class="node">{t("home.how.input", {}, locale)}</span>
+            <span class="link"></span>
+            <span class="node">{t("home.how.tool", {}, locale)}</span>
+            <span class="link"></span>
+            <span class="node">{t("home.how.result", {}, locale)}</span>
+          </div>
+        </div>
+        <div class="code" aria-hidden="true">
+          <span class="link back"></span>
+          <span class="code-label">{t("home.how.code", {}, locale)}</span>
+        </div>
+        <div class="site" aria-hidden="true">
+          <span class="frame-label">{t("home.how.site", {}, locale)}</span>
+          <span class="site-text">{t("home.how.code", {}, locale)}</span>
+          <span class="site-note">{t("home.how.noFiles", {}, locale)}</span>
+        </div>
+      </figure>
+    </section>
+
+    {latest.length > 0 && (
+      <section class="section" aria-labelledby="home-blog">
+        <div class="section-head">
+          <h2 id="home-blog">{t("home.blog", {}, locale)}</h2>
+          <a href={sectionPath("blog", locale)}>{t("nav.blog", {}, locale)}</a>
+        </div>
+        <div class="cards articles">
+          {latest.map((article) => (
+            <ArticleCard {article} {locale} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {hasTools && site.directory && (
+      <section class="closing card" aria-labelledby="home-closing">
+        <div>
+          <h2 id="home-closing">{t("home.closing.title", {}, locale)}</h2>
+          <p>{t("home.closing.text", {}, locale)}</p>
+        </div>
+        <Button href={directory}>{t("home.closing.cta", {}, locale)}</Button>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .home {
+      display: grid;
+      gap: var(--space-16);
+      container-type: inline-size;
+    }
+
+    .hero {
+      display: grid;
+      gap: var(--space-6);
+      max-inline-size: 36rem;
+      padding-block-start: var(--space-8);
+    }
+
+    .hero h1 {
+      font-size: var(--font-size-display);
+    }
+
+    :global(:lang(ar)) .hero h1 {
+      line-height: var(--line-height-heading-ar);
+    }
+
+    .lead {
+      font-size: var(--font-size-xl);
+      color: var(--muted);
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-6);
+      padding: 0;
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .section {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .section h2,
+    .how h2,
+    .closing h2 {
+      font-size: var(--font-size-2xl);
+    }
+
+    .section-head a {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: var(--space-3);
+    }
+
+    .card {
+      padding: var(--space-6);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .how {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    @container (min-inline-size: 56rem) {
+      .how {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        align-items: center;
+      }
+    }
+
+    .how-text {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .how ol {
+      display: grid;
+      gap: var(--space-2);
+      padding-inline-start: 1.25em;
+      color: var(--muted);
+    }
+
+    /* The diagram: plain boxes and lines, no icons or arrows. */
+    .diagram {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+      font-size: var(--font-size-sm);
+    }
+
+    @container (min-inline-size: 56rem) {
+      .diagram {
+        grid-template-columns: auto auto auto;
+        align-items: center;
+      }
+    }
+
+    .device,
+    .site {
+      position: relative;
+      padding: var(--space-6) var(--space-4) var(--space-4);
+      border: 1px dashed var(--border-input);
+      border-radius: var(--r-panel);
+    }
+
+    .frame-label {
+      position: absolute;
+      inset-block-start: calc(-0.75em);
+      inset-inline-start: var(--space-3);
+      padding-inline: var(--space-1);
+      font-size: 0.75rem;
+      color: var(--muted);
+      background-color: var(--surface);
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    @container (min-inline-size: 56rem) {
+      .flow {
+        flex-direction: row;
+      }
+    }
+
+    .node {
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      font-weight: var(--font-weight-semibold);
+      text-align: center;
+      background-color: var(--surface);
+    }
+
+    .link {
+      display: block;
+      inline-size: 1px;
+      block-size: var(--space-4);
+      background-color: var(--border-input);
+    }
+
+    @container (min-inline-size: 56rem) {
+      .link {
+        inline-size: var(--space-4);
+        block-size: 1px;
+      }
+    }
+
+    .code {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .site {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .site-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .closing {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .closing p {
+      margin-block-start: var(--space-1);
+      color: var(--muted);
+    }
+  }
+</style>

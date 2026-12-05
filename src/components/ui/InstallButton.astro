@@ -1,0 +1,66 @@
+---
+// Install app: hidden until src/scripts/app-actions.ts knows the browser
+// can install the site (its own prompt, or steps in ActionDialog) and the site is not already
+// open as an installed app. Without JavaScript it stays hidden. "inline" sits in the footer bar,
+// "row" in the phone sheet.
+import { MonitorDown } from "lucide";
+import { type Locale, t } from "../../i18n";
+import Icon from "../core/Icon.svelte";
+
+interface Props {
+  locale: Locale;
+  variant: "inline" | "row";
+}
+
+const { locale, variant } = Astro.props;
+---
+
+<button type="button" class:list={["install", variant]} data-install hidden>
+  <Icon icon={MonitorDown} size={18} />
+  <span>{t("install.label", {}, locale)}</span>
+</button>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    [hidden] {
+      display: none !important;
+    }
+
+    .install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: transparent;
+      font: inherit;
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+    }
+
+    .install:hover {
+      background-color: var(--tint);
+    }
+
+    .install:active {
+      translate: 0 1px;
+    }
+
+    .inline {
+      min-block-size: 44px;
+      padding-inline: var(--space-3);
+    }
+
+    .row {
+      min-block-size: 48px;
+      padding-inline: var(--space-4);
+      border-color: var(--border-input);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+</style>

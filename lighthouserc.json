@@ -1,0 +1,147 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:8789/",
+        "http://127.0.0.1:8789/image/",
+        "http://127.0.0.1:8789/business/",
+        "http://127.0.0.1:8789/compound-interest-calculator/",
+        "http://127.0.0.1:8789/loan-calculator/",
+        "http://127.0.0.1:8789/mortgage-calculator/",
+        "http://127.0.0.1:8789/personal-loan-calculator/",
+        "http://127.0.0.1:8789/car-loan-calculator/",
+        "http://127.0.0.1:8789/investment-calculator/",
+        "http://127.0.0.1:8789/retirement-calculator/",
+        "http://127.0.0.1:8789/savings-goal-calculator/",
+        "http://127.0.0.1:8789/inflation-calculator/",
+        "http://127.0.0.1:8789/roi-calculator/",
+        "http://127.0.0.1:8789/profit-margin-calculator/",
+        "http://127.0.0.1:8789/markup-calculator/",
+        "http://127.0.0.1:8789/break-even-calculator/",
+        "http://127.0.0.1:8789/vat-calculator/",
+        "http://127.0.0.1:8789/exif-remover/",
+        "http://127.0.0.1:8789/resize-image/",
+        "http://127.0.0.1:8789/image-converter/",
+        "http://127.0.0.1:8789/png-to-jpg/",
+        "http://127.0.0.1:8789/qr-code-generator/",
+        "http://127.0.0.1:8789/wifi-qr-code/",
+        "http://127.0.0.1:8789/contact-qr-code/",
+        "http://127.0.0.1:8789/ar/",
+        "http://127.0.0.1:8789/ar/loan-calculator/",
+        "http://127.0.0.1:8789/ar/profit-margin-calculator/",
+        "http://127.0.0.1:8789/ar/roi-calculator/",
+        "http://127.0.0.1:8789/ar/compound-interest-calculator/",
+        "http://127.0.0.1:8789/heic-to-jpg/"
+      ],
+      "numberOfRuns": 5,
+      "startServerCommand": "wrangler pages dev dist --ip 127.0.0.1 --port 8789",
+      "startServerReadyPattern": "Ready on",
+      "startServerReadyTimeout": 30000,
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "onlyCategories": ["performance", "seo"],
+        "blockedUrlPatterns": ["*cloudflareinsights.com/cdn-cgi/rum*"],
+        "chromeFlags": "--headless=new --no-sandbox"
+      }
+    },
+    "assert": {
+      "includePassedAssertions": true,
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^http://127.0.0.1:8789/(?!ar/)",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              { "minScore": 0.95, "aggregationMethod": "median" }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              { "maxNumericValue": 2000, "aggregationMethod": "median" }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              { "maxNumericValue": 0.02, "aggregationMethod": "median" }
+            ],
+            "total-blocking-time": [
+              "error",
+              { "maxNumericValue": 150, "aggregationMethod": "median" }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              { "maxNumericValue": 20480, "aggregationMethod": "median" }
+            ],
+            "resource-summary:font:count": [
+              "error",
+              { "maxNumericValue": 2, "aggregationMethod": "median" }
+            ],
+            "resource-summary:font:size": [
+              "error",
+              { "maxNumericValue": 65536, "aggregationMethod": "median" }
+            ],
+            "resource-summary:third-party:count": [
+              "error",
+              { "maxNumericValue": 2, "aggregationMethod": "median" }
+            ],
+            "robots-txt": ["error", { "minScore": 1, "aggregationMethod": "median" }]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://127.0.0.1:8789/ar/",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              { "minScore": 0.95, "aggregationMethod": "median" }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              { "maxNumericValue": 2000, "aggregationMethod": "median" }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              { "maxNumericValue": 0.02, "aggregationMethod": "median" }
+            ],
+            "total-blocking-time": [
+              "error",
+              { "maxNumericValue": 150, "aggregationMethod": "median" }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              { "maxNumericValue": 20480, "aggregationMethod": "median" }
+            ],
+            "resource-summary:font:count": [
+              "error",
+              { "maxNumericValue": 3, "aggregationMethod": "median" }
+            ],
+            "resource-summary:font:size": [
+              "error",
+              { "maxNumericValue": 122880, "aggregationMethod": "median" }
+            ],
+            "resource-summary:third-party:count": [
+              "error",
+              { "maxNumericValue": 2, "aggregationMethod": "median" }
+            ],
+            "robots-txt": ["error", { "minScore": 1, "aggregationMethod": "median" }]
+          }
+        },
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "largest-contentful-paint": [
+              "warn",
+              { "maxNumericValue": 1500, "aggregationMethod": "median" }
+            ],
+            "total-blocking-time": [
+              "warn",
+              { "maxNumericValue": 100, "aggregationMethod": "median" }
+            ]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/report"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+/* Element defaults. Semantic tokens only. */
+@layer base {
+  /* Scrollbars, page and inner scroll areas alike: scrollbar-color is inherited, so this one rule
+     covers every scroller. The thumb is --border-input, 3:1 or more against every surface in both
+     themes (contrast.ts); the track is transparent, so each area shows its own background. Width
+     stays the browser's default (hit area and gutter unchanged). No ::-webkit-scrollbar rules:
+     they would turn Safari's overlay scrollbars into classic ones that take layout space. */
+  html {
+    color-scheme: light dark;
+    scrollbar-color: var(--border-input) transparent;
+    /* The sticky header: in-page anchors, the skip link's target and focused
+       elements scroll into view below it, never under it. */
+    scroll-padding-block-start: calc(var(--header-h) + 1px + var(--space-2));
+  }
+
+  /* An explicit theme (tokens.css) also sets native controls and scrollbars. */
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  /* An explicit stack, not the browser's generic monospace, which differs per OS and browser. */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-extrabold);
+  }
+
+  h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h4 {
+    font-size: var(--font-size-xl);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--font-size-lg);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Links are the text color, told apart by the underline. */
+  a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* 2px ring offset onto the surrounding background; outline survives forced colors. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  ::selection {
+    color: var(--on-selected);
+    background-color: var(--selected);
+  }
+}

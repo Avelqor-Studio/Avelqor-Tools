@@ -1,0 +1,32 @@
+---
+// Page-level notice from the approved wording, e.g. "not financial advice".
+import { type Locale, t } from "../../i18n";
+import type { NoticeId } from "../../tools/types";
+
+interface Props {
+  id: NoticeId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+---
+
+<p class="notice" role="note">
+  {t(`notice.${id}`, {}, locale)}
+</p>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .notice {
+      max-inline-size: 48rem;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+      font-size: var(--font-size-sm);
+    }
+  }
+</style>

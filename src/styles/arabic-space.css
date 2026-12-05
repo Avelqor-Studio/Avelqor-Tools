@@ -1,0 +1,58 @@
+/*
+ * Arabic pages only (BaseLayout inlines this file when locale is "ar"): the word space of Arabic
+ * text, drawn at Avelqor Sans's advance before and after the Latin file arrives.
+ *
+ * Avelqor Arabic has no U+0020 (its unicode-range is its cmap), so every space in an Arabic line
+ * comes from the Latin face: Avelqor Sans once its file has loaded, and before that the Latin
+ * fallback, Arial at 100.59%, whose space is 0.2795 em against Avelqor Sans's 0.236 em (0.78 px
+ * at 18 px). That size-adjust is matched on English text, where narrower letters make up for the
+ * wider space; in an Arabic line the letters come from the Arabic face and nothing does, and the
+ * Arabic fallbacks are matched with Avelqor Sans's spaces (scripts/fonts/arabic_metrics.ts). So an
+ * Arabic line depended on two font files: when the Latin file landed in another frame than Arabic
+ * 400, the line changed width twice, and with Arabic 400 first the /ar/business/ intro wrapped one
+ * line more until the Latin file arrived (desktop CLS 0.0305 on Windows).
+ *
+ * These faces draw U+0020 and U+00A0 with a local font scaled to Avelqor Sans's space, 0.236 em at
+ * every weight: Arial or Liberation Sans (569/2048 em) at 84.9434%, else DejaVu Sans (651/2048 em,
+ * version 2.37 as Ubuntu ships it) at 74.2439%. A space has no ink, so the regular file serves
+ * every weight. They come after "Avelqor Sans" and "Avelqor Arabic": with the Latin file loaded
+ * nothing changes; before that the space already has its final width, and an Arabic line depends
+ * on the Arabic file alone. Line metrics are Avelqor Sans's (ascent 1025, descent 275 per 1000,
+ * divided by the size-adjust), as the Latin fallback faces have them. Where none of these fonts is
+ * installed (Android: Roboto is not measured here) the space comes from the Latin fallback, as
+ * before. `ch` is unchanged: it still comes from the Latin fallback's "0".
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@font-face {
+  font-family: "Avelqor Arabic Space";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 84.9434%;
+  ascent-override: 120.669%;
+  descent-override: 32.374%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0;
+}
+
+@font-face {
+  font-family: "Avelqor Arabic Space DejaVu";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("DejaVu Sans"), local("DejaVuSans");
+  size-adjust: 74.2439%;
+  ascent-override: 138.058%;
+  descent-override: 37.04%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0;
+}
+
+@layer base {
+  :root:lang(ar) body {
+    font-family:
+      "Avelqor Sans", "Avelqor Arabic", "Avelqor Arabic Space", "Avelqor Arabic Space DejaVu",
+      var(--font-sans);
+  }
+}

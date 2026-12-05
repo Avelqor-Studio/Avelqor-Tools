@@ -1,0 +1,27 @@
+---
+// Dev-only ToolLayout fixture at /dev/tool-layout/minimal/ (dev server only, like
+// _tool-layout.astro): no notice, an empty ad slot (as AdSlot renders with ADS_ENABLED off), a
+// whitespace-only FAQ slot, a next-step card and related tools whose only target (demo-later) is
+// not live, and the other slots left out. None of them may leave a wrapper.
+import NextStepCard from "../../components/layout/NextStepCard.astro";
+import RelatedTools from "../../components/layout/RelatedTools.astro";
+import ToolLayout from "../../components/layout/ToolLayout.astro";
+import { demoData, demoRegistry, demoSummaries, demoTool } from "./_tool-layout-demo";
+import ToolLayoutDemo from "./_ToolLayoutDemo.svelte";
+
+const { notice: _, ...rest } = demoTool;
+const tool = {
+  ...rest,
+  related: ["demo-later"],
+  nextStep: { to: "demo-later", map: () => ({}) },
+};
+const links = { tool, summaries: demoSummaries, registry: demoRegistry, locale: "en" } as const;
+---
+
+<ToolLayout {tool} data={demoData}>
+  <ToolLayoutDemo client:load />
+  <NextStepCard slot="next-step" {...links} />
+  <Fragment slot="ad" />
+  <Fragment slot="faq" />
+  <RelatedTools slot="related" {...links} />
+</ToolLayout>

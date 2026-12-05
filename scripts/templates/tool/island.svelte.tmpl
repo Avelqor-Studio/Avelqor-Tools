@@ -1,0 +1,12 @@
+<script lang="ts">
+  import { compute } from "./logic";
+
+  let value = $state(0);
+  const result = $derived(compute({ value }));
+</script>
+
+<label>
+  Value
+  <input type="number" bind:value />
+</label>
+<output>{result.value}</output>

@@ -1,0 +1,411 @@
+---
+// Header search. The trigger is a link to the
+// tools directory, so without JavaScript it still leads to every tool. src/scripts/header.ts turns
+// it into a button that opens this modal dialog (full screen on phones) and focuses the field;
+// src/scripts/search.ts, loaded on first use, filters as you type. Every live tool is rendered
+// here at build time, grouped by category with its icon, inside a <template> so the page's DOM
+// carries none of it until someone searches: src/scripts/search.ts clones it into the
+// results on first use. The browser only hides, orders and highlights rows: the matcher
+// (src/lib/search) reads names, summaries and keywords from this markup, and no index is repeated
+// as data. An empty field lists every tool. Arrow keys move
+// between the field and the results, Enter opens the first result (or the focused one), the
+// polite status announces the count, and Escape, Close or a backdrop click shut the dialog and
+// return focus to the trigger. "/" opens it from anywhere outside a text field, unless the page has
+// its own search field (Home, the directory), which "/" focuses.
+import { close } from "../../icons";
+import { type Locale, t } from "../../i18n";
+import { type CatalogTool, groupByCategory } from "../../lib/catalog";
+import { serializeData } from "../../lib/serialize";
+import type { CategoryId } from "../../tools/types";
+import { CircleX, Search } from "lucide";
+import Icon from "../core/Icon.svelte";
+import CategoryTile from "../ui/CategoryTile.svelte";
+import ToolIconPlate from "../ui/ToolIconPlate.svelte";
+
+interface Props {
+  locale: Locale;
+  catalog: readonly CatalogTool[];
+  /** The directory page, linked from the empty state. */
+  directory: string;
+}
+
+const { locale, catalog, directory } = Astro.props;
+const groups = groupByCategory(catalog, new Map<CategoryId, string>(), locale);
+const messages = serializeData({
+  none: t("search.results.none", {}, locale),
+  one: t("search.results.one", {}, locale),
+  other: t("search.results.other", { count: "{count}" }, locale),
+});
+const label = t("search.label", {}, locale);
+---
+
+<dialog class="search-dialog" aria-labelledby="search-dialog-title" data-search-dialog>
+  <h2 id="search-dialog-title" class="visually-hidden">
+    {t("search.dialog", {}, locale)}
+  </h2>
+  <div class="bar">
+    <form class="field" role="search" data-search-form>
+      <label class="visually-hidden" for="search-dialog-input">
+        {label}
+      </label>
+      <Icon icon={Search} size={20} class="glyph" />
+      <input
+        id="search-dialog-input"
+        type="search"
+        name="q"
+        placeholder={label}
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        aria-controls="search-dialog-results"
+        aria-describedby="search-dialog-status"
+        data-search-input
+      />
+      <button
+        type="button"
+        class="icon-button clear"
+        aria-label={t("search.clear", {}, locale)}
+        data-search-clear
+      >
+        <Icon icon={CircleX} size={18} />
+      </button>
+    </form>
+    <button
+      type="button"
+      class="icon-button close"
+      aria-label={t("search.close", {}, locale)}
+      data-search-close
+    >
+      <Icon icon={close} size={20} />
+    </button>
+  </div>
+  <p id="search-dialog-status" class="status" role="status" data-search-status></p>
+  <div id="search-dialog-results" class="results" data-search-results></div>
+  <template data-search-template>
+    {groups.map((group) => (
+      <div
+        class="group"
+        role="group"
+        aria-labelledby={`search-group-${group.id}`}
+        data-search-group
+      >
+        <h3 id={`search-group-${group.id}`} class="group-title">
+          <CategoryTile category={group.id} size={24} />
+          <span data-search-group-name>{group.name}</span>
+        </h3>
+        <ul role="list">
+          {group.tools.map((tool) => (
+            <li data-search-id={tool.id} data-keywords={tool.keywords.join("\n")}>
+              <a href={tool.path}>
+                <ToolIconPlate
+                  category={tool.category}
+                  icon={tool.icon}
+                  tile={tool.tile}
+                  size="sm"
+                />
+                <span class="text">
+                  <span class="name" data-search-name>
+                    {tool.name}
+                  </span>
+                  <span class="summary" data-search-summary>
+                    {tool.summary}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="empty" data-search-empty hidden>
+      <p class="empty-title">{t("search.empty.title", {}, locale)}</p>
+      <p>{t("search.empty.text", {}, locale)}</p>
+      <a href={directory}>{t("search.browse", {}, locale)}</a>
+    </div>
+  </template>
+  <script type="application/json" is:inline data-search-messages set:html={messages} />
+</dialog>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .search-dialog {
+      inline-size: min(40rem, calc(100vw - 2 * var(--space-4)));
+      max-inline-size: none;
+      max-block-size: min(36rem, calc(100dvh - 2 * var(--space-8)));
+      margin-block-start: var(--space-16);
+      margin-inline: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      color: var(--ink);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-popover);
+    }
+
+    .search-dialog[open] {
+      display: flex;
+      flex-direction: column;
+      animation: dialog-in var(--dur-2) var(--ease-out);
+    }
+
+    .search-dialog::backdrop {
+      background-color: var(--paper);
+      opacity: 0.8;
+    }
+
+    .search-dialog[open]::backdrop {
+      animation: backdrop-in var(--dur-2) var(--ease-out);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    /* The field: the glyph and the clear button sit inside its border. */
+    .field {
+      position: relative;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      min-inline-size: 0;
+    }
+
+    .field :global(.glyph) {
+      position: absolute;
+      inset-inline-start: var(--space-3);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input {
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding-inline: calc(var(--space-3) + 20px + var(--space-2)) calc(var(--space-1) + 36px);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: var(--surface);
+      font: inherit;
+      font-size: var(--font-size-lg);
+    }
+
+    input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    input:hover {
+      border-color: var(--ink);
+    }
+
+    input:focus-visible {
+      border-color: var(--focus);
+    }
+
+    /* The browser's own clear control is replaced by the labelled button below. */
+    input::-webkit-search-cancel-button {
+      appearance: none;
+    }
+
+    .icon-button {
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--r-control);
+      color: var(--muted);
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .icon-button:hover {
+      color: var(--ink);
+      background-color: var(--tint);
+    }
+
+    .icon-button:focus-visible {
+      color: var(--ink);
+    }
+
+    .clear {
+      position: absolute;
+      inset-inline-end: var(--space-1);
+      inline-size: 36px;
+      block-size: 36px;
+    }
+
+    /* Shown only while the field holds text. */
+    input:placeholder-shown + .clear {
+      visibility: hidden;
+    }
+
+    .status {
+      padding-block-start: var(--space-2);
+      padding-inline: var(--space-4);
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    /* With no match the empty state says it on screen; the status still announces it. */
+    .search-dialog:has(.empty:not([hidden])) .status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .results {
+      display: grid;
+      align-content: start;
+      flex: 1;
+      gap: var(--space-3);
+      min-block-size: 0;
+      padding-block: var(--space-2) var(--space-3);
+      padding-inline: var(--space-2);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-2);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--muted);
+    }
+
+    ul {
+      display: grid;
+      gap: 2px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-block-size: 48px;
+      padding: var(--space-2);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    li a:hover,
+    li a:focus-visible,
+    .search-dialog:has(input:focus) li a[data-first] {
+      background-color: var(--tint);
+    }
+
+    li a:hover .name {
+      text-decoration-line: underline;
+    }
+
+    .text {
+      display: grid;
+      gap: 2px;
+      min-inline-size: 0;
+    }
+
+    .name {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    /* The matched letters: bolder and underlined, in the text color. */
+    .name :global(mark) {
+      color: inherit;
+      background-color: transparent;
+      font-weight: var(--font-weight-extrabold);
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    .summary {
+      overflow: hidden;
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty[hidden] {
+      display: none;
+    }
+
+    .empty-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--ink);
+    }
+
+    .empty a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Phones: a full-screen sheet; the field stays at the top. */
+    @media (max-width: 30rem) {
+      .search-dialog {
+        inline-size: 100vw;
+        block-size: 100dvh;
+        max-block-size: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .bar {
+        padding-block: var(--space-2);
+        padding-inline: var(--space-3) var(--space-2);
+      }
+
+      .summary {
+        white-space: normal;
+      }
+    }
+
+    @keyframes dialog-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+      }
+    }
+
+    @keyframes backdrop-in {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>

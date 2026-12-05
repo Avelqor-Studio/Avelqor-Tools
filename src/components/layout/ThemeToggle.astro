@@ -1,0 +1,168 @@
+---
+// Theme choice: Light, Dark or System as native radio buttons, so the group has
+// radiogroup keyboard behavior (arrow keys move and select) and a translated name from its legend.
+// src/scripts/theme.ts applies the choice under the theme bootstrap contract (src/config/theme.ts) and keeps
+// every toggle on the page in step. Invisible without JavaScript (it holds its space), where it
+// could not work; the page then follows the OS setting. The header shows it in a disclosure that
+// shares the header's disclosure behavior (data-disclosure, src/scripts/header.ts), the footer bar
+// inline. Text labels only: theme icons wait for the custom UI icon set.
+import { THEME_CHOICES } from "../../config/theme";
+import { type Locale, t } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Unique per page: names the radio group. */
+  id: string;
+  variant: "menu" | "inline";
+}
+
+const { locale, id, variant } = Astro.props;
+const label = t("theme.label", {}, locale);
+---
+
+{variant === "menu" ? (
+  <details class="theme-menu" data-theme-toggle data-pending data-disclosure>
+    <summary>{label}</summary>
+    <div class="popover">
+      <fieldset class="choices">
+        <legend>{label}</legend>
+        {THEME_CHOICES.map((choice) => (
+          <label>
+            <input type="radio" name={id} value={choice} checked={choice === "system"} />
+            <span>{t(`theme.${choice}`, {}, locale)}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  </details>
+) : (
+  <fieldset class="choices inline" data-theme-toggle data-pending>
+    <legend>{label}</legend>
+    {THEME_CHOICES.map((choice) => (
+      <label>
+        <input type="radio" name={id} value={choice} checked={choice === "system"} />
+        <span>{t(`theme.${choice}`, {}, locale)}</span>
+      </label>
+    ))}
+  </fieldset>
+)}
+
+<script>
+  import "../../scripts/chrome";
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    /* Until src/scripts/theme.ts runs: invisible and out of the accessibility tree, but holding
+       its space, so revealing it shifts no layout. Without JavaScript it stays so. */
+    [data-pending] {
+      visibility: hidden;
+    }
+
+    .theme-menu {
+      position: relative;
+    }
+
+    summary {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: var(--space-3);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary:hover {
+      background-color: var(--tint);
+    }
+
+    .popover {
+      position: absolute;
+      inset-block-start: calc(100% + var(--space-1));
+      inset-inline-end: 0;
+      z-index: var(--z-menu);
+      padding: var(--space-3);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-popover);
+    }
+
+    .choices {
+      display: inline-flex;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+    }
+
+    legend {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    label {
+      position: relative;
+      display: inline-flex;
+    }
+
+    label + label {
+      border-inline-start: 1px solid var(--border-input);
+    }
+
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    label span {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: var(--space-3);
+      font-size: var(--font-size-sm);
+      white-space: nowrap;
+    }
+
+    label:hover span {
+      background-color: var(--tint);
+    }
+
+    /* Selected: inverted, no accent. */
+    input:checked + span {
+      color: var(--on-selected);
+      background-color: var(--selected);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    input:focus-visible + span {
+      outline: var(--focus-ring-width) solid var(--focus);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (forced-colors: active) {
+      input:checked + span {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background-color: Highlight;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,663 @@
+---
+// Site header. Sticky, on the page color with a hairline; its
+// height never changes, so it shifts no layout, and html's scroll-padding keeps anchors and focused
+// elements clear of it (base.css). Start: the logo linking home, then the main navigation: one
+// disclosure per category that has live tools (built from the catalog, so a new hub or tool appears
+// by itself), then All tools, Blog and About (each once its page is published). End: the search
+// trigger (a link to the tools directory without JavaScript), the language switcher and the theme
+// toggle. No sign-in, pricing or trial buttons. The skip link is in BaseLayout, before this.
+//
+// One navigation serves both widths, so its markup is not repeated:
+// - From 48rem it sits in the bar. Each category is a details/summary disclosure (not role="menu")
+//   whose panel drops down under its own item: the hub link with its tool count, then the hub's
+//   tools with their icons. Exclusive by `name`, so one is open at a time.
+// - Below 48rem it is a native popover opened by the Menu button: a full-height sheet under the
+//   bar, the categories as accordions, then the links, the language and the theme. While it is
+//   open the page behind neither scrolls nor takes focus (CSS :has, no script).
+// Without JavaScript every part still works (native details and popover). src/scripts/header.ts
+// adds hover with an intent delay, Escape with focus return, outside clicks and the search dialog.
+import { chevronDown, chevronForward, menu } from "../../icons";
+import { contentFormatters, type Locale, type PagePaths, t, tParts } from "../../i18n";
+import { groupByCategory } from "../../lib/catalog";
+import { pageLink, sectionPath, type SiteContext } from "../../lib/site";
+import { Search } from "lucide";
+import Icon from "../core/Icon.svelte";
+import CategoryTile from "../ui/CategoryTile.svelte";
+import InstallButton from "../ui/InstallButton.astro";
+import ShareButton from "../ui/ShareButton.astro";
+import ToolIconPlate from "../ui/ToolIconPlate.svelte";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  locale: Locale;
+  site: SiteContext;
+  /** This page's published paths per locale, for the language switcher. */
+  paths?: PagePaths | undefined;
+}
+
+const { locale, site, paths } = Astro.props;
+const current = Astro.url.pathname;
+const categories = groupByCategory(site.catalog, site.hubPaths, locale);
+const about = pageLink(site, "about");
+const links = [
+  ...(categories.length > 0 && site.directory
+    ? [{ href: sectionPath("tools", locale), label: t("nav.allTools", {}, locale) }]
+    : []),
+  ...(site.blog ? [{ href: sectionPath("blog", locale), label: t("nav.blog", {}, locale) }] : []),
+  ...(about ? [{ href: about.href, label: t(about.label, {}, locale) }] : []),
+];
+const directoryPath = categories.length > 0 && site.directory ? sectionPath("tools", locale) : null;
+const searchLabel = t("search.open", {}, locale);
+const navLabel = t("nav.label", {}, locale);
+const digits = contentFormatters(locale).number();
+const countParts = (count: number) =>
+  count === 1
+    ? [{ text: t("category.count.one", {}, locale) }]
+    : tParts("category.count.other", locale).map((part) =>
+        "text" in part ? part : { digits: digits.format(count) },
+      );
+// A hub with more tools than this lists them in two columns, so its panel stays short.
+const TWO_COLUMNS_FROM = 7;
+---
+
+<header class="site-header">
+  {site.sample && (
+    <p class="fixture-banner" role="note">
+      {t("fixture.banner", {}, locale)}
+    </p>
+  )}
+  <div class="inner">
+    <a class="home" href={sectionPath("", locale)}>
+      <Logo {locale} priority markOnNarrow />
+    </a>
+
+    <button type="button" class="menu-button" popovertarget="site-nav">
+      <Icon icon={menu} size={20} />
+      <span>{t("nav.menu", {}, locale)}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label={navLabel} popover>
+      <ul role="list" class="nav-list">
+        {categories.map((category) => {
+          const here =
+            category.hubPath === current || category.tools.some((tool) => tool.path === current);
+          return (
+            <li class="nav-item">
+              <details
+                class="category"
+                name="site-nav-category"
+                data-disclosure
+                data-hover
+                data-current={here ? "" : undefined}
+              >
+                <summary class="nav-trigger">
+                  <span>{category.name}</span>
+                  <Icon icon={chevronDown} size={16} class="chevron" />
+                </summary>
+                <div class="panel">
+                  {category.hubPath && (
+                    <div class="hub">
+                      <CategoryTile category={category.id} size={24} />
+                      <span class="hub-text">
+                        <a
+                          class="hub-link"
+                          href={category.hubPath}
+                          aria-current={category.hubPath === current ? "page" : undefined}
+                        >
+                          <span class="hub-name">{category.name}</span>
+                        </a>
+                        <span class="count">
+                          {countParts(category.tools.length).map((part) =>
+                            "text" in part ? part.text : <bdi>{part.digits}</bdi>,
+                          )}
+                        </span>
+                      </span>
+                      <Icon icon={chevronForward} size={16} class="forward" />
+                    </div>
+                  )}
+                  <ul
+                    role="list"
+                    class:list={["tools", { two: category.tools.length >= TWO_COLUMNS_FROM }]}
+                  >
+                    {category.tools.map((tool) => (
+                      <li>
+                        <a
+                          class="tool-link"
+                          href={tool.path}
+                          aria-current={tool.path === current ? "page" : undefined}
+                        >
+                          <ToolIconPlate
+                            category={tool.category}
+                            icon={tool.icon}
+                            tile={tool.tile}
+                            size="sm"
+                          />
+                          <span>{tool.name}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            </li>
+          );
+        })}
+        {links.map((link) => (
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              href={link.href}
+              aria-current={link.href === current ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="sheet-controls">
+        <div class="sheet-actions">
+          <ShareButton {locale} variant="row" />
+          <InstallButton {locale} variant="row" />
+        </div>
+        <LanguageSwitcher {locale} {paths} homes={site.homes} />
+        <ThemeToggle {locale} id="theme-sheet" variant="inline" />
+      </div>
+    </nav>
+
+    <div class="end">
+      {directoryPath && (
+        <a class="search-trigger" href={directoryPath} data-search-open>
+          <Icon icon={Search} size={18} />
+          <span class="search-text">{searchLabel}</span>
+          <kbd aria-hidden="true">/</kbd>
+        </a>
+      )}
+      <div class="wide">
+        <ShareButton {locale} variant="icon" />
+        <LanguageSwitcher {locale} {paths} homes={site.homes} compact />
+        <ThemeToggle {locale} id="theme-header" variant="menu" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import "../../scripts/chrome";
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--z-header);
+      border-block-end: 1px solid var(--hairline);
+      /* The page color, separated by the hairline. */
+      background-color: var(--paper);
+    }
+
+    /* Dev fixtures only: says the page is sample content. */
+    .fixture-banner {
+      padding: var(--space-1) var(--gutter);
+      border-block-end: 1px solid var(--hairline);
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      inline-size: min(100% - 2 * var(--gutter), var(--container-max));
+      min-block-size: var(--header-h);
+      margin-inline: auto;
+    }
+
+    .home {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      border-radius: var(--r-control);
+    }
+
+    .nav-list,
+    .tools {
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-trigger,
+    .nav-link,
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      min-block-size: 44px;
+      padding-inline: var(--space-2);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      text-decoration-line: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-trigger {
+      list-style: none;
+    }
+
+    .nav-trigger::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-trigger:hover,
+    .nav-link:hover,
+    .menu-button:hover,
+    [open] > .nav-trigger {
+      background-color: var(--tint);
+    }
+
+    /* The page is in this category, or is this link: a neutral underline. */
+    [data-current] > .nav-trigger > span,
+    .nav-link[aria-current="page"] {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.35em;
+    }
+
+    .nav-trigger :global(.chevron) {
+      color: var(--muted);
+      transition: rotate var(--dur-2) var(--ease-out);
+    }
+
+    [open] > .nav-trigger :global(.chevron) {
+      rotate: 180deg;
+    }
+
+    .hub,
+    .tool-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-block-size: 44px;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      font-size: var(--font-size-sm);
+      text-decoration-line: none;
+    }
+
+    /* The hub link's text is the category's name only; the tool count is a sibling, and
+       the link's ::after stretches its target over the whole row, so the row clicks, hovers and
+       shows the focus ring as one 44 px target, as before. */
+    .hub {
+      position: relative;
+    }
+
+    .hub-link {
+      color: inherit;
+      text-decoration-line: none;
+    }
+
+    .hub-link::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      content: "";
+    }
+
+    .hub-link:focus-visible {
+      outline: none;
+    }
+
+    .hub:has(.hub-link:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--focus);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    .hub:hover,
+    .tool-link:hover,
+    .hub:has(.hub-link[aria-current="page"]),
+    .tool-link[aria-current="page"] {
+      background-color: var(--tint);
+    }
+
+    .hub:hover .hub-name,
+    .tool-link:hover > span {
+      text-decoration-line: underline;
+    }
+
+    .tool-link[aria-current="page"] {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .hub-text {
+      display: grid;
+      flex: 1;
+    }
+
+    .hub-name {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .count {
+      color: var(--muted);
+    }
+
+    .hub :global(.forward) {
+      color: var(--muted);
+    }
+
+    .end {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-inline-start: auto;
+    }
+
+    .wide {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Looks like a field: the search lives behind it. */
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-inline-size: 13rem;
+      min-block-size: 40px;
+      padding-inline: var(--space-3) var(--space-2);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--muted);
+      background-color: var(--surface);
+      font-size: var(--font-size-sm);
+      text-decoration-line: none;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--ink);
+    }
+
+    .search-text {
+      flex: 1;
+    }
+
+    kbd {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 1.25rem;
+      padding-inline: var(--space-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      font-size: var(--font-size-sm);
+      line-height: 1.25;
+    }
+
+    /* Desktop: the navigation sits in the bar; each category drops a compact panel under its
+       item. The popover attribute only acts below 48rem, so its UA box is undone here. */
+    @media (min-width: 48rem) {
+      .menu-button,
+      .sheet-controls {
+        display: none;
+      }
+
+      .site-nav {
+        position: static;
+        display: block;
+        inline-size: auto;
+        block-size: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        color: inherit;
+        background: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+
+      .category {
+        position: relative;
+      }
+
+      .panel {
+        position: absolute;
+        inset-block-start: calc(100% + var(--space-1));
+        inset-inline-start: 0;
+        z-index: var(--z-menu);
+        display: grid;
+        gap: var(--space-1);
+        inline-size: max-content;
+        min-inline-size: 16rem;
+        max-inline-size: calc(100vw - 2 * var(--gutter));
+        padding: var(--space-2);
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-panel);
+        background-color: var(--surface);
+        box-shadow: var(--shadow-popover);
+      }
+
+      /* Kept inside the viewport: the panel hangs from its item's inline start; where that
+         would overflow the viewport (an item near the inline end, in LTR or RTL), the browser flips
+         it to hang from the item's inline end instead. Anchor positioning, so no layout is
+         read by script. Fixed, so the viewport is the box it must fit in: inside the 54 px sticky
+         header every option would overflow downwards and none would be tried. The header stays
+         put while the page scrolls, and the panel follows its anchor. Browsers without anchor
+         positioning keep the rule above. */
+      @supports (anchor-scope: --a) and (position-try-fallbacks: flip-inline) {
+        .category {
+          position: static;
+          anchor-scope: --category;
+        }
+
+        .category > summary {
+          anchor-name: --category;
+        }
+
+        .panel {
+          position: fixed;
+          position-anchor: --category;
+          inset-block-start: calc(anchor(end) + var(--space-1));
+          inset-inline-start: anchor(start);
+          position-try-fallbacks: flip-inline;
+        }
+      }
+
+      [open] > .panel {
+        animation: panel-in var(--dur-2) var(--ease-out);
+      }
+
+      .hub {
+        padding-block: var(--space-2);
+        border-block-end: 1px solid var(--hairline);
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      .tools {
+        display: grid;
+      }
+
+      .tools.two {
+        grid-template-columns: repeat(2, minmax(13rem, 1fr));
+        column-gap: var(--space-1);
+      }
+    }
+
+    /* 768–1023 px: the full logo at its 160 px minimum, the categories and the end controls on one
+       line, with tighter spacing; the trigger shrinks to its icon and shortcut. Holds
+       three hubs at 768 px; a fourth live hub moves the sheet's breakpoint up. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+      .inner,
+      .end {
+        gap: var(--space-2);
+      }
+
+      .nav-list {
+        gap: 0;
+      }
+
+      .nav-trigger,
+      .nav-link {
+        padding-inline: 6px;
+      }
+
+      .search-trigger {
+        min-inline-size: 0;
+      }
+
+      .search-text {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    /* Mobile: the Menu button opens the navigation as a full-height sheet under the bar, the
+       categories as accordions (one open at a time). */
+    @media (max-width: 47.99rem) {
+      .wide {
+        display: none;
+      }
+
+      .end {
+        order: 1;
+        gap: var(--space-2);
+      }
+
+      .menu-button {
+        order: 2;
+        padding-inline: var(--space-3);
+        border: 1px solid var(--hairline);
+        background-color: transparent;
+        font: inherit;
+        font-size: var(--font-size-sm);
+      }
+
+      .menu-button:has(+ :popover-open) {
+        background-color: var(--tint);
+      }
+
+      .site-nav {
+        position: fixed;
+        inset-block: calc(var(--header-h) + 1px) 0;
+        inset-inline: 0;
+        inline-size: auto;
+        block-size: auto;
+        max-inline-size: none;
+        max-block-size: none;
+        margin: 0;
+        padding-block: var(--space-2) var(--space-12);
+        padding-inline: var(--gutter);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 0;
+        color: var(--ink);
+        background-color: var(--paper);
+      }
+
+      .site-nav:popover-open {
+        display: grid;
+        align-content: start;
+        gap: var(--space-6);
+        animation: sheet-in var(--dur-2) var(--ease-out);
+      }
+
+      .nav-list > li + li {
+        border-block-start: 1px solid var(--hairline);
+      }
+
+      .nav-trigger,
+      .nav-link {
+        inline-size: 100%;
+        justify-content: space-between;
+        min-block-size: 52px;
+        font-size: var(--font-size-md);
+      }
+
+      .panel {
+        display: grid;
+        padding-block-end: var(--space-2);
+      }
+
+      .hub,
+      .tool-link {
+        min-block-size: 48px;
+        font-size: var(--font-size-md);
+      }
+
+      .sheet-controls {
+        display: grid;
+        gap: var(--space-6);
+      }
+
+      .sheet-actions {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      /* While the sheet is open the page behind it neither scrolls nor takes focus: hidden content
+         leaves the tab order and the accessibility tree, and its layout is unchanged. */
+      :global(html:has(#site-nav:popover-open)) {
+        overflow: hidden;
+      }
+
+      :global(body:has(#site-nav:popover-open) > :is(main, footer)) {
+        visibility: hidden;
+      }
+    }
+
+    /* Below 30rem the search trigger keeps its icon only; its name stays for screen readers. */
+    @media (max-width: 29.99rem) {
+      .search-trigger {
+        justify-content: center;
+        min-inline-size: 44px;
+        min-block-size: 44px;
+        padding-inline: var(--space-2);
+      }
+
+      .search-trigger kbd {
+        display: none;
+      }
+
+      .search-text {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    @keyframes panel-in {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes sheet-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+  }
+</style>

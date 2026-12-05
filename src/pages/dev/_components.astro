@@ -1,0 +1,804 @@
+---
+// Dev-only design preview at /dev/components/ (injected by astro.config.mjs under `astro dev`
+// only): tokens, core components in every state, and BaseLayout and ToolLayout in frames. Loads index.css and
+// the Latin preload itself, without BaseLayout's header and footer, so the Tab-order tests see
+// only the components. Sections marked `data-capture` are captured by
+// scripts/design-review/screenshots.ts; cells marked `data-force` get their pseudo-class forced
+// there.
+import { ArrowRight, Check, CircleAlert, Copy, Download, Info, Upload } from "lucide";
+import Icon from "../../components/core/Icon.svelte";
+import { latinFontUrl } from "../../config/fonts";
+import {
+  isColorToken,
+  PAIRS,
+  parseTokens,
+  ratioOf,
+  resolve,
+  SCHEMES,
+  TEXT,
+  toHex,
+} from "../../styles/contrast";
+import "../../styles/index.css";
+import tokensCss from "../../styles/tokens.css?raw";
+import Button from "../../components/core/Button.svelte";
+import Card from "../../components/core/Card.svelte";
+import Field from "../../components/core/Field.svelte";
+import DropzoneDemo from "./_DropzoneDemo.svelte";
+import DropzoneStates from "./_DropzoneStates.svelte";
+import KeyboardDemo from "./_KeyboardDemo.svelte";
+
+const themes = parseTokens(tokensCss);
+const tokens = themes.light;
+const names = [...tokens.keys()];
+const valueOf = (name: string): string => tokens.get(name) ?? "";
+type Scheme = (typeof SCHEMES)[number];
+const hexOf = (scheme: Scheme, name: string): string =>
+  toHex(resolve(themes[scheme], `var(${name})`));
+
+// Colors: every pair from the contrast test that involves the token, either way round, in light
+// and dark. Tokens in no pair are decorative and are shown on the two page surfaces without a
+// minimum. Chips use the resolved hex, so both schemes show at once.
+interface Row {
+  scheme: Scheme;
+  fg: string;
+  bg: string;
+  chip: string;
+  ratio: number;
+  min: number | undefined;
+}
+
+const DECORATIVE_BGS = ["--paper", "--surface"];
+
+function rowsFor(name: string): Row[] {
+  const pairs = PAIRS.filter((pair) => pair.fg === name || pair.bg === name);
+  const list =
+    pairs.length > 0
+      ? pairs
+      : DECORATIVE_BGS.map((bg) => ({ fg: name, bg, min: undefined as number | undefined }));
+  return SCHEMES.flatMap((scheme) =>
+    list.map(({ fg, bg, min }) => ({
+      scheme,
+      fg,
+      bg,
+      chip: `--fg: ${hexOf(scheme, fg)}; --bg: ${hexOf(scheme, bg)}`,
+      ratio: ratioOf(themes[scheme], fg, bg),
+      min,
+    })),
+  );
+}
+
+const colorGroups: { title: string; test: (name: string) => boolean }[] = [
+  {
+    title: "Surfaces",
+    test: (n) => ["--paper", "--surface-top", "--surface", "--tint"].includes(n),
+  },
+  { title: "Text", test: (n) => ["--ink", "--muted"].includes(n) },
+  { title: "Lines", test: (n) => ["--hairline", "--border-input"].includes(n) },
+  { title: "Primary button", test: (n) => /^--(accent|on-accent)/.test(n) },
+  { title: "Focus and selection", test: (n) => /^--(focus|selected|on-selected)$/.test(n) },
+  { title: "Status", test: (n) => /^--(danger|success|warning)$/.test(n) },
+  { title: "Chart series", test: (n) => n.startsWith("--chart-") },
+  // Only on category and tool icons and their plates.
+  { title: "Category icons and plates", test: (n) => n.startsWith("--cat-") },
+];
+const colorNames = names.filter((name) => isColorToken(tokens, name));
+const ungrouped = colorNames.filter((name) => !colorGroups.some((group) => group.test(name)));
+if (ungrouped.length > 0) throw new Error(`No preview group for ${ungrouped.join(", ")}`);
+const colors = colorGroups.map(({ title, test }) => ({
+  title,
+  swatches: colorNames.filter(test).map((name) => ({
+    name,
+    schemes: SCHEMES.map((scheme) => ({
+      scheme,
+      value: themes[scheme].get(name) ?? "",
+      hex: hexOf(scheme, name),
+    })),
+    rows: rowsFor(name),
+  })),
+}));
+
+// Scales, straight from tokens.css.
+const remToPx = (value: string): string => {
+  const rem = /^(\d*\.?\d+)rem$/.exec(value)?.[1];
+  return rem === undefined ? value : `${value} = ${Number(rem) * 16}px`;
+};
+const named = (prefix: string) =>
+  names.filter((name) => name.startsWith(prefix)).map((name) => ({ name, value: valueOf(name) }));
+const fontSizes = named("--font-size-");
+const fontWeights = named("--font-weight-");
+const lineHeights = named("--line-height-");
+const spaces = named("--space-");
+const radii = named("--r-");
+const motion = [...named("--dur-"), ...named("--ease-")];
+
+const variants = ["primary", "secondary", "ghost"] as const;
+const sizes = ["md", "sm"] as const;
+const formats = [
+  { value: "jpg", label: "JPG" },
+  { value: "png", label: "PNG" },
+  { value: "webp", label: "WebP" },
+];
+
+// States. `force` lists the pseudo-classes the screenshot script forces on the cell's control.
+const buttonStates = [
+  { state: "default", force: undefined, disabled: false, loading: false },
+  { state: "hover", force: "hover", disabled: false, loading: false },
+  { state: "active", force: "hover active", disabled: false, loading: false },
+  { state: "focus-visible", force: "focus-visible", disabled: false, loading: false },
+  { state: "disabled", force: undefined, disabled: true, loading: false },
+  { state: "loading", force: undefined, disabled: false, loading: true },
+];
+const fieldStates = [
+  { state: "default", force: undefined, disabled: false, error: undefined },
+  { state: "hover", force: "hover", disabled: false, error: undefined },
+  { state: "focus-visible", force: "focus-visible", disabled: false, error: undefined },
+  { state: "disabled", force: undefined, disabled: true, error: undefined },
+  { state: "error", force: undefined, disabled: false, error: "Enter a valid value." },
+];
+const fieldTypes = [
+  { type: "text", label: "Text" },
+  { type: "number", label: "Number" },
+  { type: "select", label: "Select" },
+  { type: "textarea", label: "Textarea" },
+  { type: "color", label: "Color" },
+  { type: "checkbox", label: "Checkbox" },
+  { type: "radio", label: "Radio" },
+] as const;
+
+const iconSizes = [16, 20, 24, 32];
+const iconColors = ["ink", "muted", "danger", "success", "warning"];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Design preview (dev)</title>
+    <link rel="preload" href={latinFontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main aria-label="Design preview">
+      <div class="preview">
+        <header class="intro">
+          <h1>Design preview</h1>
+          <p>
+            Tokens, core components and the page layout. Hover, active and focus-visible cells are
+            forced by <code>pnpm design:screenshots</code>; in a browser, hover or focus them
+            yourself, or use DevTools › Force state.
+          </p>
+        </header>
+
+        <section aria-labelledby="colors-title" data-capture="01-colors">
+          <h2 id="colors-title">Colors</h2>
+          <p class="note">
+            Ratios from <code>src/styles/contrast.ts</code>, the function the token test uses, in
+            light and dark (prefers-color-scheme). Each pair shows its minimum: {TEXT}:1 for text,
+            3:1 for borders and focus.
+          </p>
+          {colors.map(({ title, swatches }) => (
+            <>
+              <h3>{title}</h3>
+              <div class="swatches">
+                {swatches.map(({ name, schemes, rows }) => (
+                  <div class="swatch">
+                    <div class="swatch-colors">
+                      {schemes.map(({ hex }) => (
+                        <div class="swatch-color" style={`--swatch: ${hex}`} />
+                      ))}
+                    </div>
+                    <div class="swatch-body">
+                      <p class="token">{name}</p>
+                      {schemes.map(({ scheme, value, hex }) => (
+                        <p class="value">
+                          {scheme}: <code>{value}</code> {value === hex ? "" : hex}
+                        </p>
+                      ))}
+                      <ul class="pairs">
+                        {rows.map(({ scheme, fg, bg, chip, ratio, min }) => (
+                          <li>
+                            <span class="chip" style={chip}>
+                              {min === TEXT ? "Aa" : <span class="chip-mark" />}
+                            </span>
+                            <span>
+                              {scheme}, {fg === name ? `on ${bg}` : `under ${fg}`}{" "}
+                              <strong>{ratio.toFixed(2)}:1</strong>{" "}
+                              {min === undefined
+                                ? "(decorative, no minimum)"
+                                : `(min ${min}:1, ${ratio >= min ? "pass" : "FAIL"})`}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          ))}
+        </section>
+
+        <section aria-labelledby="type-title" data-capture="02-typography">
+          <h2 id="type-title">Typography</h2>
+          <p>Suliaman İbrahim</p>
+          <p class="name-heading">Suliaman İbrahim</p>
+          <h3>Sizes</h3>
+          <ul class="specimens">
+            {fontSizes.map(({ name, value }) => (
+              <li>
+                <p class="token">
+                  {name} <span class="value">{remToPx(value)}</span>
+                </p>
+                <p style={`font-size: var(${name})`}>
+                  Built by Suliaman İbrahim. Files stay on your device.
+                </p>
+              </li>
+            ))}
+          </ul>
+          <h3>Weights and line heights</h3>
+          <ul class="specimens">
+            {fontWeights.map(({ name, value }) => (
+              <li>
+                <p class="token">
+                  {name} <span class="value">{value}</span>
+                </p>
+                <p class="weight" style={`font-weight: var(${name})`}>
+                  Suliaman İbrahim, Çığ, şiş, İğne
+                </p>
+              </li>
+            ))}
+            {lineHeights.map(({ name, value }) => (
+              <li>
+                <p class="token">
+                  {name} <span class="value">{value}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <h3>Figures</h3>
+          <ul class="specimens">
+            <li>
+              <p class="token">Body text</p>
+              <p class="figures-sample">0O 1lI 10.05 IL-1001</p>
+            </li>
+            <li>
+              <p class="token">
+                .figures <span class="value">zero, tabular-nums</span>
+              </p>
+              <p class="figures-sample figures">0O 1lI 10.05 IL-1001</p>
+            </li>
+          </ul>
+          <h3>Running text</h3>
+          <p class="sample">
+            Body text sample for the fallback swap. Pack my box with five dozen liquor jugs, then
+            sphinx of black quartz, judge my vow. Amazingly few discotheques provide jukeboxes. The
+            five boxing wizards jump quickly, and how vexingly quick daft zebras jump. Jackdaws love
+            my big sphinx of quartz while a wizard's job is to vex chumps quickly in fog.
+          </p>
+          <p>Çığ, şiş, İğne, Ödül, Ünlü, IĞDIR, ŞİŞLİ</p>
+        </section>
+
+        <section aria-labelledby="scales-title" data-capture="03-scales">
+          <h2 id="scales-title">Spacing, radius and motion</h2>
+          <h3>Spacing (4px base)</h3>
+          <ul class="specimens">
+            {spaces.map(({ name, value }) => (
+              <li class="space">
+                <p class="token">
+                  {name} <span class="value">{remToPx(value)}</span>
+                </p>
+                <span class="space-bar" style={`inline-size: var(${name})`} />
+              </li>
+            ))}
+          </ul>
+          <h3>Radius</h3>
+          <div class="row">
+            {radii.map(({ name, value }) => (
+              <div class="shape-item">
+                <span class="shape" style={`border-radius: var(${name})`} />
+                <p class="token">{name}</p>
+                <p class="value">{remToPx(value)}</p>
+              </div>
+            ))}
+          </div>
+          <h3>Motion</h3>
+          <ul class="specimens">
+            {motion.map(({ name, value }) => (
+              <li>
+                <p class="token">
+                  {name} <span class="value">{value}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p class="note">Durations drop to 0ms under prefers-reduced-motion.</p>
+        </section>
+
+        <section aria-labelledby="buttons-title" data-capture="04-buttons">
+          <h2 id="buttons-title">Button</h2>
+          {sizes.map((size) => (
+            <>
+              <h3>Size {size}</h3>
+              <div class="row" data-testid={`buttons-${size}`}>
+                {variants.map((variant) => (
+                  <Button {variant} {size}>
+                    {variant}
+                  </Button>
+                ))}
+                <Button {size} icon={Download}>
+                  Download
+                </Button>
+                <Button {size} variant="secondary" icon={ArrowRight} iconPosition="end">
+                  Next
+                </Button>
+                <Button {size} variant="ghost" icon={Copy} label={`Copy (${size})`} />
+                <Button {size} disabled>
+                  Disabled
+                </Button>
+                <Button {size} variant="secondary" loading>
+                  Loading
+                </Button>
+                <Button {size} href="#fields-title">
+                  Link primary
+                </Button>
+                <Button {size} variant="ghost" href="#cards-title">
+                  Link ghost
+                </Button>
+              </div>
+            </>
+          ))}
+          <h3>States</h3>
+          <p class="note">State specimens are left out of the Tab order.</p>
+          {sizes.map((size) =>
+            variants.map((variant) => (
+              <div class="states">
+                <p class="states-title">
+                  {variant}, {size}
+                </p>
+                {buttonStates.map(({ state, force, disabled, loading }) => (
+                  <div class="cell" data-force={force}>
+                    <p class="caption">{state}</p>
+                    <Button {variant} {size} {disabled} {loading} tabindex={-1}>
+                      {variant}
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )),
+          )}
+        </section>
+
+        <section aria-labelledby="fields-title" data-capture="05-fields">
+          <h2 id="fields-title">Field</h2>
+          <div class="grid">
+            <Field type="text" label="Title" hint="Shown on the result." required />
+            <Field type="number" label="Years" value={10} min={1} max={50} />
+            <Field type="text" label="Email" value="name@" error="Enter a full email address." />
+            <Field type="text" label="Locked" value="Read only here" disabled />
+            <Field type="select" label="Format" options={formats} value="webp" />
+            <Field type="textarea" label="Notes" hint="Up to 200 characters." />
+            <Field type="color" label="Foreground" />
+            <Field type="checkbox" label="Keep metadata" hint="Off by default." />
+            <Field type="checkbox" label="Accept the terms" required error="Accept to continue." />
+            <Field
+              type="radio"
+              label="Output format"
+              options={formats}
+              value="jpg"
+              hint="Pick one."
+              required
+            />
+            <Field
+              type="radio"
+              label="Quality"
+              options={[
+                { value: "low", label: "Low" },
+                { value: "high", label: "High", disabled: true },
+              ]}
+              error="Pick a quality."
+            />
+          </div>
+          <h3>States</h3>
+          <p class="note">State specimens are left out of the Tab order.</p>
+          {fieldTypes.map((field) => (
+            <div class="states">
+              <p class="states-title">{field.label}</p>
+              {fieldStates.map(({ state, force, disabled, error }) => (
+                <div class="cell" data-force={force}>
+                  <p class="caption">{state}</p>
+                  {(() => {
+                    const common = {
+                      label: `${field.label} (${state})`,
+                      disabled,
+                      error,
+                      tabindex: -1,
+                    };
+                    switch (field.type) {
+                      case "text":
+                        return <Field type="text" value="Sample text" {...common} />;
+                      case "number":
+                        return <Field type="number" value={12} {...common} />;
+                      case "select":
+                        return <Field type="select" options={formats} value="png" {...common} />;
+                      case "textarea":
+                        return <Field type="textarea" value="Longer text" {...common} />;
+                      case "color":
+                        return <Field type="color" {...common} />;
+                      case "checkbox":
+                        return <Field type="checkbox" checked {...common} />;
+                      case "radio":
+                        return <Field type="radio" options={formats} value="jpg" {...common} />;
+                    }
+                  })()}
+                </div>
+              ))}
+            </div>
+          ))}
+        </section>
+
+        <section aria-labelledby="dropzone-title" data-capture="06-dropzone">
+          <h2 id="dropzone-title">Dropzone</h2>
+          <DropzoneDemo client:load />
+          <h3>States</h3>
+          <DropzoneStates client:load />
+        </section>
+
+        <section aria-labelledby="cards-title" data-capture="07-card-icon">
+          <h2 id="cards-title">Card</h2>
+          <div class="grid">
+            <Card padding="sm">
+              <p>Div, padding sm.</p>
+            </Card>
+            <Card>
+              <p>Div, padding md.</p>
+            </Card>
+            <Card as="section" padding="lg" aria-labelledby="card-section-title">
+              <h3 slot="header" id="card-section-title">
+                Section card
+              </h3>
+              <p>Section, padding lg, with a header.</p>
+            </Card>
+            <Card as="article" aria-labelledby="card-article-title">
+              <h3 slot="header" id="card-article-title">
+                Article card
+              </h3>
+              <p>Article, padding md, with a header.</p>
+            </Card>
+          </div>
+          <h2 id="icons-title">Icon</h2>
+          <p class="note">
+            Lucide, stroke width 2. Decorative icons are hidden from assistive tech; the last one
+            has a label.
+          </p>
+          <div class="row">
+            {iconSizes.map((size) => (
+              <div class="shape-item">
+                <Icon icon={Upload} {size} />
+                <p class="value">{size}px</p>
+              </div>
+            ))}
+            <div class="shape-item">
+              <Icon icon={Info} label="Information" />
+              <p class="value">labelled</p>
+            </div>
+          </div>
+          <div class="row">
+            {iconColors.map((color) => (
+              <div class="shape-item">
+                <span class="icon-color" style={`color: var(--${color})`}>
+                  <Icon icon={color === "danger" ? CircleAlert : Check} />
+                </span>
+                <p class="value">--{color}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="interactive-title">
+          <h2 id="interactive-title">Interactive</h2>
+          <KeyboardDemo client:load />
+        </section>
+      </div>
+
+      <section class="layout" aria-labelledby="layout-title" data-capture="08-layout">
+        <div class="preview layout-head">
+          <h2 id="layout-title">BaseLayout with Header and Footer</h2>
+          <p class="note">The home page in a full-width frame, sized to its content.</p>
+        </div>
+        <iframe
+          class="frame"
+          src="/"
+          title="Home page with BaseLayout, header and footer"
+          loading="lazy"
+          data-autosize
+        ></iframe>
+      </section>
+
+      <section class="layout" aria-labelledby="tool-layout-title" data-capture="09-tool-layout">
+        <div class="preview layout-head">
+          <h2 id="tool-layout-title">ToolLayout</h2>
+          <p class="note">
+            The demo tool page (/dev/tool-layout/) in a full-width frame: every section in order,
+            with the ad slot shown as it renders with ADS_ENABLED on.
+          </p>
+        </div>
+        <iframe
+          class="frame"
+          src="/dev/tool-layout/"
+          title="Demo tool page with ToolLayout"
+          loading="lazy"
+          data-autosize
+        ></iframe>
+      </section>
+
+      <section class="layout" aria-labelledby="hub-layout-title" data-capture="10-hub-layout">
+        <div class="preview layout-head">
+          <h2 id="hub-layout-title">HubLayout</h2>
+          <p class="note">
+            The demo finance hub (/dev/hub-layout/) in a full-width frame: trail, heading, intro and
+            the live demo tools.
+          </p>
+        </div>
+        <iframe
+          class="frame"
+          src="/dev/hub-layout/"
+          title="Demo hub page with HubLayout"
+          loading="lazy"
+          data-autosize
+        ></iframe>
+      </section>
+    </main>
+  </body>
+</html>
+
+<script>
+  // Grows each frame to its document's height. The frame is first collapsed, because the layout's
+  // body has min-height: 100dvh, which inside a frame is the frame's own height.
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-autosize]")) {
+    const fit = () => {
+      const root = frame.contentDocument?.documentElement;
+      if (!root) return;
+      frame.style.blockSize = "0px";
+      frame.style.blockSize = `${root.scrollHeight}px`;
+    };
+    frame.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+  }
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .preview {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      padding: var(--space-8) var(--space-4);
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .intro p {
+      max-inline-size: 48rem;
+    }
+
+    .note,
+    .caption,
+    .value,
+    .states-title {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    .caption,
+    .states-title {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .token {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      overflow-wrap: anywhere;
+    }
+
+    .value {
+      overflow-wrap: anywhere;
+    }
+
+    .sample {
+      max-inline-size: 40rem;
+    }
+
+    .name-heading {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-extrabold);
+    }
+
+    .figures-sample {
+      font-size: var(--font-size-2xl);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .grid,
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+      align-items: start;
+      gap: var(--space-6);
+    }
+
+    .swatches {
+      gap: var(--space-4);
+    }
+
+    .swatch {
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+    }
+
+    .swatch-colors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .swatch-color {
+      block-size: var(--space-12);
+      background-color: var(--swatch);
+    }
+
+    .swatch-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-3);
+    }
+
+    .pairs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      margin: var(--space-2) 0 0;
+      padding: 0;
+      font-size: var(--font-size-sm);
+      list-style: none;
+    }
+
+    .pairs li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      overflow-wrap: anywhere;
+    }
+
+    .chip {
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      inline-size: calc(var(--space-8) + var(--space-2));
+      block-size: var(--space-8);
+      font-weight: var(--font-weight-bold);
+      color: var(--fg);
+      background-color: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+    }
+
+    .chip-mark {
+      inline-size: var(--space-4);
+      block-size: var(--space-4);
+      background-color: var(--fg);
+      border-radius: 50%;
+    }
+
+    .specimens {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .space {
+      display: grid;
+      grid-template-columns: minmax(0, 14rem) 1fr;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .space-bar {
+      block-size: var(--space-4);
+      background-color: var(--ink);
+    }
+
+    .shape-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      min-inline-size: 6rem;
+    }
+
+    .shape {
+      inline-size: var(--space-16);
+      block-size: var(--space-16);
+      background-color: var(--tint);
+      border: 1px solid var(--border-input);
+    }
+
+    .icon-color {
+      display: inline-flex;
+    }
+
+    .states {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      align-items: start;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .states:has(:global(.field)) {
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    }
+
+    .states-title {
+      grid-column: 1 / -1;
+      color: var(--ink);
+    }
+
+    .cell {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-2);
+      min-inline-size: 0;
+    }
+
+    .cell > :global(.field) {
+      align-self: stretch;
+    }
+
+    .layout {
+      gap: 0;
+      padding-block-end: var(--space-8);
+    }
+
+    .layout-head {
+      gap: var(--space-3);
+      padding-block-end: var(--space-4);
+    }
+
+    .frame {
+      display: block;
+      inline-size: 100%;
+      block-size: 40rem;
+      border: 0;
+      border-block: 1px solid var(--hairline);
+    }
+  }
+</style>

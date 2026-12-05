@@ -1,0 +1,32 @@
+import type { ToolMeta } from "../types";
+import { compute } from "./logic";
+
+const tool: ToolMeta = {
+  id: "__ID__",
+  category: "__CATEGORY__",
+  release: __RELEASE__,
+  // Confirm the slug against keyword data before release.
+  slugs: { en: "__ID__" },
+  // The UI string namespaces (or key prefixes) the island uses: `ui.<ns>.*` (src/i18n).
+  strings: [],
+  related: [],
+  nextStep: null,
+  // The worked example: logic.ts on the frontmatter `example` at build time.
+  // Check every input and name the key in the error; add `formats` for currency or percent.
+  example: {
+    compute: (inputs) => {
+      const { value } = inputs;
+      if (typeof value !== "number") throw new Error('example input "value" must be a number');
+      return compute({ value });
+    },
+  },
+  stateKeys: { value: "x" },
+  sensitiveKeys: [],
+  schema: { howTo: false },
+  // "files" for a tool that takes files; add `notice` for a YMYL tool (finance, health).
+  privacy: "inputs",
+  icon: "wrench",
+  needs: { worker: false, wasm: [] },
+};
+
+export default tool;

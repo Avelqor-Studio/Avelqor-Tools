@@ -1,0 +1,14 @@
+# National Bureau for Revenue (Bahrain): "VAT FAQs". Served in Arabic to a client without a language cookie.
+url: https://www.nbr.gov.bh/vat_faqs
+method: page
+keep: ^واعتبارًا من 1 يناير 2022
+keep: ^النسبة الأساسية \(
+keep: ^تخضع كافة السلع والخدمات للقيمة المضافة بالنسبة الأساسية
+retrieved: 2026-11-30
+final-url: https://www.nbr.gov.bh/vat_faqs
+sha256: f58dac55fef04fce95c1789863a3421639d0a3424aa7a1818beb064d831d69aa
+bytes: 119413
+---
+واعتبارًا من 1 يناير 2022، تم تعديل النسبة الأساسية للقيمة المضافة على أن تكون بنسبة 10%.
+تخضع كافة السلع والخدمات للقيمة المضافة بالنسبة الأساسية 10%، ما لم تخضع على وجه التحديد لنسبة الصفر بالمئة أو إعفائها بموجب القانون ولائحته التنفيذية.
+النسبة الأساسية (10%):

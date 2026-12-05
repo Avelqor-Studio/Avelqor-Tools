@@ -1,0 +1,76 @@
+---
+// RelatedToolCard: "Tool used in this guide", only for a live tool with content in the
+// page's locale (the caller passes null otherwise and nothing renders). No client JS.
+import { type Locale, t } from "../../i18n";
+import type { CatalogTool } from "../../lib/catalog";
+import ToolIconPlate from "../ui/ToolIconPlate.svelte";
+
+interface Props {
+  tool: CatalogTool | null;
+  locale: Locale;
+}
+
+const { tool, locale } = Astro.props;
+---
+
+{tool && (
+  <aside class="related-tool" aria-labelledby="related-tool-title">
+    <ToolIconPlate category={tool.category} icon={tool.icon} tile={tool.tile} />
+    <div>
+      <p class="label" id="related-tool-title">
+        {t("article.toolUsed", {}, locale)}
+      </p>
+      <a href={tool.path}>{tool.name}</a>
+      <p class="summary">{tool.summary}</p>
+    </div>
+  </aside>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .related-tool {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .related-tool:hover {
+      border-color: var(--border-input);
+    }
+
+    .label {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    a {
+      font-weight: var(--font-weight-semibold);
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .related-tool:hover a,
+    a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    .summary {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+// Avelqor tool and category icons: the supplied 32×32 two-plate set
+// (RULES.md, icons.json), copied byte for byte into ./svg/ after the conformance check. Colors come
+// from the `.ti` rules in src/styles/tool-icons.css and the category tokens: the
+// files hold classes, never colors. No tool or category icon mirrors in right-to-left layouts.
+// Only icons for registered tools and live categories are here; a tool adds its tile in the same
+// change as its tool.ts. Categories without a supplied tile (developer, text) keep the fallback:
+// no category plate (a category color never appears without its icon). Tiles for hubs that have
+// not published yet wait in ./prepared/ and are wired with the hub: `business` was
+// wired with its first tools.
+import type { CategoryId } from "../tools/types";
+import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
+import business from "./svg/business.svg?raw";
+import compoundInterest from "./svg/compound-interest.svg?raw";
+import exifRemove from "./svg/exif-remove.svg?raw";
+import finance from "./svg/finance.svg?raw";
+import image from "./svg/image.svg?raw";
+import imageConvert from "./svg/image-convert.svg?raw";
+import imageResize from "./svg/image-resize.svg?raw";
+import inflationCalculator from "./svg/inflation-calculator.svg?raw";
+import investmentCalculator from "./svg/investment-calculator.svg?raw";
+import loanCalculator from "./svg/loan-calculator.svg?raw";
+import markupCalculator from "./svg/markup-calculator.svg?raw";
+import profitMarginCalculator from "./svg/profit-margin-calculator.svg?raw";
+import qr from "./svg/qr.svg?raw";
+import qrGenerator from "./svg/qr-generator.svg?raw";
+import qrVcard from "./svg/qr-vcard.svg?raw";
+import qrWifi from "./svg/qr-wifi.svg?raw";
+import retirementCalculator from "./svg/retirement-calculator.svg?raw";
+import roiCalculator from "./svg/roi-calculator.svg?raw";
+import savingsGoalCalculator from "./svg/savings-goal-calculator.svg?raw";
+import vatCalculator from "./svg/vat-calculator.svg?raw";
+
+/** Tool tiles by key; `ToolMeta.tile` names one. */
+export const TOOL_TILES = {
+  "break-even-calculator": breakEvenCalculator,
+  "compound-interest": compoundInterest,
+  "exif-remove": exifRemove,
+  "image-convert": imageConvert,
+  "image-resize": imageResize,
+  "inflation-calculator": inflationCalculator,
+  "investment-calculator": investmentCalculator,
+  "loan-calculator": loanCalculator,
+  "markup-calculator": markupCalculator,
+  "profit-margin-calculator": profitMarginCalculator,
+  "qr-generator": qrGenerator,
+  "qr-vcard": qrVcard,
+  "qr-wifi": qrWifi,
+  "retirement-calculator": retirementCalculator,
+  "roi-calculator": roiCalculator,
+  "savings-goal-calculator": savingsGoalCalculator,
+  "vat-calculator": vatCalculator,
+} as const satisfies Readonly<Record<string, string>>;
+
+export type ToolTileName = keyof typeof TOOL_TILES;
+
+/** Category tiles; a category missing here has no supplied tile. */
+export const CATEGORY_TILES: Readonly<Partial<Record<CategoryId, string>>> = {
+  finance,
+  business,
+  image,
+  qr,
+};
+
+/**
+ * The tile as inline SVG at `size` px, decorative: `aria-hidden` and `focusable="false"` added to
+ * the supplied root (the tool's or category's name is always shown as text beside it).
+ */
+export function tileMarkup(svg: string, size: number): string {
+  return svg.replace(
+    /^<svg /,
+    `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false" `,
+  );
+}

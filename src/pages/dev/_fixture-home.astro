@@ -1,0 +1,15 @@
+---
+// Dev-only Home fixture at /dev/fixtures/home/<locale>-<count>/, injected by
+// astro.config.mjs under `astro dev` only: the real HomePage with labelled sample tools (0, 1, 3 or
+// 12), unreviewed sample Arabic strings and three sample articles. Never built.
+import HomePage from "../../components/home/HomePage.astro";
+import { FIXTURE_YEAR, parseVariant, sampleSite, variantPaths } from "./_fixtures/data";
+import { sampleArticles } from "./_fixtures/article";
+
+export const getStaticPaths = variantPaths;
+
+const { locale, count } = parseVariant(Astro.params.variant);
+const site = sampleSite(count, locale);
+---
+
+<HomePage {locale} {site} articles={sampleArticles(locale)} year={FIXTURE_YEAR} />

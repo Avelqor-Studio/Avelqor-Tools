@@ -1,0 +1,12 @@
+---
+// The English blog index, /blog/ and /blog/page/<n>/. Built only once an article is
+// published in this locale (src/pages/_blog-paths.ts).
+import BlogIndex from "../../components/blog/BlogIndex.astro";
+import { blogIndexPaths } from "../_blog-paths";
+
+export const getStaticPaths = () => blogIndexPaths("en");
+
+const { articles, current, total, locale, paths } = Astro.props;
+---
+
+<BlogIndex {articles} {current} {total} {locale} {paths} />

@@ -1,0 +1,46 @@
+---
+// A tool page: ToolLayout with every slot wired. src/pages/[slug].astro passes the
+// copy already filled by resolveToolData(), the Markdown body filled by fillBodyHtml() (values
+// HTML-escaped) and the tool's island as the default slot (src/tools/ToolIsland.astro). The same
+// filled data feeds ToolLayout (and so the JSON-LD), the worked example and the FAQ (decisions
+// 008, 009). AdSlot follows ADS_ENABLED.
+import type { ToolData } from "../../lib/content/schemas";
+import type { Locale } from "../../i18n";
+import type { SiteContext } from "../../lib/site";
+import { type Registry, registry as siteRegistry } from "../../tools/registry";
+import type { ToolMeta } from "../../tools/types";
+import AdSlot from "./AdSlot.astro";
+import Faq from "./Faq.astro";
+import NextStepCard from "./NextStepCard.astro";
+import RelatedTools from "./RelatedTools.astro";
+import ToolLayout from "./ToolLayout.astro";
+import type { ToolSummaries } from "./tool-links";
+import WorkedExample from "./WorkedExample.astro";
+
+interface Props {
+  tool: ToolMeta;
+  /** The copy filled by resolveToolData(). */
+  data: ToolData;
+  /** The rendered Markdown body filled by fillBodyHtml(). */
+  body: string;
+  summaries: ToolSummaries;
+  locale: Locale;
+  /** The site registry by default; tests pass their own. */
+  registry?: Registry;
+  /** The site context; loaded from content by BaseLayout unless a test or fixture passes one. */
+  site?: SiteContext;
+}
+
+const { tool, data, body, summaries, locale, registry = siteRegistry, site } = Astro.props;
+const links = { tool, summaries, locale, registry };
+---
+
+<ToolLayout {tool} {data} {locale} {...(site ? { site } : {})}>
+  <slot />
+  <NextStepCard slot="next-step" {...links} />
+  <AdSlot slot="ad" {locale} />
+  <Fragment slot="how-it-works" set:html={body} />
+  <WorkedExample slot="worked-example" rows={data.workedExample} {locale} />
+  <Faq slot="faq" items={data.faq} {locale} />
+  <RelatedTools slot="related" {...links} />
+</ToolLayout>

@@ -1,0 +1,13 @@
+---
+// Dev-only tools directory fixture at /dev/fixtures/tools/<locale>-<count>/, injected
+// by astro.config.mjs under `astro dev` only: the real DirectoryPage with labelled sample tools (0,
+// 1, 3 or 12) and unreviewed sample Arabic strings. Never built.
+import DirectoryPage from "../../components/directory/DirectoryPage.astro";
+import { FIXTURE_YEAR, parseVariant, sampleSite, variantPaths } from "./_fixtures/data";
+
+export const getStaticPaths = variantPaths;
+
+const { locale, count } = parseVariant(Astro.params.variant);
+---
+
+<DirectoryPage {locale} site={sampleSite(count, locale)} year={FIXTURE_YEAR} />

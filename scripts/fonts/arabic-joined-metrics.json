@@ -1,0 +1,92 @@
+{
+  "generatedBy": "scripts/fonts/arabic_metrics.ts",
+  "method": "Σ freq × canvas measureText width at 100 px, Avelqor Arabic over the fallback, on the site's joined Arabic tokens",
+  "corpus": {
+    "tokens": 1817,
+    "occurrences": 6350,
+    "arabicCodePoints": 45
+  },
+  "referenceHhea": {
+    "unitsPerEm": 1000,
+    "ascent": 1085,
+    "descent": -415,
+    "lineGap": 0
+  },
+  "fontFiles": {
+    "public/fonts/avelqor-arabic-400.f391db68.woff2": "f391db6869a440f33da22ef466de839a1525f93818e90417198c9969b6c446ef",
+    "public/fonts/avelqor-arabic-600.64ca387e.woff2": "64ca387e33f52e247c04d711ed9630ea343d1fe9124785a63ef345653f5ef41f",
+    "C:/Windows/Fonts/segoeui.ttf": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+    "C:/Windows/Fonts/segoeuib.ttf": "b169e636719880976a97e94e3b1cb3dbe5f4a38eabc037bf9f2a9165154c3ad2",
+    "C:/Windows/Fonts/arial.ttf": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404",
+    "C:/Windows/Fonts/arialbd.ttf": "4d59199834e7439c67ea4949407639961060b21b173833f566eb60ac6fd8f5af",
+    "%TEMP%/avelqor-fonts/NotoSansArabic-Regular.ttf": "bd86ca02f087d7f3c3788ba458fb6b73744c7639ed276b8d870dba6def6c40d0",
+    "%TEMP%/avelqor-fonts/NotoSansArabic-Bold.ttf": "f4cb79f842a07d1bcf597879574358fb7010f73761396d1d0f2445dfedb4d2ca",
+    "%TEMP%/avelqor-fonts/DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+    "%TEMP%/avelqor-fonts/DejaVuSans-Bold.ttf": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724",
+    "%TEMP%/avelqor-fonts/FreeSerif.ttf": "658563c732eafdc851de2b3f38b27d0afcde5674b2f93440971b9693438c6494",
+    "%TEMP%/avelqor-fonts/FreeSerifBold.ttf": "973791e2bb5ef4ba7ac9e7423f8a8d8441468da3a37c7e38ab38256011f5f261",
+    "public/fonts/avelqor-sans-latin.5734e18c.woff2": "5734e18cbc36681ddc898264ad179c2669c299cbd17252bff9aa9209b7b709bb"
+  },
+  "faces": {
+    "Avelqor Arabic Fallback 400": {
+      "sizeAdjust": "91.45%",
+      "ascentOverride": "118.65%",
+      "descentOverride": "45.38%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback 600": {
+      "sizeAdjust": "96.06%",
+      "ascentOverride": "112.95%",
+      "descentOverride": "43.20%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback Arial 400": {
+      "sizeAdjust": "119.04%",
+      "ascentOverride": "91.15%",
+      "descentOverride": "34.86%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback Arial 600": {
+      "sizeAdjust": "121.60%",
+      "ascentOverride": "89.23%",
+      "descentOverride": "34.13%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback Noto 400": {
+      "sizeAdjust": "94.30%",
+      "ascentOverride": "115.06%",
+      "descentOverride": "44.01%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback Noto 600": {
+      "sizeAdjust": "89.61%",
+      "ascentOverride": "121.08%",
+      "descentOverride": "46.31%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback DejaVu 400": {
+      "sizeAdjust": "90.14%",
+      "ascentOverride": "120.36%",
+      "descentOverride": "46.04%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback DejaVu 600": {
+      "sizeAdjust": "79.18%",
+      "ascentOverride": "137.04%",
+      "descentOverride": "52.41%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback FreeSerif 400": {
+      "sizeAdjust": "111.53%",
+      "ascentOverride": "97.28%",
+      "descentOverride": "37.21%",
+      "lineGapOverride": "0.00%"
+    },
+    "Avelqor Arabic Fallback FreeSerif 600": {
+      "sizeAdjust": "111.63%",
+      "ascentOverride": "97.19%",
+      "descentOverride": "37.17%",
+      "lineGapOverride": "0.00%"
+    }
+  }
+}

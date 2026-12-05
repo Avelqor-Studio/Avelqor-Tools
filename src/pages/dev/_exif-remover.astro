@@ -1,0 +1,35 @@
+---
+// Dev-only preview of the EXIF remover island at /dev/exif-remover/ (injected by astro.config.mjs
+// under `astro dev` only), inside ToolLayout with the files privacy line, as the tool page
+// renders it. /dev/exif-remover/heic-link/ passes a HEIC to JPG link, as the page will once
+// HEIC to JPG is live.
+// tests/e2e/dev-exif-remover.spec.ts runs the flow, axe, keyboard and reflow checks here.
+// Never built, never in a sitemap.
+import ToolLayout from "../../components/layout/ToolLayout.astro";
+import ExifRemover from "../../tools/exif-remover/ExifRemover.svelte";
+import { demoData, demoTool } from "./_tool-layout-demo";
+
+export function getStaticPaths() {
+  return [{ params: { variant: undefined } }, { params: { variant: "heic-link" } }];
+}
+
+// The demo tool is a calculator with the finance notice; this preview has none.
+const { notice: _notice, ...demo } = demoTool;
+const tool = {
+  ...demo,
+  category: "image",
+  privacy: "files",
+  related: [],
+  nextStep: null,
+} as const;
+const data = {
+  ...demoData,
+  h1: "EXIF remover (preview)",
+  subtitle: "The EXIF remover island on the tool page layout, for development only.",
+};
+const heicHref = Astro.params.variant === "heic-link" ? "/heic-to-jpg/" : null;
+---
+
+<ToolLayout {tool} {data}>
+  <ExifRemover client:load {heicHref} />
+</ToolLayout>

@@ -1,0 +1,14 @@
+---
+// Dev-only 404 fixture at /dev/fixtures/404/<locale>/: the shared NotFound page with the
+// sample site context, so the Arabic 404 can be reviewed before its strings are. Never built.
+import NotFound from "../../components/layout/NotFound.astro";
+import { sampleSite } from "./_fixtures/data";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "en" } }, { params: { locale: "ar" } }];
+}
+
+const locale = Astro.params.locale === "ar" ? "ar" : "en";
+---
+
+<NotFound {locale} site={sampleSite(12, locale)} />

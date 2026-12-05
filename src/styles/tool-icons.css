@@ -1,0 +1,78 @@
+/*
+ * Tool and category tiles (src/tool-icons; colors per its RULES.md on the category tokens):
+ * the back plate `.b` is the category icon color mixed 40% into
+ * the card color, the front plate `.f` the category icon color, the glyph `.g` (2 px stroke) or
+ * `.gf` (solid) the card top color `--surface-top`: white in light mode as RULES.md asks; in dark
+ * mode the card top, where RULES.md asks the page color, because dark blocks override raw colors only.
+ * Category colors appear on these tiles only.
+ */
+@layer components {
+  .ti {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .ti .b {
+    fill: color-mix(in oklab, var(--ti-strong) 40%, var(--surface));
+  }
+
+  .ti .f {
+    fill: var(--ti-strong);
+  }
+
+  .ti .g {
+    fill: none;
+    stroke: var(--surface-top);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ti .gf {
+    fill: var(--surface-top);
+  }
+
+  /* Sparkle (qr-generator): solid, outlined in the plate color so it reads past the plate's edge. */
+  .ti .gs {
+    fill: var(--surface-top);
+    stroke: var(--ti-strong);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  .ti-finance {
+    --ti-strong: var(--cat-finance-icon);
+  }
+
+  .ti-business {
+    --ti-strong: var(--cat-business-icon);
+  }
+
+  .ti-image {
+    --ti-strong: var(--cat-image-icon);
+  }
+
+  .ti-qr {
+    --ti-strong: var(--cat-qr-icon);
+  }
+
+  @media (forced-colors: active) {
+    .ti .b,
+    .ti .f {
+      fill: CanvasText;
+    }
+
+    .ti .g {
+      stroke: Canvas;
+    }
+
+    .ti .gf {
+      fill: Canvas;
+    }
+
+    .ti .gs {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+  }
+}

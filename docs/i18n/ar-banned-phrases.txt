@@ -1,0 +1,3 @@
+# Arabic phrases the copy must not use (the banned-phrase rule for Arabic), one per line, matched
+# as written in ar.md and ui*.ar.json by the content lint (scripts/content-lint.ts). Empty until
+# a reviewed entry is added.

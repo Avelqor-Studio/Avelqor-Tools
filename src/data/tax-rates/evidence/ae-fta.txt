@@ -1,0 +1,11 @@
+# Federal Tax Authority (UAE): "VAT" page; the rate is the label of the page's VAT calculator.
+url: https://tax.gov.ae/en/taxes/vat.aspx
+method: page
+client: curl
+keep: ^VAT \d+(\.\d+)?% \(AED\)$
+retrieved: 2026-11-30
+final-url: https://tax.gov.ae/en/taxes/vat.aspx
+sha256: 40bac786870ba066cd6c3f0ba13c7a6b76619a1364b340355fd88bc3ffccded9
+bytes: 361890
+---
+VAT 5% (AED)

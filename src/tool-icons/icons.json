@@ -1,0 +1,785 @@
+{
+ "soft_mix_percent": 40,
+ "icons": {
+  "finance": {
+   "category": "finance",
+   "arrangement": "category",
+   "bytes": 372,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "education": {
+   "category": "education",
+   "arrangement": "category",
+   "bytes": 433,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#a14a0f",
+     "soft": "#ddb6a2",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.0,
+     "strong_on_surface": 6.0,
+     "soft_on_surface": 1.86,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.22
+    },
+    "dark": {
+     "strong": "#f0a36a",
+     "soft": "#645345",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.87,
+     "strong_on_surface": 7.97,
+     "soft_on_surface": 2.25,
+     "soft_on_tilebg": 2.05,
+     "strong_vs_soft": 3.54
+    }
+   }
+  },
+  "image": {
+   "category": "image",
+   "arrangement": "category",
+   "bytes": 384,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#9b3550",
+     "soft": "#dcaeb5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.96,
+     "strong_on_surface": 6.96,
+     "soft_on_surface": 1.95,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.57
+    },
+    "dark": {
+     "strong": "#ec9aaa",
+     "soft": "#634f59",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.54,
+     "strong_on_surface": 7.67,
+     "soft_on_surface": 2.19,
+     "soft_on_tilebg": 2.0,
+     "strong_vs_soft": 3.5
+    }
+   }
+  },
+  "qr": {
+   "category": "qr",
+   "arrangement": "category",
+   "bytes": 498,
+   "layers": 3,
+   "elements": 6,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#3b4247",
+     "soft": "#abaeb1",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 10.21,
+     "strong_on_surface": 10.21,
+     "soft_on_surface": 2.23,
+     "soft_on_tilebg": 1.71,
+     "strong_vs_soft": 4.58
+    },
+    "dark": {
+     "strong": "#c3cbd0",
+     "soft": "#525f67",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 11.16,
+     "strong_on_surface": 10.03,
+     "soft_on_surface": 2.51,
+     "soft_on_tilebg": 1.99,
+     "strong_vs_soft": 4.0
+    }
+   }
+  },
+  "exif-remove": {
+   "category": "image",
+   "arrangement": "remove",
+   "bytes": 396,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#9b3550",
+     "soft": "#dcaeb5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.96,
+     "strong_on_surface": 6.96,
+     "soft_on_surface": 1.95,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.57
+    },
+    "dark": {
+     "strong": "#ec9aaa",
+     "soft": "#634f59",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.54,
+     "strong_on_surface": 7.67,
+     "soft_on_surface": 2.19,
+     "soft_on_tilebg": 2.0,
+     "strong_vs_soft": 3.5
+    }
+   }
+  },
+  "image-convert": {
+   "category": "image",
+   "arrangement": "convert",
+   "bytes": 390,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#9b3550",
+     "soft": "#dcaeb5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.96,
+     "strong_on_surface": 6.96,
+     "soft_on_surface": 1.95,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.57
+    },
+    "dark": {
+     "strong": "#ec9aaa",
+     "soft": "#634f59",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.54,
+     "strong_on_surface": 7.67,
+     "soft_on_surface": 2.19,
+     "soft_on_tilebg": 2.0,
+     "strong_vs_soft": 3.5
+    }
+   }
+  },
+  "image-resize": {
+   "category": "image",
+   "arrangement": "resize",
+   "bytes": 341,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#9b3550",
+     "soft": "#dcaeb5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.96,
+     "strong_on_surface": 6.96,
+     "soft_on_surface": 1.95,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.57
+    },
+    "dark": {
+     "strong": "#ec9aaa",
+     "soft": "#634f59",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.54,
+     "strong_on_surface": 7.67,
+     "soft_on_surface": 2.19,
+     "soft_on_tilebg": 2.0,
+     "strong_vs_soft": 3.5
+    }
+   }
+  },
+  "image-compress": {
+   "category": "image",
+   "arrangement": "compress",
+   "bytes": 372,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#9b3550",
+     "soft": "#dcaeb5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.96,
+     "strong_on_surface": 6.96,
+     "soft_on_surface": 1.95,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.57
+    },
+    "dark": {
+     "strong": "#ec9aaa",
+     "soft": "#634f59",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.54,
+     "strong_on_surface": 7.67,
+     "soft_on_surface": 2.19,
+     "soft_on_tilebg": 2.0,
+     "strong_vs_soft": 3.5
+    }
+   }
+  },
+  "qr-generator": {
+   "category": "qr",
+   "arrangement": "generate",
+   "bytes": 496,
+   "layers": 3,
+   "elements": 5,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#3b4247",
+     "soft": "#abaeb1",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 10.21,
+     "strong_on_surface": 10.21,
+     "soft_on_surface": 2.23,
+     "soft_on_tilebg": 1.71,
+     "strong_vs_soft": 4.58
+    },
+    "dark": {
+     "strong": "#c3cbd0",
+     "soft": "#525f67",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 11.16,
+     "strong_on_surface": 10.03,
+     "soft_on_surface": 2.51,
+     "soft_on_tilebg": 1.99,
+     "strong_vs_soft": 4.0
+    }
+   }
+  },
+  "compound-interest": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 361,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "markup": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 377,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "percent": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 401,
+   "layers": 3,
+   "elements": 5,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "grade-calculator": {
+   "category": "education",
+   "arrangement": "calculate",
+   "bytes": 386,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#a14a0f",
+     "soft": "#ddb6a2",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.0,
+     "strong_on_surface": 6.0,
+     "soft_on_surface": 1.86,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.22
+    },
+    "dark": {
+     "strong": "#f0a36a",
+     "soft": "#645345",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.87,
+     "strong_on_surface": 7.97,
+     "soft_on_surface": 2.25,
+     "soft_on_tilebg": 2.05,
+     "strong_vs_soft": 3.54
+    }
+   }
+  },
+  "qr-wifi": {
+   "category": "qr",
+   "arrangement": "generate",
+   "bytes": 406,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#3b4247",
+     "soft": "#abaeb1",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 10.21,
+     "strong_on_surface": 10.21,
+     "soft_on_surface": 2.23,
+     "soft_on_tilebg": 1.71,
+     "strong_vs_soft": 4.58
+    },
+    "dark": {
+     "strong": "#c3cbd0",
+     "soft": "#525f67",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 11.16,
+     "strong_on_surface": 10.03,
+     "soft_on_surface": 2.51,
+     "soft_on_tilebg": 1.99,
+     "strong_vs_soft": 4
+    }
+   }
+  },
+  "qr-vcard": {
+   "category": "qr",
+   "arrangement": "generate",
+   "bytes": 390,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#3b4247",
+     "soft": "#abaeb1",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 10.21,
+     "strong_on_surface": 10.21,
+     "soft_on_surface": 2.23,
+     "soft_on_tilebg": 1.71,
+     "strong_vs_soft": 4.58
+    },
+    "dark": {
+     "strong": "#c3cbd0",
+     "soft": "#525f67",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 11.16,
+     "strong_on_surface": 10.03,
+     "soft_on_surface": 2.51,
+     "soft_on_tilebg": 1.99,
+     "strong_vs_soft": 4
+    }
+   }
+  },
+  "loan-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 328,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "inflation-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 381,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "investment-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 346,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "retirement-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 363,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "savings-goal-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 352,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
+  "business": {
+   "category": "business",
+   "arrangement": "category",
+   "bytes": 394,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
+  },
+  "profit-margin-calculator": {
+   "category": "business",
+   "arrangement": "calculate",
+   "bytes": 352,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
+  },
+  "markup-calculator": {
+   "category": "business",
+   "arrangement": "calculate",
+   "bytes": 348,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
+  },
+  "break-even-calculator": {
+   "category": "business",
+   "arrangement": "calculate",
+   "bytes": 368,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
+  },
+  "vat-calculator": {
+   "category": "business",
+   "arrangement": "calculate",
+   "bytes": 406,
+   "layers": 3,
+   "elements": 5,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
+  },
+  "roi-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 406,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  }
+ }
+}

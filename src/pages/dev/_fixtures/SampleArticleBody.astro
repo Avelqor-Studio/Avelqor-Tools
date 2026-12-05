@@ -1,0 +1,133 @@
+---
+// The body of the dev-only sample article: prose, a table, a note (Callout)
+// and a figure (Figure). Illustrative copy, not approved; the figure is an empty labelled frame.
+import Callout from "../../../components/content/Callout.astro";
+import Figure from "../../../components/content/Figure.astro";
+import { t } from "../../../i18n";
+
+interface Props {
+  locale: "en" | "ar";
+}
+
+const { locale } = Astro.props;
+---
+
+{locale === "en" ? (
+  <>
+    <h2 id="what-metadata-is">What metadata is</h2>
+    <p>
+      Metadata is information stored inside a file that describes the file itself. A photo's pixels
+      are the picture; its metadata records how, when and sometimes where the picture was taken.
+    </p>
+    <p>
+      Cameras and phones write this information automatically, in a standard format called Exif.
+      Most people never see it, because image viewers hide it by default.
+    </p>
+    <h2 id="what-a-photo-records">What a photo records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Example</th>
+          <th>Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Date taken</td>
+          <td>2026-10-14 09:42</td>
+          <td>Shows when you were somewhere</td>
+        </tr>
+        <tr>
+          <td>Camera</td>
+          <td>Phone model, lens</td>
+          <td>Identifies the device</td>
+        </tr>
+        <tr>
+          <td>Location</td>
+          <td>41.0082, 28.9784</td>
+          <td>Can point to a home address</td>
+        </tr>
+      </tbody>
+    </table>
+    <Callout title={t("article.note", {}, locale)}>
+      <p>
+        Some sites remove location data when you upload a photo, and some keep it. Check before you
+        share.
+      </p>
+    </Callout>
+    <h2 id="how-to-check-a-photo">How to check a photo</h2>
+    <p>
+      To see a photo's metadata, open the file's properties on your computer, or use a tool that
+      reads Exif data in the browser.
+    </p>
+    <Figure caption="A photo's properties panel, showing the date and camera fields.">
+      <div class="sample-figure" role="img" aria-label="Sample figure (dev fixture)" />
+    </Figure>
+  </>
+) : (
+  <>
+    <h2 id="what-metadata-is">ما البيانات الوصفية</h2>
+    <p>
+      البيانات الوصفية معلومات مخزّنة داخل الملف تصف الملف نفسه. بكسلات الصورة هي الصورة، وبياناتها
+      الوصفية تسجّل كيف ومتى وأحيانًا أين التُقطت.
+    </p>
+    <p>
+      تكتب الكاميرات والهواتف هذه المعلومات تلقائيًا بتنسيق قياسي اسمه <bdi>Exif</bdi>. لا يراها
+      معظم الناس لأن برامج عرض الصور تخفيها.
+    </p>
+    <h2 id="what-a-photo-records">ما الذي تسجّله الصورة</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>الحقل</th>
+          <th>مثال</th>
+          <th>لماذا يهم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>تاريخ الالتقاط</td>
+          <td>
+            <bdi>2026-10-14 09:42</bdi>
+          </td>
+          <td>يُظهر متى كنت في مكان ما</td>
+        </tr>
+        <tr>
+          <td>الكاميرا</td>
+          <td>طراز الهاتف والعدسة</td>
+          <td>يحدّد الجهاز</td>
+        </tr>
+        <tr>
+          <td>الموقع</td>
+          <td>
+            <bdi>41.0082, 28.9784</bdi>
+          </td>
+          <td>قد يشير إلى عنوان منزل</td>
+        </tr>
+      </tbody>
+    </table>
+    <Callout title={t("article.note", {}, locale)}>
+      <p>بعض المواقع تزيل بيانات الموقع عند رفع الصورة، وبعضها يُبقيها. تحقّق قبل المشاركة.</p>
+    </Callout>
+    <h2 id="how-to-check-a-photo">كيف تتحقق من صورة</h2>
+    <p>
+      لرؤية البيانات الوصفية لصورة، افتح خصائص الملف على حاسوبك، أو استخدم أداة تقرأ بيانات
+      <bdi>Exif</bdi> في المتصفح.
+    </p>
+    <Figure caption="لوحة خصائص صورة، تُظهر حقلي التاريخ والكاميرا.">
+      <div class="sample-figure" role="img" aria-label="شكل نموذجي (للتطوير)" />
+    </Figure>
+  </>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .sample-figure {
+      aspect-ratio: 16 / 7;
+      background-color: var(--tint);
+    }
+  }
+</style>

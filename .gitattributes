@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
+*.wasm binary
+*.heic binary
+*.heif binary
+*.hif binary
+*.heics binary
+*.gif binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+
+# Supplied icon files: kept byte for byte as supplied; SHA256SUMS lists them.
+src/icons/svg/*.svg -text
+src/icons/icons.json -text
+src/icons/RULES.md -text
+src/tool-icons/svg/*.svg -text
+src/tool-icons/icons.json -text
+src/tool-icons/RULES.md -text
+# CPI source snapshots: kept byte for byte as downloaded, so their SHA-256 matches
+# src/data/cpi/cpi.json
+src/data/cpi/snapshots/** -text

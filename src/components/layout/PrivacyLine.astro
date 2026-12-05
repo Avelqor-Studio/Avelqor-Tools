@@ -1,0 +1,26 @@
+---
+// One sentence under the tool from the approved privacy wording. File tools
+// have none: their Dropzone's on-device line takes its place.
+import { type Locale, t } from "../../i18n";
+import type { PrivacyId } from "../../tools/types";
+
+interface Props {
+  kind: Exclude<PrivacyId, "files">;
+  locale: Locale;
+}
+
+const { kind, locale } = Astro.props;
+---
+
+<p class="privacy-line">{t(`privacy.${kind}`, {}, locale)}</p>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .privacy-line {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

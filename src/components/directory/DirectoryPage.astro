@@ -1,0 +1,107 @@
+---
+// Tools directory: breadcrumb, H1
+// with the live count in <bdi> (Western digits), one sentence, then the DirectoryFilter island:
+// search, category chips, sections per category and compact rows. The full grouped list is in the
+// server HTML, so it works without JavaScript. With no live tool it says so in one sentence.
+// Client JS: the filter island only.
+import { contentFormatters, type Locale, type PagePaths, t } from "../../i18n";
+import { groupByCategory } from "../../lib/catalog";
+import { sectionPath, type SiteContext } from "../../lib/site";
+import BaseLayout from "../layout/BaseLayout.astro";
+import Breadcrumbs from "../layout/Breadcrumbs.astro";
+import DirectoryFilter from "./DirectoryFilter.svelte";
+
+interface Props {
+  locale: Locale;
+  site: SiteContext;
+  /** /tools/ in the locales it is published in (sectionPaths). */
+  paths?: PagePaths;
+  year?: number;
+}
+
+const { locale, site, paths, year } = Astro.props;
+const groups = groupByCategory(site.catalog, site.hubPaths, locale);
+const count = contentFormatters(locale).number().format(site.catalog.length);
+const crumbs = [
+  { name: t("breadcrumb.home", {}, locale), path: sectionPath("", locale) },
+  { name: t("tools.h1", {}, locale), path: sectionPath("tools", locale) },
+];
+const labels = {
+  search: t("search.label", {}, locale),
+  categories: t("tools.categories", {}, locale),
+  all: t("tools.all", {}, locale),
+  none: t("search.results.none", {}, locale),
+  one: t("search.results.one", {}, locale),
+  other: t("search.results.other", { count: "{count}" }, locale),
+  emptyTitle: t("search.empty.title", {}, locale),
+  emptyText: t("search.empty.text", {}, locale),
+  clear: t("search.clear", {}, locale),
+  sample: t("card.sample", {}, locale),
+};
+---
+
+<BaseLayout
+  title={t("tools.title", {}, locale)}
+  description={t("tools.description", {}, locale)}
+  {locale}
+  {site}
+  {...(paths ? { paths } : {})}
+  {...(year ? { year } : {})}
+>
+  <div class="directory">
+    <Breadcrumbs items={crumbs} {locale} />
+    <header class="intro">
+      <h1>
+        {t("tools.h1", {}, locale)}
+        <span class="count">
+          <bdi>{count}</bdi>
+        </span>
+      </h1>
+      <p class="lead">{t("tools.lead", {}, locale)}</p>
+    </header>
+    {groups.length > 0 ? (
+      <DirectoryFilter client:load {groups} {labels} />
+    ) : (
+      <p class="none">{t("tools.none", {}, locale)}</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .directory {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .intro {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    h1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-3);
+      font-size: var(--font-size-4xl);
+    }
+
+    .count {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: var(--font-size-xl);
+      color: var(--muted);
+    }
+
+    .none {
+      color: var(--muted);
+    }
+  }
+</style>

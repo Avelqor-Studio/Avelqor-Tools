@@ -1,0 +1,172 @@
+---
+// Licenses: every package, font and inlined piece of code that reaches the
+// browser, with its license, version, pinned source and full license text. Generated at build from
+// the bundle record of licensesIntegration(); buildLicenses() fails the build on any license the
+// gate refuses. No client JS. In dev there is no bundle record, so the page
+// says so instead.
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import { i18nConfig, t } from "../i18n";
+import { registry } from "../tools/registry";
+import { buildLicenses, type LicenseEntry } from "../../scripts/licenses.ts";
+
+const locale = i18nConfig.defaultLocale;
+const entries: readonly LicenseEntry[] = import.meta.env.DEV
+  ? []
+  : buildLicenses(
+      process.cwd(),
+      registry.liveTools.flatMap((tool) => tool.needs.wasm),
+    );
+const title = t("page.licenses", {}, locale);
+---
+
+<BaseLayout
+  title={`${title} – Avelqor Tools`}
+  description="The license, version, source and full license text of every package, font and icon set this site sends to your browser."
+  {locale}
+>
+  <div class="licenses">
+    <h1>{title}</h1>
+    <p>
+      These are the open-source packages, font and icons that this site sends to your browser. Each
+      entry gives the license, the exact version, a link to the source of that version and the full
+      license text. The list is generated from the site's build, so it changes when the code does.
+    </p>
+    {import.meta.env.DEV && (
+      <p class="note">
+        The list is generated when the site is built. Run a build and preview it to see it.
+      </p>
+    )}
+    <nav aria-labelledby="licenses-contents">
+      <h2 id="licenses-contents" class="contents-heading">
+        Contents
+      </h2>
+      <ul role="list" class="contents">
+        {entries.map((entry) => (
+          <li>
+            <a href={`#${entry.id}`}>{entry.name}</a> <span class="muted">({entry.license})</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {entries.map((entry) => (
+      <section class="entry" id={entry.id} aria-labelledby={`${entry.id}-name`}>
+        <h2 id={`${entry.id}-name`}>
+          {entry.name} <span class="version">{entry.version}</span>
+        </h2>
+        <dl>
+          <div>
+            <dt>License</dt>
+            <dd>{entry.license}</dd>
+          </div>
+          <div>
+            <dt>{entry.kind === "font" ? "Used as" : "Ships as"}</dt>
+            <dd>{entry.shipped.join(" ")}</dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd>
+              <ul role="list" class="sources">
+                {entry.sources.map((source) => (
+                  <li>
+                    <a href={source.url} data-source-link>
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        {entry.texts.map((text) => (
+          <details>
+            <summary>License text ({text.file})</summary>
+            <pre>{text.text}</pre>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .licenses {
+      display: grid;
+      gap: var(--space-6);
+      inline-size: min(100% - 2 * var(--space-4), 48rem);
+      margin-inline: auto;
+      padding-block: var(--space-8) var(--space-12);
+    }
+
+    .note,
+    .muted,
+    .version {
+      color: var(--muted);
+    }
+
+    .contents-heading {
+      font-size: var(--font-size-md);
+    }
+
+    .contents,
+    .sources {
+      display: grid;
+      gap: var(--space-1);
+      padding: 0;
+      list-style: none;
+    }
+
+    .contents {
+      margin-block-start: var(--space-3);
+    }
+
+    .entry {
+      display: grid;
+      gap: var(--space-3);
+      padding-block-start: var(--space-6);
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .entry h2 {
+      font-size: var(--font-size-xl);
+      overflow-wrap: anywhere;
+    }
+
+    .version {
+      font-weight: var(--font-weight-regular);
+    }
+
+    dl {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    dt {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    summary {
+      cursor: pointer;
+    }
+
+    pre {
+      margin-block-start: var(--space-3);
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-sm);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

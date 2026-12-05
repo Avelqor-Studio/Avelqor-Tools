@@ -1,0 +1,8 @@
+import { describe, expect, it } from "vitest";
+import { compute } from "./logic";
+
+describe("compute", () => {
+  it("returns the input value", () => {
+    expect(compute({ value: 42 })).toEqual({ value: 42 });
+  });
+});

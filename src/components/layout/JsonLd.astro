@@ -1,0 +1,14 @@
+---
+// The page's one JSON-LD block, placed in BaseLayout's `head` slot. The graph
+// is built at build time from page data only; serializeJsonLd() escapes it, and that escaped string
+// is the only HTML this component writes. A data block, not a script: browsers never run it.
+import { type JsonLdGraph, serializeJsonLd } from "../../lib/schema";
+
+interface Props {
+  graph: JsonLdGraph;
+}
+
+const json = serializeJsonLd(Astro.props.graph);
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

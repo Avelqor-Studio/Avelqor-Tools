@@ -1,0 +1,144 @@
+---
+// The page's single Install steps dialog and the polite status that confirms Share and Install
+//. Rendered once, after the footer like the search dialog, so its heading
+// never comes before the page's h1. src/scripts/app-actions.ts shows the steps that fit the
+// browser: iPhone and iPad, Safari on a Mac, or a Chromium menu. The dialog is native: it traps
+// focus, Escape closes it and focus returns to the button that opened it.
+import { close } from "../../icons";
+import { type Locale, t } from "../../i18n";
+import Icon from "../core/Icon.svelte";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const platforms = [
+  { id: "ios", keys: ["install.ios.1", "install.ios.2", "install.ios.3"] },
+  { id: "mac", keys: ["install.mac.1", "install.mac.2", "install.mac.3"] },
+  { id: "menu", keys: ["install.menu.1", "install.menu.2"] },
+] as const;
+---
+
+<p class="toast" role="status" data-action-status></p>
+
+<dialog
+  class="install-dialog"
+  aria-labelledby="install-dialog-title"
+  data-install-dialog
+  data-done={t("install.done", {}, locale)}
+>
+  <div class="head">
+    <h2 id="install-dialog-title">{t("install.title", {}, locale)}</h2>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label={t("install.close", {}, locale)}
+      data-install-close
+    >
+      <Icon icon={close} size={20} />
+    </button>
+  </div>
+  <p class="intro">{t("install.intro", {}, locale)}</p>
+  {platforms.map((platform) => (
+    <section data-install-steps={platform.id} hidden>
+      <ol>
+        {platform.keys.map((key) => (
+          <li>{t(key, {}, locale)}</li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</dialog>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    [hidden] {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      inset-block-end: var(--space-6);
+      inset-inline: var(--space-4);
+      z-index: var(--z-header);
+      inline-size: fit-content;
+      max-inline-size: 28rem;
+      margin-inline: auto;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      color: var(--ink);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-popover);
+      font-size: var(--font-size-sm);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast[data-visible] {
+      opacity: 1;
+    }
+
+    .install-dialog {
+      inline-size: min(28rem, calc(100vw - 2 * var(--space-4)));
+      margin: auto;
+      padding: var(--space-4) var(--space-6) var(--space-6);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      color: var(--ink);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-popover);
+    }
+
+    .install-dialog::backdrop {
+      background-color: var(--paper);
+      opacity: 0.8;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: var(--font-size-lg);
+    }
+
+    .intro {
+      margin-block: var(--space-2) var(--space-4);
+      color: var(--muted);
+    }
+
+    ol {
+      display: grid;
+      gap: var(--space-2);
+      margin: 0;
+      padding-inline-start: var(--space-6);
+    }
+
+    .icon-button {
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--r-control);
+      color: var(--muted);
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .icon-button:hover {
+      color: var(--ink);
+      background-color: var(--tint);
+    }
+  }
+</style>

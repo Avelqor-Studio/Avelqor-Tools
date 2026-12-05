@@ -1,0 +1,10 @@
+# Inland Revenue (New Zealand): "Goods and services tax (GST)".
+url: https://www.ird.govt.nz/gst
+method: page
+keep: GST is charged at a rate of
+retrieved: 2026-11-30
+final-url: https://www.ird.govt.nz/gst
+sha256: b21abbc7311433fe8680cc419ca257042dd61cfc2ec9da73aa0a10cbfda6336f
+bytes: 99251
+---
+It is a tax for people who buy and sell goods and services. You might need to register for GST if you sell goods or services. GST is charged at a rate of 15%.

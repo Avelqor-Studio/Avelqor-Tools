@@ -1,0 +1,167 @@
+---
+// The island of a tool page, server-rendered and hydrated on load. Astro hydrates
+// only components imported by name in an .astro file (no `client:*` on dynamic tags), so every
+// live tool's island is imported here, one line per tool:
+//   {Astro.props.tool.id === "<id>" && <Name client:load />}
+// Only live tools: Astro bundles every component imported here with a `client:*` directive, rendered
+// or not, so a non-live tool's line would ship its island and Worker (HEIC to JPG's
+// line returns when it goes live, with `heicHref`'s target). ToolIsland.test.ts fails for a live
+// tool without its line and for a non-live tool with one.
+import { loadCpiDataset } from "../data/cpi";
+import { loadTaxRates } from "../data/tax-rates";
+import { i18nConfig, type Locale, localeStrings, localizedPath } from "../i18n";
+import AvifToJpg from "./avif-to-jpg/AvifToJpg.svelte";
+import AvifToPng from "./avif-to-png/AvifToPng.svelte";
+import BreakEvenCalculator from "./break-even-calculator/BreakEvenCalculator.svelte";
+import CarLoanCalculator from "./car-loan-calculator/CarLoanCalculator.svelte";
+import CompoundInterest from "./compound-interest/CompoundInterest.svelte";
+import ExifRemover from "./exif-remover/ExifRemover.svelte";
+import ImageConverter from "./image-converter/ImageConverter.svelte";
+import { PRESETS, type PresetId } from "./image-converter/presets";
+import ImageResizer from "./image-resizer/ImageResizer.svelte";
+import InflationCalculator from "./inflation-calculator/InflationCalculator.svelte";
+import { islandData } from "./inflation-calculator/island-data";
+import JpgToPng from "./jpg-to-png/JpgToPng.svelte";
+import InvestmentCalculator from "./investment-calculator/InvestmentCalculator.svelte";
+import LoanCalculator from "./loan-calculator/LoanCalculator.svelte";
+import MarkupCalculator from "./markup-calculator/MarkupCalculator.svelte";
+import MortgageCalculator from "./mortgage-calculator/MortgageCalculator.svelte";
+import PersonalLoanCalculator from "./personal-loan-calculator/PersonalLoanCalculator.svelte";
+import PngToIco from "./png-to-ico/PngToIco.svelte";
+import PngToJpg from "./png-to-jpg/PngToJpg.svelte";
+import PngToWebp from "./png-to-webp/PngToWebp.svelte";
+import ProfitMarginCalculator from "./profit-margin-calculator/ProfitMarginCalculator.svelte";
+import QrGenerator from "./qr-generator/QrGenerator.svelte";
+import QrVcard from "./qr-vcard/QrVcard.svelte";
+import QrWifi from "./qr-wifi/QrWifi.svelte";
+import RetirementCalculator from "./retirement-calculator/RetirementCalculator.svelte";
+import RoiCalculator from "./roi-calculator/RoiCalculator.svelte";
+import SavingsGoalCalculator from "./savings-goal-calculator/SavingsGoalCalculator.svelte";
+import SvgToPng from "./svg-to-png/SvgToPng.svelte";
+import TiffToJpg from "./tiff-to-jpg/TiffToJpg.svelte";
+import { islandData as vatIslandData } from "./vat-calculator/island-data";
+import VatCalculator from "./vat-calculator/VatCalculator.svelte";
+import WebpToJpg from "./webp-to-jpg/WebpToJpg.svelte";
+import WebpToPng from "./webp-to-png/WebpToPng.svelte";
+import { registry } from "./registry";
+import type { ToolData } from "../lib/content/schemas";
+import type { ToolMeta } from "./types";
+
+interface Props {
+  tool: ToolMeta;
+  /** The content file's frontmatter: the image resizer's presets. */
+  data?: Pick<ToolData, "presets">;
+  /** The page locale; the default locale when omitted. */
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? i18nConfig.defaultLocale;
+
+/**
+ * Islands that take a page locale and its strings. On a page in another
+ * locale, the island gets `locale` and the tool's strings there (`localeStrings`); on a
+ * default-locale page it gets neither, so English pages render exactly as before. A tool whose
+ * island is not listed here can't be published in another locale: it would hydrate in English.
+ */
+const LOCALIZED = new Set([
+  "compound-interest",
+  "loan-calculator",
+  "profit-margin-calculator",
+  "markup-calculator",
+  "break-even-calculator",
+  "roi-calculator",
+]);
+const localized =
+  locale === i18nConfig.defaultLocale
+    ? {}
+    : { locale, strings: localeStrings(locale, Astro.props.tool.strings) };
+/**
+ * The locale whose region sets the first currency of the finance calculators on a page in another
+ * locale (their server HTML), before the visitor's own region is known. The Arabic pages target
+ * Saudi Arabia, and their worked examples are in SAR.
+ */
+const CURRENCY_LOCALES: Partial<Record<Locale, string>> = { ar: "ar-SA" };
+const currencyLocalized =
+  locale === i18nConfig.defaultLocale
+    ? {}
+    : { ...localized, currencyLocale: CURRENCY_LOCALES[locale] ?? locale };
+if (locale !== i18nConfig.defaultLocale && !LOCALIZED.has(Astro.props.tool.id))
+  throw new Error(`The "${Astro.props.tool.id}" island takes no page locale yet ("${locale}")`);
+
+/** Path of a live tool in the page locale, or null while it isn't live or lacks a slug. */
+function livePath(id: string): string | null {
+  const tool = registry.getTool(id);
+  if (!tool || !registry.isLive(id) || tool.slugs[locale] === undefined) return null;
+  return localizedPath(tool.slugs, locale);
+}
+
+/** Live converter pages by id, for the converters' wrong-input links. */
+const converterLinks: Partial<Record<PresetId, string>> = Object.fromEntries(
+  (Object.keys(PRESETS) as PresetId[]).flatMap((id) => {
+    const path = livePath(id);
+    return path ? [[id, path]] : [];
+  }),
+);
+
+// The inflation calculator's series ranges, gaps, credit lines and default-month values, read on
+// the server through the dataset's lazy loader; the browser loads the rest after hydration.
+const inflationData =
+  Astro.props.tool.id === "inflation-calculator" ? islandData(await loadCpiDataset()) : undefined;
+// The VAT calculator's default-country rows and their source, read the same way.
+const vatData =
+  Astro.props.tool.id === "vat-calculator" ? vatIslandData(await loadTaxRates()) : undefined;
+---
+
+{Astro.props.tool.id === "compound-interest" && (
+  <CompoundInterest client:warm {...currencyLocalized} />
+)}
+{Astro.props.tool.id === "loan-calculator" && <LoanCalculator client:warm {...currencyLocalized} />}
+{Astro.props.tool.id === "mortgage-calculator" && <MortgageCalculator client:warm />}
+{Astro.props.tool.id === "personal-loan-calculator" && <PersonalLoanCalculator client:warm />}
+{Astro.props.tool.id === "car-loan-calculator" && <CarLoanCalculator client:warm />}
+{Astro.props.tool.id === "investment-calculator" && <InvestmentCalculator client:warm />}
+{Astro.props.tool.id === "retirement-calculator" && <RetirementCalculator client:warm />}
+{Astro.props.tool.id === "savings-goal-calculator" && <SavingsGoalCalculator client:warm />}
+{Astro.props.tool.id === "profit-margin-calculator" && (
+  <ProfitMarginCalculator client:warm {...currencyLocalized} />
+)}
+{Astro.props.tool.id === "markup-calculator" && (
+  <MarkupCalculator client:warm {...currencyLocalized} />
+)}
+{Astro.props.tool.id === "break-even-calculator" && (
+  <BreakEvenCalculator client:warm {...currencyLocalized} />
+)}
+{Astro.props.tool.id === "roi-calculator" && <RoiCalculator client:warm {...currencyLocalized} />}
+{Astro.props.tool.id === "inflation-calculator" && inflationData && (
+  <InflationCalculator client:warm data={inflationData} />
+)}
+{Astro.props.tool.id === "vat-calculator" && vatData && (
+  <VatCalculator client:warm data={vatData} />
+)}
+{Astro.props.tool.id === "qr-generator" && <QrGenerator client:load />}
+{Astro.props.tool.id === "qr-wifi" && <QrWifi client:load />}
+{Astro.props.tool.id === "qr-vcard" && <QrVcard client:load />}
+{Astro.props.tool.id === "exif-remover" && (
+  <ExifRemover client:load heicHref={livePath("heic-to-jpg")} />
+)}
+{Astro.props.tool.id === "image-converter" && <ImageConverter client:load links={converterLinks} />}
+{Astro.props.tool.id === "png-to-jpg" && <PngToJpg client:load links={converterLinks} />}
+{Astro.props.tool.id === "jpg-to-png" && <JpgToPng client:load links={converterLinks} />}
+{Astro.props.tool.id === "webp-to-jpg" && <WebpToJpg client:load links={converterLinks} />}
+{Astro.props.tool.id === "webp-to-png" && <WebpToPng client:load links={converterLinks} />}
+{Astro.props.tool.id === "png-to-webp" && <PngToWebp client:load links={converterLinks} />}
+{Astro.props.tool.id === "avif-to-jpg" && <AvifToJpg client:load links={converterLinks} />}
+{Astro.props.tool.id === "avif-to-png" && <AvifToPng client:load links={converterLinks} />}
+{Astro.props.tool.id === "tiff-to-jpg" && <TiffToJpg client:load links={converterLinks} />}
+{Astro.props.tool.id === "svg-to-png" && <SvgToPng client:load links={converterLinks} />}
+{Astro.props.tool.id === "png-to-ico" && <PngToIco client:load links={converterLinks} />}
+{Astro.props.tool.id === "image-resizer" && (
+  <ImageResizer
+    client:load
+    presets={(Astro.props.data?.presets ?? []).map(({ label, width, height }) => ({
+      label,
+      width,
+      height,
+    }))}
+  />
+)}

@@ -1,0 +1,12 @@
+# Skatturinn (Iceland Revenue and Customs): "Value added tax" (English).
+url: https://www.skatturinn.is/english/companies/value-added-tax/
+method: page
+keep: ^The standard rate of VAT in Iceland
+keep: ^Those who sell goods and services in Iceland must declare and pay VAT
+retrieved: 2026-11-30
+final-url: https://www.skatturinn.is/english/companies/value-added-tax/
+sha256: db77ea6e4d1ce77e5f76d5ac27fc5a467df39482fb4e355fe951c39422c8ca51
+bytes: 69122
+---
+Those who sell goods and services in Iceland must declare and pay VAT, 24% or 11%, which must be added to their price of the goods and services they are selling.
+The standard rate of VAT in Iceland is 24%. The reduced rate of VAT in Iceland is 11% and applies to the sales of following goods and services:

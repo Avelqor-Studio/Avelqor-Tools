@@ -1,0 +1,329 @@
+---
+// Site footer: three tiers on the page color with hairlines.
+// 1. A tool index: live tools by category from the catalog; hidden when there are none. A category
+//    heading links its hub only when the hub is published.
+// 2. The logo, the approved privacy sentence, and the Product, About and Legal columns. A link
+//    appears only once its page is published; an empty column is left out. On an Arabic page a
+//    legal page without a reviewed translation links the English page, labelled "(English)".
+// 3. A bar with © (the publisher's name, bidi-isolated, and the studio link: the footer links
+//    avelqor.com), the language switcher and the theme toggle.
+// No social icons or app badges. No client JS beyond the theme toggle's shared script.
+import { AUTHOR, STUDIO_URL } from "../../config/site";
+import { type Locale, type PagePaths, t, tParts } from "../../i18n";
+import { groupByCategory } from "../../lib/catalog";
+import {
+  type PageLink,
+  pageLink,
+  type SitePageId,
+  sectionPath,
+  type SiteContext,
+} from "../../lib/site";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import Logo from "./Logo.astro";
+import InstallButton from "../ui/InstallButton.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  locale: Locale;
+  site: SiteContext;
+  /** This page's published paths per locale, for the language switcher. */
+  paths?: PagePaths | undefined;
+  /** The year for ©; the build year by default (fixtures pin it). */
+  year?: number | undefined;
+}
+
+const { locale, site, paths, year = new Date().getFullYear() } = Astro.props;
+
+const categories = groupByCategory(site.catalog, site.hubPaths, locale);
+
+interface Link {
+  readonly href: string;
+  readonly label: string;
+  readonly hreflang?: Locale | undefined;
+}
+
+const toLink = (link: PageLink | null): Link[] =>
+  link
+    ? [
+        {
+          href: link.href,
+          label: link.hreflang
+            ? t("lang.englishVersion", { label: t(link.label, {}, locale) }, locale)
+            : t(link.label, {}, locale),
+          hreflang: link.hreflang,
+        },
+      ]
+    : [];
+const pages = (ids: readonly SitePageId[]) => ids.flatMap((id) => toLink(pageLink(site, id)));
+
+const columns = [
+  {
+    id: "footer-product",
+    heading: t("footer.product", {}, locale),
+    links: [
+      ...(site.catalog.length > 0 && site.directory
+        ? [{ href: sectionPath("tools", locale), label: t("nav.allTools", {}, locale) }]
+        : []),
+      ...(site.blog
+        ? [{ href: sectionPath("blog", locale), label: t("nav.blog", {}, locale) }]
+        : []),
+      ...pages(["methodology"]),
+    ],
+  },
+  {
+    id: "footer-company",
+    heading: t("footer.company", {}, locale),
+    links: pages(["about", "who-built-this", "contact"]),
+  },
+  {
+    id: "footer-legal",
+    heading: t("footer.legal", {}, locale),
+    links: pages(["privacy", "terms", "cookies", "licenses"]),
+  },
+].filter((column) => column.links.length > 0);
+---
+
+<footer class="site-footer">
+  {categories.length > 0 && (
+    <nav class="tier index" aria-label={t("footer.toolIndex", {}, locale)}>
+      <div class="inner index-grid">
+        {categories.map((category) => (
+          <div class="category">
+            <h2 class="category-title">
+              {category.hubPath ? <a href={category.hubPath}>{category.name}</a> : category.name}
+            </h2>
+            <ul role="list">
+              {category.tools.map((tool) => (
+                <li>
+                  <a href={tool.path}>{tool.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+  )}
+
+  <div class="tier main">
+    <div class="inner main-grid">
+      <div class="brand">
+        <a class="home" href={sectionPath("", locale)}>
+          <Logo {locale} />
+        </a>
+        <p class="tagline">{t("footer.tagline", {}, locale)}</p>
+      </div>
+      {columns.length > 0 && (
+        <nav class="columns" aria-label={t("footer.navLabel", {}, locale)}>
+          {columns.map((column) => (
+            <div class="column">
+              <h2 class="column-title" id={column.id}>
+                {column.heading}
+              </h2>
+              <ul role="list" aria-labelledby={column.id}>
+                {column.links.map((link) => (
+                  <li>
+                    <a href={link.href} hreflang={link.hreflang}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      )}
+    </div>
+  </div>
+
+  <div class="tier bar">
+    <div class="inner bar-row">
+      <p class="copyright">
+        {tParts("footer.copyright", locale).map((part) =>
+          "text" in part ? (
+            part.text
+          ) : part.param === "year" ? (
+            <bdi>{year}</bdi>
+          ) : part.param === "author" ? (
+            <bdi>{AUTHOR}</bdi>
+          ) : (
+            <a href={STUDIO_URL}>{t("footer.studio", {}, locale)}</a>
+          ),
+        )}
+      </p>
+      <div class="install-slot">
+        <InstallButton {locale} variant="inline" />
+      </div>
+      <div class="bar-end">
+        <LanguageSwitcher {locale} {paths} homes={site.homes} landmark={false} />
+        <ThemeToggle {locale} id="theme-footer" variant="inline" />
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .site-footer {
+      container-type: inline-size;
+      margin-block-start: var(--space-16);
+      border-block-start: 1px solid var(--hairline);
+      /* The page color, separated by hairlines. */
+      background-color: var(--paper);
+    }
+
+    .inner {
+      inline-size: min(100% - 2 * var(--gutter), var(--container-max));
+      margin-inline: auto;
+    }
+
+    .tier {
+      padding-block: var(--space-8);
+    }
+
+    .tier + .tier {
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    ul {
+      display: grid;
+      gap: var(--space-1);
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Link-only lists: no underline until hover or focus. */
+    li a {
+      display: inline-block;
+      padding-block: var(--space-1);
+      font-size: var(--font-size-sm);
+      text-decoration-line: none;
+    }
+
+    li a:hover,
+    li a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-4);
+    }
+
+    @container (min-inline-size: 48rem) {
+      .index-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .category-title,
+    .column-title {
+      margin-block-end: var(--space-2);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .category-title a {
+      text-decoration-line: none;
+    }
+
+    .category-title a:hover {
+      text-decoration-line: underline;
+    }
+
+    .main-grid {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    @container (min-inline-size: 48rem) {
+      .main-grid {
+        grid-template-columns: 1.3fr 3fr;
+      }
+    }
+
+    .brand {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+    }
+
+    .home {
+      display: inline-flex;
+      inline-size: fit-content;
+      border-radius: var(--r-control);
+    }
+
+    .tagline,
+    .copyright {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    /* 2 × 2 at 390 px, three columns from 48rem. */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-4);
+    }
+
+    @container (min-inline-size: 48rem) {
+      .columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .column li a {
+      color: var(--ink);
+    }
+
+    .bar {
+      padding-block: var(--space-4);
+    }
+
+    .bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .bar-end {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    /* Install app shows late (src/scripts/app-actions.ts), so its slot is placed where showing it
+       moves nothing. Hidden, the slot takes no place. From 40rem the row fits the
+       copyright, the button and the controls on one line: the slot takes the free space before the
+       controls. Below that it is a line of its own under them. Revisit the width if the bar gains
+       a control (the language switcher, once a second locale is published). */
+    .install-slot:has(> [data-install][hidden]) {
+      display: none;
+    }
+
+    .install-slot {
+      display: flex;
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    @container (min-inline-size: 40rem) {
+      .install-slot {
+        order: 0;
+        flex-basis: auto;
+        margin-inline: auto calc(var(--space-4) - var(--space-3));
+      }
+    }
+
+    .copyright a {
+      color: inherit;
+    }
+  }
+</style>

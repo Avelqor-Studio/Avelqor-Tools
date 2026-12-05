@@ -1,0 +1,14 @@
+---
+// Home: the live catalog and the published articles of the default locale.
+import HomePage from "../components/home/HomePage.astro";
+import { summarize } from "../lib/blog";
+import { loadSiteContext, publishedArticles } from "../lib/site/load";
+
+const locale = "en";
+const site = await loadSiteContext(locale);
+const articles = (await publishedArticles(locale)).map((entry) =>
+  summarize(entry.id.split("/")[0] ?? entry.id, entry.data, entry.body ?? "", locale),
+);
+---
+
+<HomePage {locale} {site} {articles} />

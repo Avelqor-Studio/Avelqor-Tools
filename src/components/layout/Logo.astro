@@ -1,0 +1,113 @@
+---
+// The header and footer logo from Brand v2: the full logo, `logo-full-light`
+// on the light theme and `logo-full-dark` on the dark theme, following the theme choice
+// (data-theme) as well as the OS setting, so an explicit Light or Dark choice never shows the wrong
+// export. In the header the logo mark replaces it at 480 px and below.
+// Files in public/brand/: the full logo as lossless WebP derivatives of the supplied
+// 2400×699 PNGs at 1x, 2x and 3x of a 168 px display width (premultiplied-alpha Lanczos, no other
+// change); the mark as byte copies of the supplied 48, 64 and 128 px WebP exports. Never recolored,
+// filtered, cropped or redrawn.
+// Both exports carry transparent padding (48 of 2400 px around the full logo, about 8% around the
+// mark). A negative margin of that size lets the visible artwork, not the padding, meet the gutter
+// and its neighbors; the artwork itself is untouched. The width and height attributes give each
+// image its aspect ratio, so the image never shifts layout.
+import { type Locale, t } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  /** The header's logo is a likely LCP candidate on short pages. */
+  priority?: boolean;
+  /** Shows the logo mark at 480 px and below (the header). */
+  markOnNarrow?: boolean;
+}
+
+const { locale, priority = false, markOnNarrow = false } = Astro.props;
+const alt = t("site.name", {}, locale);
+const fetchpriority = priority ? "high" : undefined;
+// The footer is below the fold; a lazy image in the hidden theme is never fetched.
+const loading = priority ? undefined : "lazy";
+const themes = ["light", "dark"] as const;
+---
+
+<span class:list={["logo", { "mark-on-narrow": markOnNarrow }]}>
+  {themes.map((theme) => (
+    <picture class={theme}>
+      {markOnNarrow && (
+        <source
+          media="(max-width: 30rem)"
+          srcset={`/brand/logo-mark-${theme}-48x48.webp 48w, /brand/logo-mark-${theme}-64x64.webp 64w, /brand/logo-mark-${theme}-128x128.webp 128w`}
+          sizes="40px"
+          width="40"
+          height="40"
+        />
+      )}
+      <img
+        src={`/brand/logo-full-${theme}-168x49.webp`}
+        srcset={`/brand/logo-full-${theme}-168x49.webp 168w, /brand/logo-full-${theme}-336x98.webp 336w, /brand/logo-full-${theme}-504x147.webp 504w`}
+        sizes="168px"
+        width="168"
+        height="49"
+        {alt}
+        {fetchpriority}
+        {loading}
+      />
+    </picture>
+  ))}
+</span>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .logo {
+      /* Display width and transparent padding: 48/2400 of the full logo's width. */
+      --logo-w: 168px;
+      --logo-pad: calc(var(--logo-w) * 0.02);
+
+      display: inline-flex;
+      /* Never shrunk below its size by a crowded flex row (the 160 px Brand minimum). */
+      flex: none;
+      margin: calc(var(--logo-pad) * -1);
+    }
+
+    picture {
+      display: contents;
+    }
+
+    img {
+      display: block;
+      inline-size: var(--logo-w);
+      block-size: auto;
+    }
+
+    /* The mark below 480 px; same query as the source's media. About 8% padding per side. */
+    @media (max-width: 30rem) {
+      .mark-on-narrow {
+        --logo-w: 40px;
+        --logo-pad: calc(var(--logo-w) * 0.08);
+      }
+    }
+
+    .dark {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :global(:root:not([data-theme="light"])) .light {
+        display: none;
+      }
+
+      :global(:root:not([data-theme="light"])) .dark {
+        display: contents;
+      }
+    }
+
+    :global(:root[data-theme="dark"]) .light {
+      display: none;
+    }
+
+    :global(:root[data-theme="dark"]) .dark {
+      display: contents;
+    }
+  }
+</style>

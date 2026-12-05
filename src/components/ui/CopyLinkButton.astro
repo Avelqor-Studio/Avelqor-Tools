@@ -1,0 +1,77 @@
+---
+// Copy link and the device share sheet: two secondary buttons, no
+// third-party share buttons. Hidden without JavaScript (the address bar still works); the Share
+// button appears only where the browser offers navigator.share. The result is announced politely.
+// src/scripts/copy-link.ts does the work: the page URL without its fragment, nothing else is sent.
+import { type Locale, t } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div
+  class="copy-link"
+  data-copy-link
+  data-done={t("copy.done", {}, locale)}
+  data-failed={t("copy.failed", {}, locale)}
+  hidden
+>
+  <button type="button" class="btn" data-copy>
+    {t("copy.link", {}, locale)}
+  </button>
+  <button type="button" class="btn" data-share hidden>
+    {t("article.share", {}, locale)}
+  </button>
+  <p class="status" role="status" data-status></p>
+</div>
+
+<script>
+  import "../../scripts/copy-link";
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    [hidden] {
+      display: none !important;
+    }
+
+    .copy-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Secondary buttons: input-border outline, text color. */
+    .btn {
+      min-block-size: 40px;
+      padding-inline: var(--space-4);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      background-color: transparent;
+      font: inherit;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--tint);
+    }
+
+    .btn:active {
+      translate: 0 1px;
+    }
+
+    .status {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+// Hub page: the trail, the h1, the 2–4 sentence intro (the category's Markdown body,
+// passed as the default slot) and every live tool of the hub with its one-line subtitle. Built
+// only for hubs with a live tool; an empty list throws. The JSON-LD has the site, the person and
+// the trail, built from the same hubBreadcrumbs() array the page renders. No
+// client JS.
+import Icon from "../core/Icon.svelte";
+import CategoryTile from "../ui/CategoryTile.svelte";
+import { type Locale, t } from "../../i18n";
+import type { SiteContext } from "../../lib/site";
+import { hubBreadcrumbs } from "../../lib/breadcrumbs";
+import type { CategoryData } from "../../lib/content/schemas";
+import { hubPageGraph, siteUrl } from "../../lib/schema";
+import { publishedPages } from "../../lib/site/load";
+import { TOOL_ICONS } from "../../tools/icons";
+import { type Hub, type Registry, registry as siteRegistry } from "../../tools/registry";
+import { slugPaths } from "../../lib/site/alternates";
+import BaseLayout from "./BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import JsonLd from "./JsonLd.astro";
+import { hubLinks, type ToolSummaries } from "./tool-links";
+
+interface Props {
+  hub: Hub;
+  data: CategoryData;
+  summaries: ToolSummaries;
+  locale: Locale;
+  /** The site registry by default; fixtures pass their own. */
+  registry?: Registry;
+  /** The site context; loaded from content by BaseLayout unless a test or fixture passes one. */
+  site?: SiteContext;
+}
+
+const { hub, data, summaries, locale, registry = siteRegistry, site } = Astro.props;
+
+const links = hubLinks(hub.id, registry, summaries, locale);
+if (links.length === 0) throw new Error(`Hub "${hub.id}" has no live tool in ${locale}`);
+
+const crumbs = hubBreadcrumbs(hub, locale);
+const graph = hubPageGraph({
+  crumbs,
+  locale,
+  site: siteUrl(Astro.site),
+  pages: site?.pages ?? (await publishedPages()),
+});
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  {locale}
+  paths={slugPaths(hub.slugs)}
+  {...(site ? { site } : {})}
+>
+  <JsonLd slot="head" {graph} />
+  <Breadcrumbs items={crumbs} {locale} />
+  <div class="hub-title">
+    <CategoryTile category={hub.id} size={44} />
+    <h1>{data.h1}</h1>
+  </div>
+  <div class="intro">
+    <slot />
+  </div>
+  <section class="tools" aria-labelledby="hub-tools-title">
+    <h2 id="hub-tools-title">{t("hubPage.tools", {}, locale)}</h2>
+    <ul role="list">
+      {links.map((link) => (
+        <li>
+          <Icon icon={TOOL_ICONS[link.tool.icon]} size={20} />
+          <a href={link.path}>{link.name}</a>
+          <p>{link.subtitle}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    /* The category's supplied tile beside the h1, when the category has one. */
+    .hub-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-block-start: var(--space-4);
+    }
+
+    /* The intro arrives as rendered Markdown, outside this component's scope. */
+    .intro {
+      max-inline-size: 48rem;
+      margin-block-start: var(--space-4);
+      font-size: var(--font-size-lg);
+    }
+
+    .intro > :global(* + *) {
+      margin-block-start: var(--space-4);
+    }
+
+    .tools {
+      display: grid;
+      gap: var(--space-6);
+      margin-block-start: var(--space-12);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      gap: var(--space-4);
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-2) var(--space-3);
+      align-content: start;
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    li :global(svg) {
+      margin-block-start: 0.15em;
+      color: var(--muted);
+    }
+
+    /* A card's title link, not a link in body text: ink, underlined on hover and focus. */
+    a {
+      font-weight: var(--font-weight-bold);
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    /*
+     * Four lines are kept for each card's text. The fallback face can wrap a subtitle onto one
+     * line more or fewer than Avelqor Sans, which changed the row's height when the font swapped;
+     * on a hub whose list ends inside the first screen the footer moved with it (/business/
+     * CLS 0.0057 on CI, the 4-line markup subtitle turning 3 lines). Up to four lines, the swap no
+     * longer moves anything below the cards.
+     */
+    p {
+      grid-column: 2;
+      min-block-size: 4lh;
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

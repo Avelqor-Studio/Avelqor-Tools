@@ -1,0 +1,123 @@
+---
+// Dev-only language-switcher fixture at /dev/fixtures/language/, injected by
+// astro.config.mjs under `astro dev` only. Each case builds its page counterparts with the same
+// helpers the real page loaders use (src/lib/site/alternates.ts) and renders the real
+// LanguageSwitcher: published counterparts (tools, hubs, text pages, the directory, nested
+// article paths), missing or draft counterparts (fallback to the locale home) and a locale without
+// a published home (no link). Sample paths only; nothing here is a published Arabic page.
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+import LanguageSwitcher from "../../components/layout/LanguageSwitcher.astro";
+import type { Locale, PagePaths, Slugs } from "../../i18n";
+import { articlePaths, sectionPaths, slugPaths, textPagePaths } from "../../lib/site/alternates";
+import { FIXTURE_YEAR, sampleSite } from "./_fixtures/data";
+
+interface Case {
+  readonly id: string;
+  readonly label: string;
+  readonly locale: Locale;
+  readonly paths: PagePaths;
+  readonly homes?: Slugs;
+}
+
+const BOTH = ["en", "ar"] as const;
+const CASES: readonly Case[] = [
+  {
+    id: "tool-both",
+    label: "Tool with a reviewed Arabic slug",
+    locale: "en",
+    paths: slugPaths({ en: "sample-tool", ar: "sample-tool" }),
+  },
+  {
+    id: "tool-en-only",
+    label: "Tool in English only",
+    locale: "en",
+    paths: slugPaths({ en: "sample-tool" }),
+  },
+  {
+    id: "hub-both",
+    label: "Hub with reviewed Arabic content",
+    locale: "en",
+    paths: slugPaths({ en: "image", ar: "image" }),
+  },
+  {
+    id: "text-both",
+    label: "Text page published in both",
+    locale: "en",
+    paths: textPagePaths("about", BOTH),
+  },
+  {
+    id: "text-draft",
+    label: "Text page with an Arabic draft",
+    locale: "en",
+    paths: textPagePaths("about", ["en"]),
+  },
+  {
+    id: "directory-both",
+    label: "Tools directory in both",
+    locale: "en",
+    paths: sectionPaths("tools", BOTH),
+  },
+  {
+    id: "article-both",
+    label: "Article published in both",
+    locale: "en",
+    paths: articlePaths("photo-metadata", BOTH),
+  },
+  {
+    id: "article-missing",
+    label: "Article in English only",
+    locale: "en",
+    paths: articlePaths("photo-metadata", ["en"]),
+  },
+  {
+    id: "article-from-ar",
+    label: "Arabic article to English",
+    locale: "ar",
+    paths: articlePaths("photo-metadata", BOTH),
+  },
+  {
+    id: "no-home",
+    label: "English only, no Arabic home",
+    locale: "en",
+    paths: articlePaths("photo-metadata", ["en"]),
+    homes: { en: "" },
+  },
+];
+---
+
+<BaseLayout
+  title="Language switcher fixture"
+  description="Dev fixture: the language switcher's targets for each page type, with published, missing and draft counterparts."
+  locale="en"
+  site={sampleSite(1, "en")}
+  year={FIXTURE_YEAR}
+>
+  <h1>Language switcher cases</h1>
+  <ul class="cases" role="list">
+    {CASES.map((item) => (
+      <li data-case={item.id}>
+        <p>{item.label}</p>
+        <LanguageSwitcher
+          locale={item.locale}
+          paths={item.paths}
+          homes={item.homes ?? { en: "", ar: "" }}
+          landmark={false}
+        />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .cases {
+      display: grid;
+      gap: var(--space-4);
+      margin-block-start: var(--space-6);
+      padding: 0;
+      list-style: none;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Converter fixture: 120 x 60, transparent background, metadata a converter must drop. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60">
+  <title>Avelqor fixture logo</title>
+  <desc>Synthetic converter fixture, free to use.</desc>
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <rdf:Description><dc:creator>Avelqor Studio</dc:creator><dc:date>2026-11-15</dc:date></rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <rect x="0" y="0" width="120" height="8" fill="#141414"/>
+  <circle cx="60" cy="34" r="20" fill="#107080"/>
+</svg>

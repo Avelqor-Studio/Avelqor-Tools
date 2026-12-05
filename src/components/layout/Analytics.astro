@@ -1,0 +1,12 @@
+---
+// Cloudflare Web Analytics loader. BaseLayout renders this only in production builds, so astro dev
+// never loads the beacon. The bundled script stays a same-origin file because astro.config.mjs
+// never inlines scripts (the enforced CSP allows no inline script without its hash).
+---
+
+<script>
+  import { ANALYTICS_TOKEN } from "../../config/site";
+  import { loadBeaconAfterLoad } from "../../scripts/analytics";
+
+  loadBeaconAfterLoad(window, ANALYTICS_TOKEN);
+</script>

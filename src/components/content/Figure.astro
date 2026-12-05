@@ -1,0 +1,43 @@
+---
+// Figure: an image or diagram with its caption. The slot holds the image with its alt text
+// and width/height (so it never shifts layout); the caption sits below in muted text. No client JS.
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="figure">
+  <div class="media">
+    <slot />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .figure {
+      display: grid;
+      gap: var(--space-2);
+      margin: 0;
+    }
+
+    .media {
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+    }
+
+    .media :global(img) {
+      inline-size: 100%;
+    }
+
+    figcaption {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

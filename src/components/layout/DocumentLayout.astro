@@ -1,0 +1,147 @@
+---
+// The text-page template, shared by About, Who built this, Contact,
+// Privacy, Terms and later Methodology and Cookies: H1, an "In short" summary, prose, the
+// last-updated date as <time>, and a table of contents on long pages (four or more sections):
+// inline under the summary below 1100 px, in a sticky side column from 1100 px.
+// The default slot is the page's rendered Markdown; the `after` slot holds extras such as the
+// author's article list. No client JS.
+import { contentFormatters, type Locale, type PagePaths, t, tParts } from "../../i18n";
+import type { PageData } from "../../lib/content/schemas";
+import type { SiteContext } from "../../lib/site";
+import Prose from "../content/Prose.astro";
+import TableOfContents from "../content/TableOfContents.astro";
+import type { TocHeading } from "../content/toc";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  data: PageData;
+  headings: readonly TocHeading[];
+  locale: Locale;
+  /** The page's published counterparts (textPagePaths). */
+  paths?: PagePaths;
+  site?: SiteContext;
+}
+
+const { data, headings, locale, paths, site } = Astro.props;
+const showToc = headings.filter((heading) => heading.depth === 2).length >= 4;
+const updated = contentFormatters(locale)
+  .date({ dateStyle: "long", timeZone: "UTC" })
+  .format(data.updated);
+const updatedIso = data.updated.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  {locale}
+  {...(paths ? { paths } : {})}
+  {...(site ? { site } : {})}
+>
+  <slot name="head" slot="head" />
+  <div class:list={["document", { "with-toc": showToc }]}>
+    <article class="body">
+      <h1>{data.h1}</h1>
+      <p class="updated">
+        {tParts("doc.updated", locale).map((part) =>
+          "text" in part ? part.text : <time datetime={updatedIso}>{updated}</time>,
+        )}
+      </p>
+      <section class="in-short" aria-labelledby="in-short-title">
+        <h2 id="in-short-title">{t("doc.inShort", {}, locale)}</h2>
+        <p>{data.summary}</p>
+      </section>
+      {showToc && (
+        <div class="toc-inline">
+          <TableOfContents {locale} {headings} label="doc.toc" variant="inline" />
+        </div>
+      )}
+      <Prose size="body">
+        <slot />
+      </Prose>
+      <slot name="after" />
+    </article>
+    {showToc && (
+      <div class="side">
+        <TableOfContents {locale} {headings} label="doc.toc" variant="side" />
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    /* The text measure: --measure-prose (68ch) as Avelqor Sans renders it at 16 px, written in rem.
+       `ch` is the width of "0" in the current font, so a ch measure widens by about 44 px when the
+       web font replaces the fallback and every line above the fold can rewrap (CLS). In rem the
+       column keeps one width through the swap and ends up exactly as wide as 68ch. Arabic text
+       pages aren't built yet; they keep --measure-prose-ar until measured the same way. */
+    .document {
+      --document-measure: 40.8rem;
+      max-inline-size: var(--document-measure);
+    }
+
+    :global(:lang(ar)) .document {
+      --document-measure: var(--measure-prose-ar);
+    }
+
+    .body {
+      display: grid;
+      gap: var(--space-6);
+      min-inline-size: 0;
+    }
+
+    .side {
+      display: none;
+    }
+
+    /* From 1100 px the table of contents moves out of the text into its own sticky side column,
+       as on articles. The columns are sized without `ch`, so the side column
+       doesn't move when the web font replaces the fallback (CLS); the text keeps its measure. */
+    @media (min-width: 68.75rem) {
+      .document.with-toc {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 14rem;
+        gap: var(--space-16);
+        max-inline-size: none;
+      }
+
+      .with-toc .body {
+        max-inline-size: var(--document-measure);
+      }
+
+      .side {
+        display: block;
+      }
+
+      .toc-inline {
+        display: none;
+      }
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+
+    .updated {
+      margin-block-start: calc(-1 * var(--space-4));
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+
+    .in-short {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-4) var(--space-6);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .in-short h2 {
+      font-size: var(--font-size-md);
+    }
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+// Tool page template: every section in the order of TOOL_SECTIONS, each in a
+// `data-section` wrapper. The page passes the server-rendered island as the default slot and the
+// content body as `how-it-works`; the other TOOL_SLOTS are filled by the route. A
+// slot whose output is empty gets no wrapper, so it adds no markup and reserves no space. No
+// client JS of its own. The JSON-LD graph is built from the same crumbs and data
+// the sections render, FAQPage only when the FAQ section is on the page.
+import { type Locale, i18nConfig } from "../../i18n";
+import type { SiteContext } from "../../lib/site";
+import type { ToolData } from "../../lib/content/schemas";
+import { toolBreadcrumbs } from "../../lib/breadcrumbs";
+import { siteUrl, toolPageGraph } from "../../lib/schema";
+import type { ToolMeta } from "../../tools/types";
+import { authorLink } from "../../lib/site";
+import { slugPaths } from "../../lib/site/alternates";
+import { loadSiteContext } from "../../lib/site/load";
+import BaseLayout from "./BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import Byline from "./Byline.astro";
+import JsonLd from "./JsonLd.astro";
+import Notice from "./Notice.astro";
+import PrivacyLine from "./PrivacyLine.astro";
+import { TOOL_SLOTS, type ToolSlot } from "./tool-sections";
+
+interface Props {
+  tool: ToolMeta;
+  data: ToolData;
+  locale?: Locale;
+  /** The site context; loaded from content by BaseLayout unless a test or fixture passes one. */
+  site?: SiteContext;
+}
+
+const { tool, data, locale = i18nConfig.defaultLocale, site } = Astro.props;
+
+const crumbs = toolBreadcrumbs(tool, data.h1, locale);
+const context = site ?? (await loadSiteContext(locale));
+const author = authorLink(context);
+
+const filled = new Map<ToolSlot, string>();
+for (const name of TOOL_SLOTS) {
+  if (!Astro.slots.has(name)) continue;
+  const html = (await Astro.slots.render(name)).trim();
+  if (html !== "") filled.set(name, html);
+}
+const slot = (name: ToolSlot): string | undefined => filled.get(name);
+
+const graph = toolPageGraph({
+  tool,
+  data,
+  crumbs,
+  locale,
+  site: siteUrl(Astro.site),
+  pages: context.pages,
+  faqVisible: filled.has("faq"),
+});
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  {locale}
+  paths={slugPaths(tool.slugs)}
+  {...(site ? { site } : {})}
+>
+  <JsonLd slot="head" {graph} />
+  <div class="section" data-section="breadcrumb">
+    <Breadcrumbs items={crumbs} {locale} />
+  </div>
+  <div class="section" data-section="heading">
+    <hgroup>
+      <h1>{data.h1}</h1>
+      <p class="subtitle">{data.subtitle}</p>
+    </hgroup>
+  </div>
+  <div class="section" data-section="tool">
+    <slot />
+  </div>
+  {/* File tools have none: the Dropzone's on-device line takes its place. */}
+  {tool.privacy !== "files" && (
+    <div class="section" data-section="privacy">
+      <PrivacyLine kind={tool.privacy} {locale} />
+    </div>
+  )}
+  {tool.notice && (
+    <div class="section" data-section="notice">
+      <Notice id={tool.notice} {locale} />
+    </div>
+  )}
+  {slot("next-step") && (
+    <div class="section" data-section="next-step" set:html={slot("next-step")} />
+  )}
+  {slot("ad") && <div class="section" data-section="ad" set:html={slot("ad")} />}
+  <div class="section" data-section="direct-answer">
+    <p class="direct-answer">{data.directAnswer}</p>
+  </div>
+  {slot("how-it-works") && (
+    <div class="section prose" data-section="how-it-works" set:html={slot("how-it-works")} />
+  )}
+  {slot("worked-example") && (
+    <div class="section" data-section="worked-example" set:html={slot("worked-example")} />
+  )}
+  {slot("faq") && <div class="section" data-section="faq" set:html={slot("faq")} />}
+  {slot("related") && <div class="section" data-section="related" set:html={slot("related")} />}
+  <div class="section" data-section="byline">
+    <Byline updated={data.updated} {locale} {author} />
+  </div>
+</BaseLayout>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .section + .section {
+      margin-block-start: var(--space-12);
+    }
+
+    /* Breadcrumb and heading, and the tool with the lines under it, read as one block each. */
+    .section + [data-section="heading"],
+    .section + [data-section="privacy"] {
+      margin-block-start: var(--space-4);
+    }
+
+    .section + [data-section="notice"] {
+      margin-block-start: var(--space-3);
+    }
+
+    /* The ad sits at least 150 px below the section before it, so at least that far from
+       any Download, Export, Generate or Copy button in the tool above. */
+    .section + [data-section="ad"] {
+      margin-block-start: max(var(--space-12), 150px);
+    }
+
+    /* The sections under the tool start below the first screen on every tool page. Skipping their
+       layout and paint until they near the viewport takes about a third off the first layout at
+       load (TBT). `auto` in the intrinsic size remembers the real height once rendered. */
+    [data-section="how-it-works"],
+    [data-section="worked-example"],
+    [data-section="faq"],
+    [data-section="related"] {
+      --ring-room: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+
+      content-visibility: auto;
+      /* Its paint containment clips at the padding box, which cut the focus rings of links and FAQ
+         questions at the section's edges. Padding the size of a ring, taken back by negative
+         margins, leaves room for them and keeps every box where it was. The containment
+         also stops margins collapsing through the section; nothing inside relies on that (its
+         first and last children have no outer margins), so the spacing is unchanged. */
+      padding: var(--ring-room);
+      margin-inline: calc(-1 * var(--ring-room));
+      margin-block-end: calc(-1 * var(--ring-room));
+    }
+
+    .section
+      + .section:is(
+        [data-section="how-it-works"],
+        [data-section="worked-example"],
+        [data-section="faq"],
+        [data-section="related"]
+      ) {
+      margin-block-start: calc(var(--space-12) - var(--ring-room));
+    }
+
+    [data-section="how-it-works"] {
+      contain-intrinsic-block-size: auto 2400px;
+    }
+
+    [data-section="worked-example"],
+    [data-section="faq"] {
+      contain-intrinsic-block-size: auto 800px;
+    }
+
+    [data-section="related"] {
+      contain-intrinsic-block-size: auto 480px;
+    }
+
+    /* Printing lays out every page at once: sections still skipped would print blank. */
+    @media print {
+      [data-section="how-it-works"],
+      [data-section="worked-example"],
+      [data-section="faq"],
+      [data-section="related"] {
+        content-visibility: visible;
+      }
+    }
+
+    hgroup {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .subtitle {
+      max-inline-size: 48rem;
+      font-size: var(--font-size-lg);
+      color: var(--muted);
+    }
+
+    .direct-answer {
+      max-inline-size: 48rem;
+      font-size: var(--font-size-lg);
+    }
+
+    /* The content body arrives as rendered Markdown, outside this component's scope. */
+    .prose {
+      max-inline-size: 48rem;
+    }
+
+    /* How it works is both: the ring room's padding comes on top of the 48rem of text. */
+    .prose[data-section="how-it-works"] {
+      max-inline-size: calc(48rem + 2 * var(--ring-room));
+    }
+
+    .prose > :global(* + *) {
+      margin-block-start: var(--space-4);
+    }
+
+    .prose > :global(* + :is(h2, h3)) {
+      margin-block-start: var(--space-8);
+    }
+
+    /* Markdown tables (the EXIF remover's data table): full width, cells wrap so the table
+       never scrolls sideways at 360 px. */
+    .prose > :global(table) {
+      inline-size: 100%;
+      border-collapse: collapse;
+    }
+
+    .prose :global(:is(th, td)) {
+      padding: var(--space-2);
+      border-block-end: 1px solid var(--hairline);
+      text-align: start;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    /* Arabic words are short and an Arabic word must not split between letters («أسبوعين» did at
+       360 px): its cells wrap between words only, and still fit at 360 px. */
+    :global(:lang(ar)) .prose :global(:is(th, td)) {
+      overflow-wrap: break-word;
+    }
+
+    .prose :global(th) {
+      font-weight: var(--font-weight-bold);
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  Rendering fixture for the shipped Avelqor Sans and Avelqor Arabic files. Copied with the
+  WOFF2 files and fonts.css into a temporary folder by scripts/fonts/plex_fixture.ts, which
+  measures shaping and how far each line's ink reaches outside its line box. Each case is one
+  weight, size and line height; window.FIXTURE_CASES (set by the script) lists them.
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Arabic rendering fixture</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      body {
+        margin: 16px;
+        font-family: "Avelqor Sans", "Avelqor Arabic", serif;
+        color: #000000;
+        background: #ffffff;
+      }
+      h2 {
+        margin: 14px 0 4px;
+        font:
+          600 12px system-ui,
+          sans-serif;
+        color: #4f5e66;
+      }
+      /* One line per box: the box is the line box, so ink outside it is what a one-line
+         overflow: hidden box would clip and what reaches into the next line's box. */
+      p {
+        margin: 0 0 6px;
+        white-space: nowrap;
+        outline: 1px solid #dce3e3;
+      }
+      .baseline {
+        display: inline-block;
+        inline-size: 0;
+        block-size: 0;
+      }
+      .probe {
+        position: absolute;
+        visibility: hidden;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Arabic rendering fixture (shipped files): one line box per row, outlined</h2>
+    <div id="rows"></div>
+    <script>
+      const LINES = [
+        "كتب <bdi>Suliaman İbrahim</bdi> هذا الدليل في 8 نوفمبر 2026، ويستغرق 6 دقائق.",
+        "حوّل صورة HEIC إلى JPG؛ الحجم 12 MB؟ «نعم» — النتيجة 5–10%.",
+        "لام ألف: لا، لأ، لإ، لآ — «لا تُرفع الملفات»؛ الله، والأدوات.",
+        "الحركات: مُتَعَلِّمٌ، شَدَّةٌ، تَنْوِينٌ، بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+        "حروف منفصلة: ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ء",
+        "₺1.250,50 · İı Ğğ Şş Çç Öö Üü · non‑breaking hyphen · 0123456789",
+      ];
+      const rows = document.getElementById("rows");
+      for (const { weight, px, lineHeight } of window.FIXTURE_CASES ?? []) {
+        const h = document.createElement("h2");
+        h.textContent = `${weight} · ${px}px · line-height ${lineHeight}`;
+        rows.append(h);
+        for (const [index, line] of LINES.entries()) {
+          const p = document.createElement("p");
+          Object.assign(p.dataset, { weight, px, lineHeight, line: index + 1 });
+          p.style.fontSize = `${px}px`;
+          p.style.fontWeight = String(weight);
+          p.style.lineHeight = String(lineHeight);
+          p.innerHTML = `${line}<span class="baseline"></span>`;
+          rows.append(p);
+        }
+      }
+    </script>
+  </body>
+</html>

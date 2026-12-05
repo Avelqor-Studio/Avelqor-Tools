@@ -1,0 +1,21 @@
+---
+// The Arabic Home at /ar/, the same HomePage as src/pages/index.astro. Built only once
+// `localeHomes` lists `ar`, which needs the reviewed Arabic chrome and Home strings (homePaths() in
+// _site-paths.ts); until then nothing is built here. A rest route, because an index.astro page is
+// always built: its getStaticPaths can return no path at all.
+import type { GetStaticPaths } from "astro";
+import HomePage from "../../components/home/HomePage.astro";
+import { summarize } from "../../lib/blog";
+import { loadSiteContext, publishedArticles } from "../../lib/site/load";
+import { homePaths } from "../_site-paths";
+
+export const getStaticPaths = (() => homePaths("ar")) satisfies GetStaticPaths;
+
+const locale = "ar";
+const site = await loadSiteContext(locale);
+const articles = (await publishedArticles(locale)).map((entry) =>
+  summarize(entry.id.split("/")[0] ?? entry.id, entry.data, entry.body ?? "", locale),
+);
+---
+
+<HomePage {locale} {site} {articles} />

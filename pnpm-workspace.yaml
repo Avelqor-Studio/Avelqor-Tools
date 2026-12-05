@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+overrides:
+  # @lhci/cli and @lhci/utils 0.15.1 pin Lighthouse 12.6.1; 13.6.0 matches the measured performance baseline.
+  lighthouse: 13.6.0

@@ -1,0 +1,70 @@
+---
+// Breadcrumb trail: an ordered list, links for the ancestors and the current page
+// last as plain text with aria-current="page". Items come only from
+// the src/lib/breadcrumbs builders, which also feed the BreadcrumbList JSON-LD, so the visible trail
+// and the structured data always match (the last ListItem keeps the page's own URL).
+import { type Locale, t } from "../../i18n";
+import type { Crumb } from "../../lib/breadcrumbs";
+
+interface Props {
+  items: readonly Crumb[];
+  locale: Locale;
+}
+
+const { items, locale } = Astro.props;
+const last = items.length - 1;
+---
+
+<nav class="breadcrumbs" aria-label={t("breadcrumb.label", {}, locale)}>
+  <ol role="list">
+    {items.map((item, index) => (
+      <li>
+        {index === last ? (
+          <span aria-current="page">{item.name}</span>
+        ) : (
+          <a href={item.path}>{item.name}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 0;
+      font-size: var(--font-size-sm);
+      list-style: none;
+    }
+
+    li + li::before {
+      content: "›" / "";
+      margin-inline: var(--space-2);
+      color: var(--muted);
+    }
+
+    /* A link-only row, like the footer lists: no underline until hover or focus. */
+    a {
+      display: inline-block;
+      padding-block: var(--space-1);
+      color: var(--muted);
+      text-decoration-line: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration-line: underline;
+    }
+
+    [aria-current="page"] {
+      display: inline-block;
+      padding-block: var(--space-1);
+      color: var(--ink);
+    }
+  }
+</style>

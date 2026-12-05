@@ -1,0 +1,62 @@
+---
+// Content of ToolLayout's `ad` slot. With ADS_ENABLED off it renders
+// nothing, so ToolLayout writes no wrapper. On, it renders the "Advertisement" label
+// and an empty box of fixed size: 300×250 below a 728 px container width, 728×90 from
+// 728 px. The box is in the initial HTML and needs no JS, so it never shifts layout. No ad code
+// yet. `enabled` is for the dev fixtures and tests only: a unit test fails if any other
+// file passes it.
+import { ADS_ENABLED } from "../../config/ads";
+import { type Locale, i18nConfig, t } from "../../i18n";
+
+interface Props {
+  locale?: Locale;
+  enabled?: boolean;
+}
+
+const { locale = i18nConfig.defaultLocale, enabled = ADS_ENABLED } = Astro.props;
+---
+
+{enabled && (
+  <div class="ad-slot">
+    <p class="ad-label">{t("ad.label", {}, locale)}</p>
+    <div class="ad-box"></div>
+  </div>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .ad-slot {
+      container: ad-slot / inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .ad-label {
+      text-align: center;
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-body);
+      color: var(--muted);
+    }
+
+    /* Ad sizes are pixels. Centered even when wider than its container (300 px on a 320 px
+       screen reaches 6 px into each gutter), so it keeps its size. */
+    .ad-box {
+      inline-size: 300px;
+      block-size: 250px;
+      margin-inline-start: calc(50% - 150px);
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+    }
+
+    @container ad-slot (min-inline-size: 728px) {
+      .ad-box {
+        inline-size: 728px;
+        block-size: 90px;
+        margin-inline-start: calc(50% - 364px);
+      }
+    }
+  }
+</style>

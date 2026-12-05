@@ -1,0 +1,147 @@
+---
+// Blog index: on page 1 the newest post as a feature, then a grid of
+// cards with tag, title, date and reading time; a tag filter; numbered pagination. The tag filter
+// is a row of toggle buttons that src/scripts/tag-filter.ts reveals and runs (it filters the cards
+// on this page); without JavaScript every card shows. No other client JS.
+import { type Locale, type PagePaths, t } from "../../i18n";
+import { type ArticleSummary } from "../../lib/blog";
+import { ARTICLE_TAGS } from "../../lib/content/schemas";
+import { sectionPath, type SiteContext } from "../../lib/site";
+import BaseLayout from "../layout/BaseLayout.astro";
+import Pagination from "../ui/Pagination.astro";
+import ArticleCard from "./ArticleCard.astro";
+
+interface Props {
+  articles: readonly ArticleSummary[];
+  current: number;
+  total: number;
+  locale: Locale;
+  site?: SiteContext;
+  /** /blog/ in the locales it is published in (sectionPaths). */
+  paths?: PagePaths;
+  year?: number;
+}
+
+const { articles, current, total, locale, site, paths, year } = Astro.props;
+const [feature, ...rest] = current === 1 ? articles : [undefined, ...articles];
+const tags = ARTICLE_TAGS.filter((tag) => articles.some((article) => article.tag === tag));
+const base = sectionPath("blog", locale);
+---
+
+<BaseLayout
+  title={t("blog.title", {}, locale)}
+  description={t("blog.description", {}, locale)}
+  {locale}
+  {...(site ? { site } : {})}
+  {...(paths ? { paths } : {})}
+  {...(year ? { year } : {})}
+>
+  <div class="blog">
+    <header class="intro">
+      <h1>{t("blog.h1", {}, locale)}</h1>
+      <p class="lead">{t("blog.lead", {}, locale)}</p>
+    </header>
+    {tags.length > 1 && (
+      <div
+        class="tags"
+        role="group"
+        aria-label={t("blog.tags", {}, locale)}
+        data-tag-filter
+        data-pending
+      >
+        <button type="button" class="chip" aria-pressed="true" data-tag="">
+          {t("blog.allTags", {}, locale)}
+        </button>
+        {tags.map((tag) => (
+          <button type="button" class="chip" aria-pressed="false" data-tag={tag}>
+            {t(`tag.${tag}`, {}, locale)}
+          </button>
+        ))}
+      </div>
+    )}
+    {feature && (
+      <section aria-label={t("blog.latest", {}, locale)}>
+        <ArticleCard article={feature} {locale} feature headingLevel={2} />
+      </section>
+    )}
+    <div class="grid">
+      {rest.map((article) => article && <ArticleCard {article} {locale} headingLevel={2} />)}
+    </div>
+    <Pagination
+      {locale}
+      {current}
+      {total}
+      href={(page) => (page === 1 ? base : `${base}page/${page}/`)}
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  import "../../scripts/tag-filter";
+</script>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    /* Until src/scripts/tag-filter.ts runs: invisible but holding its space (no layout shift). */
+    [data-pending] {
+      visibility: hidden;
+    }
+
+    .blog {
+      display: grid;
+      gap: var(--space-8);
+      container-type: inline-size;
+    }
+
+    .intro {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+
+    .lead {
+      font-size: var(--font-size-xl);
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .chip {
+      min-block-size: 36px;
+      padding-inline: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      color: var(--ink);
+      background-color: var(--surface);
+      font: inherit;
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--border-input);
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--selected);
+      color: var(--on-selected);
+      background-color: var(--selected);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+// CategoryCard: a published hub for "Browse by category", with its supplied category tile
+// (none for a category without one), its name and its live count in <bdi> with Western
+// digits. A category color never appears without its icon. Hover changes
+// the border only. No client JS.
+import { contentFormatters, type Locale, t, tParts } from "../../i18n";
+import type { CategoryId } from "../../tools/types";
+import CategoryTile from "./CategoryTile.svelte";
+
+interface Props {
+  category: CategoryId;
+  name: string;
+  href: string;
+  count: number;
+  locale: Locale;
+}
+
+const { category, name, href, count, locale } = Astro.props;
+const digits = contentFormatters(locale).number().format(count);
+const parts =
+  count === 1
+    ? [{ text: t("category.count.one", {}, locale) }]
+    : tParts("category.count.other", locale);
+---
+
+<article class="category-card">
+  <CategoryTile {category} size={32} />
+  <h3 class="name">
+    <a {href}>{name}</a>
+  </h3>
+  <p class="count">{parts.map((part) => ("text" in part ? part.text : <bdi>{digits}</bdi>))}</p>
+</article>
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    .category-card {
+      position: relative;
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+      background-color: var(--surface);
+      background-image: var(--card-gradient);
+    }
+
+    .category-card:hover {
+      border-color: var(--border-input);
+    }
+
+    .category-card:has(a:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--focus);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    .name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration-line: none;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    a:focus-visible {
+      outline: none;
+    }
+
+    .category-card:hover a {
+      text-decoration-line: underline;
+    }
+
+    .count {
+      font-size: var(--font-size-sm);
+      color: var(--muted);
+    }
+  }
+</style>

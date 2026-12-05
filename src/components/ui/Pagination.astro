@@ -1,0 +1,98 @@
+---
+// Pagination: numbered pages with Western digits, Previous and Next links whose direction
+// follows the page (in right-to-left pages "Previous" sits on the right). Text labels: the mirrored
+// arrows come with the custom UI icons. The current page is not a link and carries
+// aria-current="page". Renders nothing for a single page. No client JS.
+import { contentFormatters, type Locale, t } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  current: number;
+  total: number;
+  /** URL of a page number; page 1 is the section's root. */
+  href: (page: number) => string;
+}
+
+const { locale, current, total, href } = Astro.props;
+const number = contentFormatters(locale).number();
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+{total > 1 && (
+  <nav class="pagination" aria-label={t("pagination.label", {}, locale)}>
+    <ul role="list">
+      {current > 1 && (
+        <li>
+          <a class="step" href={href(current - 1)} rel="prev">
+            {t("pagination.previous", {}, locale)}
+          </a>
+        </li>
+      )}
+      {pages.map((page) => (
+        <li>
+          {page === current ? (
+            <span class="page current" aria-current="page">
+              <span class="visually-hidden">{t("pagination.page", { page: "" }, locale)}</span>
+              <bdi>{number.format(page)}</bdi>
+            </span>
+          ) : (
+            <a
+              class="page"
+              href={href(page)}
+              aria-label={t("pagination.page", { page: number.format(page) }, locale)}
+            >
+              <bdi>{number.format(page)}</bdi>
+            </a>
+          )}
+        </li>
+      ))}
+      {current < total && (
+        <li>
+          <a class="step" href={href(current + 1)} rel="next">
+            {t("pagination.next", {}, locale)}
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+)}
+
+<style>
+  @layer reset, tokens, base, components, utilities;
+
+  @layer components {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding: 0;
+      list-style: none;
+    }
+
+    .page,
+    .step {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding-inline: var(--space-3);
+      border: 1px solid var(--border-input);
+      border-radius: var(--r-control);
+      color: var(--ink);
+      font-size: var(--font-size-sm);
+      text-decoration-line: none;
+    }
+
+    a:hover {
+      background-color: var(--tint);
+    }
+
+    /* Selected: inverted, no accent. */
+    .current {
+      border-color: var(--selected);
+      color: var(--on-selected);
+      background-color: var(--selected);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Dev-only HubLayout fixture at /dev/hub-layout/ (injected by astro.config.mjs under `astro dev`
+// only): the finance hub with the demo registry, so it lists the four live demo tools and not
+// demo-later (release 2). Never built, never in a sitemap.
+import HubLayout from "../../components/layout/HubLayout.astro";
+import { getHub } from "../../tools/registry";
+import { demoHubData, demoHubSummaries, demoRegistry } from "./_tool-layout-demo";
+---
+
+<HubLayout
+  hub={getHub("finance")}
+  data={demoHubData}
+  summaries={demoHubSummaries}
+  registry={demoRegistry}
+  locale="en"
+>
+  <p>
+    Demo calculators for the layout fixture. Each one shows the formula it uses and a worked
+    example. This page exists only on the development server.
+  </p>
+</HubLayout>

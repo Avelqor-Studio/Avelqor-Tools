@@ -1,0 +1,97 @@
+# Latin-script words allowed in Arabic copy (ar.md and ui*.ar.json), one word or phrase per line;
+# the content lint's leftover-English rule (scripts/content-lint.ts) skips them. Seeded with
+# the brand and the currency codes of src/lib/finance/locale-currency.ts only. Entries are added
+# with a reviewed translation; anything else in Latin script is translated. URLs, placeholders,
+# code and the author's name are skipped without an entry.
+
+# Brand
+Avelqor Tools
+Avelqor
+
+# File formats, QR, the date input format, and loan terms kept as written (APR, Excel, PMT)
+APR
+CSV
+Excel
+PMT
+PNG
+QR
+WebP
+YYYY-MM-DD
+
+# Vendor and standard names
+Chrome
+Edge
+Google
+Microsoft
+ISO
+SIX
+
+# Business pages: the markup term once per page and the sources' publishers, written as they
+# write them
+markup
+OpenStax
+Rice University
+Business Queensland
+BDC
+SBA
+
+# ROI and compound interest pages: the ROI abbreviation at its first mention, the spreadsheet
+# function FV (as PMT), and the SEC's site, written as it writes it
+ROI
+FV
+Investor.gov
+
+# Currency codes (ISO 4217)
+AED
+ARS
+AUD
+BDT
+BHD
+BRL
+CAD
+CHF
+CLP
+CNY
+COP
+CZK
+DKK
+DZD
+EGP
+EUR
+GBP
+HKD
+HUF
+IDR
+ILS
+INR
+IQD
+JOD
+JPY
+KES
+KRW
+KWD
+MAD
+MXN
+MYR
+NGN
+NOK
+NZD
+OMR
+PEN
+PHP
+PKR
+PLN
+QAR
+RON
+RUB
+SAR
+SEK
+SGD
+THB
+TND
+TRY
+TWD
+UAH
+USD
+VND
+ZAR
