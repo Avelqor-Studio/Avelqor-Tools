@@ -2,8 +2,8 @@
 title: "Privacy Policy"
 description: "How Avelqor Tools handles personal data: files and tool inputs stay in your browser, what hosting, analytics and email processing involve, and your rights."
 h1: "Privacy Policy"
-summary: "The tools process your files and inputs in your browser, and we never receive them. Cloudflare hosts the site. Cloudflare and our Umami server count page views without cookies. We store only your theme choice in your browser. If you email us, we keep the conversation for 12 months after it ends."
-updated: 2026-11-23
+summary: "The tools process your files and inputs in your browser, and we never receive them. Cloudflare hosts the site. Cloudflare and Umami Cloud count page views without cookies. We store only your theme choice in your browser. If you email us, we keep the conversation for 12 months after it ends."
+updated: 2026-12-05
 draft: false
 ---
 
@@ -30,7 +30,7 @@ Some tools keep their inputs in the page address, after a `#` sign:
 - The calculators update the address as you type.
 - The QR code tools add your inputs to the address only when you press Copy link.
 
-Browsers never send the part after `#` to a server, and our analytics scripts leave it out, so we and Cloudflare don't receive it. But anyone you give the link to can read it, and it stays in your browser history.
+Browsers never send the part after `#` to a server, and our analytics scripts leave it out, so we, Cloudflare and Umami don't receive it. But anyone you give the link to can read it, and it stays in your browser history.
 
 A link from the contact QR code tool can carry personal data, such as your name, phone number, email or address. Share it only with people who may see those details.
 
@@ -56,13 +56,13 @@ The WiFi password is never put in a link. The WiFi QR code tool leaves it out, a
 
 Cloudflare's script sets no cookies and stores nothing in your browser. An automated test checks this on every change to the site. If a content blocker stops the script, every tool works the same.
 
-### Counting visits (Umami, on a server we run)
+### Counting visits (Umami Cloud)
 
-- **What:** after a page has loaded, the Umami script reports the page address without its query or `#` part, the page title, the referring page without its query or `#` part, your screen size and your browser's language. Your browser loads the script from umami.avelqor.com and sends the report to the same server directly, with no CDN in between. Both requests carry your IP address and your browser's user agent. From these, Umami works out your browser, operating system, device type and approximate location (country, region and city). To count visits without cookies, it also makes a visitor identifier by hashing your IP address and user agent with a value that changes every month. Umami doesn't store your IP address in its analytics records. The proxy in front of the server may keep standard technical logs, including IP addresses, for security and troubleshooting. They are kept only as long as needed.
+- **What:** after a page has loaded, the Umami script reports the page address without its query or `#` part, the page title, the referring page without its query or `#` part, your screen size and your browser's language. Your browser loads the script from cloud.umami.is and sends the report to gateway.umami.is, both addresses of Umami Cloud. Both requests carry your IP address and your browser's user agent. From these, Umami works out your browser, operating system, device type and approximate location (country, region and city). To count visits without cookies, it also makes a visitor identifier by hashing this site's ID, your IP address and your user agent with a value that changes every month. Umami uses your IP address while it handles the request, to make that identifier and work out your location, and doesn't store it in its analytics records. Umami and the providers it uses may also record IP addresses in separate operational and security logs. Umami's published terms set no fixed period for those logs.
 - **Why:** to see which pages are used, so we know what to fix and improve.
 - **Legal basis:** our legitimate interest in understanding how the site is used (GDPR Article 6(1)(f); KVKK Article 5(2)(f)).
-- **Recipient:** no analytics company. Umami is open-source software that we run ourselves at umami.avelqor.com, on a virtual server rented from OVH in Milan, Italy. OVH hosts the server and processes this data for us.
-- **Retention:** the server keeps the page views until we delete them. We look only at aggregate totals, such as page views per page and per country.
+- **Recipient:** Umami Software, Inc., USA, which runs the Umami Cloud analytics service and processes this data for us under its [data processing agreement](https://umami.is/dpa). Umami uses other providers to run the service; its [subprocessor list](https://umami.is/subprocessors) names them.
+- **Retention:** Umami Cloud keeps the page views for 6 months, the data retention of its free plan, which we use. That period covers the analytics data itself; Umami deletes backups in its ordinary backup cycles. We look only at aggregate totals, such as page views per page and per country.
 
 The Umami script sets no cookies and stores nothing in your browser either. It sends page views only from tools.avelqor.com, never from test or preview copies of the site. If a content blocker stops it, every tool works the same.
 
@@ -82,9 +82,9 @@ We don't sell personal data, share it for advertising, or use it to build profil
 
 ## Transfers outside Türkiye, the EEA and the UK
 
-Cloudflare, Inc. is based in the USA. Its network answers each request from a data center near the visitor, which can be in another country, and Cloudflare in the USA can access the data. Our Umami server is hosted by OVH in Milan, Italy. Proton AG stores our mailbox in Switzerland.
+Cloudflare, Inc. is based in the USA. Its network answers each request from a data center near the visitor, which can be in another country, and Cloudflare in the USA can access the data. Umami Software, Inc. is based in the USA. We chose Umami Cloud's EU data region, which decides where the analytics data is stored. It doesn't mean that all processing happens in the EU: Umami says CDN routing, security, support and operational logging may involve services outside the region, and most of the providers on its subprocessor list are based in the USA. Proton AG stores our mailbox in Switzerland.
 
-- **From the EEA and the UK:** Cloudflare is certified under the EU-U.S. Data Privacy Framework and its UK Extension, and its data processing terms include the European Commission's standard contractual clauses. Italy is in the EEA, which the UK recognizes as giving adequate protection. Switzerland is recognized by the European Commission and by the UK as giving adequate protection.
+- **From the EEA and the UK:** Cloudflare is certified under the EU-U.S. Data Privacy Framework and its UK Extension, and its data processing terms include the European Commission's standard contractual clauses. Umami's data processing agreement includes the European Commission's standard contractual clauses and the UK Addendum to them. Switzerland is recognized by the European Commission and by the UK as giving adequate protection.
 - **From Türkiye:** personal data of visitors in Türkiye is transferred abroad to these three providers so that the site can be delivered, visits can be counted and our mailbox can work, as described above.
 
 ## Your rights
@@ -118,7 +118,7 @@ The site is not directed at children under 13. There is no minimum age to use th
 
 ## Security
 
-The site is served over HTTPS. Each page sends a Content Security Policy that blocks scripts from other sites, except Cloudflare's analytics script and our own Umami script from umami.avelqor.com. Your files and inputs never reach us, so they can't leak from our side. No system is perfectly secure, so we keep what we process to the minimum this policy describes.
+The site is served over HTTPS. Each page sends a Content Security Policy that blocks scripts from other sites, except Cloudflare's analytics script and the Umami script from cloud.umami.is. Your files and inputs never reach us, so they can't leak from our side. No system is perfectly secure, so we keep what we process to the minimum this policy describes.
 
 ## Changes to this policy
 

@@ -307,7 +307,7 @@ describe("checkJsBudgets: guards", () => {
     ]);
     const other = page(
       island("/_astro/A.js"),
-      '<script src="https://umami.avelqor.com/x.js"></script>',
+      '<script src="https://cloud.umami.is/x.js"></script>',
     );
     expect(check(site({ "demo/index.html": other, "_astro/A.js": "export default 1;" })).ok).toBe(
       false,
