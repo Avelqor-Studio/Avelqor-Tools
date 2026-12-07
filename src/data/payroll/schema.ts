@@ -1,12 +1,12 @@
 // Payroll rules: the figures and rules a take-home pay calculator applies, one JSON file per
-// country for its current tax year (`gb.json`, `au.json`). Every number is a Figure read from an official
-// page, and every rule that is not a number (what a pension contribution is taken from, how an
-// amount is rounded) is a Rule quoting the page that states it. Each carries its source, the day
-// the page was read, the dates it applies between and the verbatim excerpt; the excerpts must be in
-// the source's evidence file (`evidence/`, captured by `pnpm data:payroll`), and the tests fail on
-// a row without them. Types and the validators only: the models are in src/lib/payroll/. This file
-// holds what every country shares and the UK's rules; another country's shape is in its own file
-// (au-schema.ts).
+// country for its current tax year (`gb.json`, `au.json`). Every number is a Figure read from an
+// official page, and every rule that is not a number (what a pension contribution is taken from,
+// how an amount is rounded) is a Rule quoting the page that states it. Each carries its source, the
+// day the page was read, the dates it applies between and the verbatim excerpt; the excerpts must
+// be in the source's evidence file (`evidence/`, captured by `pnpm data:payroll`), and the tests
+// fail on a row without them. Types and the validators only: the models are in src/lib/payroll/.
+// This file holds what every country shares and the UK's rules; another country's shape is in its
+// own file (au-schema.ts).
 
 const PAYROLL_SCHEMA_VERSION = 1;
 
