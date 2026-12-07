@@ -17,7 +17,7 @@ example:
   currency: "USD"
 workedExample:
   inputs:
-    - label: "Loan amount"
+    - label: "Loan amount (US dollars)"
       value: "{{example.amount}}"
     - label: "Currency"
       value: "{{example.currency}}"
