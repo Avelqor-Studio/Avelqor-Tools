@@ -1,0 +1,14 @@
+# Australian Taxation Office: "What is the Medicare levy?".
+url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
+method: page
+keep: ^Last updated
+keep: ^The Medicare levy helps fund
+keep: ^We calculate your Medicare levy when you lodge
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
+sha256: d8f65da4c9d7949f3a269f874e9e63e150b9ca7419a16dfc65456c77b885cf6b
+bytes: 534568
+---
+Last updated 30 April 2026
+The Medicare levy helps fund some of the costs of Australia's public health system known as Medicare. The Medicare levy is 2% of your taxable income.
+We calculate your Medicare levy when you lodge your tax return. Generally, the pay as you go amount your employer withholds from your salary or wages includes an amount to cover the Medicare levy.

@@ -1,10 +1,12 @@
 // Payroll rules: the figures and rules a take-home pay calculator applies, one JSON file per
-// country for its current tax year (`gb.json`). Every number is a Figure read from an official
+// country for its current tax year (`gb.json`, `au.json`). Every number is a Figure read from an official
 // page, and every rule that is not a number (what a pension contribution is taken from, how an
 // amount is rounded) is a Rule quoting the page that states it. Each carries its source, the day
 // the page was read, the dates it applies between and the verbatim excerpt; the excerpts must be in
 // the source's evidence file (`evidence/`, captured by `pnpm data:payroll`), and the tests fail on
-// a row without them. Types and the validator only: the model is src/lib/payroll/.
+// a row without them. Types and the validators only: the models are in src/lib/payroll/. This file
+// holds what every country shares and the UK's rules; another country's shape is in its own file
+// (au-schema.ts).
 
 const PAYROLL_SCHEMA_VERSION = 1;
 
@@ -14,7 +16,7 @@ const PAYROLL_SCHEMA_VERSION = 1;
  */
 export const PAYROLL_MAX_AGE_DAYS = 100;
 
-interface PayrollSource {
+export interface PayrollSource {
   /** Who publishes the page, e.g. "HM Revenue & Customs (GOV.UK)". */
   readonly authority: string;
   /** The page's title. */
@@ -29,7 +31,7 @@ interface CrossCheck {
 }
 
 /** What every Figure and Rule carries: where it was read, when, and the dates it applies between. */
-interface Sourced {
+export interface Sourced {
   /** Key in `sources`. */
   readonly source: string;
   /** The day the source was read, "YYYY-MM-DD". */
@@ -56,11 +58,22 @@ export interface Rule extends Sourced {
   readonly rule: string;
 }
 
-interface TaxYear extends Omit<Sourced, "from" | "to"> {
-  /** As the sources write it: "2026 to 2027". */
+export interface TaxYear extends Omit<Sourced, "from" | "to"> {
+  /** As the sources write it: "2026 to 2027", "2026–27". */
   readonly label: string;
   readonly from: string;
   readonly to: string;
+}
+
+/** What every country's rules file has around its own rules. */
+export interface PayrollRulesBase {
+  readonly schemaVersion: typeof PAYROLL_SCHEMA_VERSION;
+  readonly country: string;
+  readonly currency: string;
+  /** The day the data last changed, "YYYY-MM-DD". */
+  readonly lastUpdated: string;
+  readonly taxYear: TaxYear;
+  readonly sources: Readonly<Record<string, PayrollSource>>;
 }
 
 // --- United Kingdom ------------------------------------------------------------------------------
@@ -93,14 +106,9 @@ interface UkLoanRules {
   readonly rate: Figure;
 }
 
-export interface UkPayrollRules {
-  readonly schemaVersion: typeof PAYROLL_SCHEMA_VERSION;
+export interface UkPayrollRules extends PayrollRulesBase {
   readonly country: "GB";
   readonly currency: "GBP";
-  /** The day the data last changed, "YYYY-MM-DD". */
-  readonly lastUpdated: string;
-  readonly taxYear: TaxYear;
-  readonly sources: Readonly<Record<string, PayrollSource>>;
   readonly incomeTax: {
     readonly regions: readonly UkRegionRules[];
     /** The Personal Allowance goes down by `lose` for every `per` of income above `above`. */
@@ -143,15 +151,15 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MONEY = /^(0|[1-9]\d{0,11})(\.\d{1,2})?$/;
 const PERCENT = /^(0|[1-9]\d?|100)(\.\d{0,3}[1-9])?$/;
 
-function isDate(value: unknown): value is string {
+export function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !DATE.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
+export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
-const isText = (value: unknown): value is string =>
+export const isText = (value: unknown): value is string =>
   typeof value === "string" && value.trim() !== "";
 
 /** Every Figure and Rule in the rules, with its path: any object with an `excerpt`, but the tax year. */
@@ -212,7 +220,7 @@ function validateSourced(
 }
 
 /** The Figure at `path`, if there is one. */
-function figureAt(data: unknown, path: readonly (string | number)[]): Figure | undefined {
+export function figureAt(data: unknown, path: readonly (string | number)[]): Figure | undefined {
   let node: unknown = data;
   for (const key of path)
     node = isObject(node) || Array.isArray(node) ? (node as never)[key] : undefined;
@@ -272,14 +280,20 @@ function validateUkShape(data: Record<string, unknown>): string[] {
   return issues;
 }
 
-/** Every issue as "path: problem"; an empty list means valid. */
-export function validateUkPayrollRules(data: unknown): string[] {
+/**
+ * A country's rules: every issue as "path: problem", an empty list meaning valid. The shared checks
+ * (sources, the tax year, every row's source, dates and excerpt), then the country's `shape`.
+ */
+export function validatePayrollRules(
+  data: unknown,
+  country: { code: string; currency: string; shape: (data: Record<string, unknown>) => string[] },
+): string[] {
   if (!isObject(data)) return ["rules: not an object"];
   const issues: string[] = [];
   if (data["schemaVersion"] !== PAYROLL_SCHEMA_VERSION)
     issues.push(`schemaVersion: not ${PAYROLL_SCHEMA_VERSION}`);
-  if (data["country"] !== "GB") issues.push('country: not "GB"');
-  if (data["currency"] !== "GBP") issues.push('currency: not "GBP"');
+  if (data["country"] !== country.code) issues.push(`country: not "${country.code}"`);
+  if (data["currency"] !== country.currency) issues.push(`currency: not "${country.currency}"`);
   if (!isDate(data["lastUpdated"])) issues.push('lastUpdated: not a "YYYY-MM-DD" date');
   const sources = isObject(data["sources"]) ? data["sources"] : {};
   if (!isObject(data["sources"]) || Object.keys(sources).length === 0) issues.push("sources: none");
@@ -305,16 +319,20 @@ export function validateUkPayrollRules(data: unknown): string[] {
         to: year["to"],
       }),
     );
-  issues.push(...validateUkShape(data));
+  issues.push(...country.shape(data));
   return [...new Set(issues)];
 }
+
+/** Every issue as "path: problem"; an empty list means valid. */
+export const validateUkPayrollRules = (data: unknown): string[] =>
+  validatePayrollRules(data, { code: "GB", currency: "GBP", shape: validateUkShape });
 
 /** Days from a "checked" date to `today` ("YYYY-MM-DD"). */
 export const checkedAgeDays = (checked: string, today: string): number =>
   Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${checked}T00:00:00Z`)) / 86_400_000);
 
 /** One line per source last checked more than PAYROLL_MAX_AGE_DAYS before `today`. */
-export function staleSources(data: UkPayrollRules, today: string): string[] {
+export function staleSources(data: PayrollRulesBase, today: string): string[] {
   const oldest = new Map<string, string>();
   for (const { row } of [{ row: data.taxYear as Sourced }, ...sourcedRows(data)]) {
     const seen = oldest.get(row.source);

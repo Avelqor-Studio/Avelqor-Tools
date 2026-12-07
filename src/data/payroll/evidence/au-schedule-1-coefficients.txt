@@ -1,0 +1,57 @@
+# Australian Taxation Office: Schedule 1, coefficients for weekly payments (scale 2: tax-free threshold claimed).
+url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments
+method: page
+keep: ^Published
+keep: – Scale \d$
+keep: ^Weekly earnings \(x\) \| a \| b \|$
+keep: ^(Less than \$[\d,]+|\$[\d,]+ & over) \| (–|[\d.]+) \| (–|[\d.]+) \|$
+keep: ^Tax offsets may be allowed only where
+keep: ^Scales 1, 2, 4 and 6 incorporate the Medicare levy
+keep: ^For scale 2, no Medicare levy is payable
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments
+sha256: 5cb51681b95920a00835beae60debd241231e61e1184d751d8cd9c668c8a022a
+bytes: 640388
+---
+Published 17 June 2026
+If the tax-free threshold isn't claimed in Tax file number declaration – Scale 1
+Weekly earnings (x) | a | b |
+Less than $188 | 0.1500 | 0.1500 |
+Less than $371 | 0.2084 | 11.0185 |
+Less than $515 | 0.1790 | 0.1066 |
+Less than $932 | 0.3227 | 74.1674 |
+Less than $2,246 | 0.3200 | 71.6508 |
+Less than $3,303 | 0.3900 | 228.8816 |
+$3,303 & over | 0.4700 | 493.1893 |
+If the tax-free threshold is claimed in Tax file number declaration – Scale 2
+Less than $362 | – | – |
+Less than $538 | 0.1500 | 54.3462 |
+Less than $673 | 0.2500 | 108.2135 |
+Less than $721 | 0.1700 | 54.3473 |
+Less than $865 | 0.1790 | 60.8377 |
+Less than $1,282 | 0.3227 | 185.1935 |
+Less than $2,596 | 0.3200 | 181.7319 |
+Less than $3,653 | 0.3900 | 363.4627 |
+$3,653 & over | 0.4700 | 655.7704 |
+Foreign residents – Scale 3
+Less than $2,596 | 0.3000 | 0.3000 |
+Less than $3,653 | 0.3700 | 181.7308 |
+$3,653 & over | 0.4500 | 474.0385 |
+If a tax file number (TFN) was not provided by the payee– Scale 4
+If the payee claimed the full exemption from Medicare levy in Medicare levy variation declaration – Scale 5
+Less than $721 | 0.1500 | 54.3462 |
+Less than $865 | 0.1590 | 60.8365 |
+Less than $1,282 | 0.3027 | 185.1923 |
+Less than $2,596 | 0.3000 | 181.7308 |
+Less than $3,653 | 0.3700 | 363.4615 |
+$3,653 & over | 0.4500 | 655.7692 |
+If the payee claimed a half exemption from Medicare levy in Medicare levy variation declaration – Scale 6
+Less than $908 | 0.3027 | 185.1923 |
+Less than $1,135 | 0.3527 | 230.6135 |
+Less than $1,282 | 0.3127 | 185.1923 |
+Less than $2,596 | 0.3100 | 181.7308 |
+Less than $3,653 | 0.3800 | 363.4615 |
+$3,653 & over | 0.4600 | 655.7692 |
+Tax offsets may be allowed only where scales 2, 5 or 6 are applied.
+Scales 1, 2, 4 and 6 incorporate the Medicare levy. Scale 4 incorporates the Medicare levy for resident payees only.
+For scale 2, no Medicare levy is payable by a person whose taxable income for the year is $28,011 ($538 per week) or less. If the taxable income exceeds $28,011 but is less than $35,013 ($673 per week), the levy is shaded in at the rate of 10% of the excess over $28,011 . If a person’s taxable income is $35,013 ($673 per week) or more, Medicare is levied at the rate of 2% of total taxable income.

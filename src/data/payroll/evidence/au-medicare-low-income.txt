@@ -1,0 +1,18 @@
+# Australian Taxation Office: "Medicare levy reduction for low-income earners": the year it covers.
+url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+method: page
+keep: ^Last updated
+keep: ^In 20\d\d–\d\d, you don.t have to pay the Medicare levy
+keep: ^Table: Medicare levy thresholds for a single individual$
+keep: ^Category \| Lower threshold \| Upper threshold \|$
+keep: ^All other taxpayers \|
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+sha256: 1edca7a002011e12eda1be14f8d50d5e43f22c3f2ccd8a08c89ae7a6316832b7
+bytes: 548803
+---
+Last updated 30 June 2026
+In 2025–26, you don't have to pay the Medicare levy if your taxable income is equal to or less than the lower Medicare levy threshold. Check the thresholds, see, Table: Medicare levy thresholds for a single individual.
+Table: Medicare levy thresholds for a single individual
+Category | Lower threshold | Upper threshold |
+All other taxpayers | $28,011 | $35,013 |

@@ -1,0 +1,26 @@
+# Australian Taxation Office: "Low income tax offset".
+url: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset
+method: page
+keep: ^Last updated
+keep: ^You may be eligible for the low income tax offset
+keep: ^be an Australian resident for tax purposes$
+keep: ^The amount of LITO you receive will depend on your taxable income
+keep: ^\$37,500 or less, you will get
+keep: ^between \$37,501 and \$45,000
+keep: ^between \$45,001 and \$66,667
+keep: ^We will work out your offset and reduce your tax payable
+keep: ^This offset reduces the tax you need to pay
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset
+sha256: f174da3232dcae96214a206c8a25f0a32ae4dc18a5dfa947075a8f6f08e1a8ef
+bytes: 524268
+---
+Last updated 1 December 2026
+You may be eligible for the low income tax offset (LITO) if you earn up to $66,667.
+be an Australian resident for tax purposes
+The amount of LITO you receive will depend on your taxable income. If you earned:
+$37,500 or less, you will get the maximum offset of $700
+between $37,501 and $45,000, you will get $700 minus 5 cents for every $1 above $37,500
+between $45,001 and $66,667, you will get $325 minus 1.5 cents for every $1 above $45,000.
+We will work out your offset and reduce your tax payable by this amount.
+This offset reduces the tax you need to pay and can only reduce your tax payable to $0. It is not a separate payment. Any unused amount can't be refunded.

@@ -1,0 +1,52 @@
+# Australian Taxation Office: "Study and training loan repayment thresholds and rates".
+url: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
+method: page
+keep: ^Last updated
+keep: ^All study and training loan types are covered by the same set
+keep: ^From the 2025–26 income year, compulsory repayments are calculated using marginal rates
+keep: ^Table 1: 2026–27 repayment thresholds and rates$
+keep: ^Repayment income \| Repayment on this income \|$
+keep: ^\$0 – \$69,528 \|
+keep: ^\$69,529 – \$129,717 \|
+keep: ^\$129,718 – \$186,050 \|
+keep: ^\$186,051 and over \|
+keep: ^Your repayment income amount is calculated by adding up
+keep: ^taxable income \(excluding any assessable
+keep: ^reportable fringe benefits \(
+keep: ^total net investment loss \(
+keep: ^reportable super contributions$
+keep: ^exempt foreign employment income amounts\.$
+keep: ^Example [123]: 2026–27 repayment$
+keep: ^(Christina|Barry|Priya).s repayment income is
+keep: ^This is above the threshold of
+keep: ^(Christina|Barry|Priya).s compulsory repayment towards
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
+sha256: db94676fa2b1bfb5b6352595a3e91ebcc99320324b84a0f867843a2695dcc34f
+bytes: 768917
+---
+Last updated 30 June 2026
+All study and training loan types are covered by the same set of thresholds and rates applicable for each financial year.
+From the 2025–26 income year, compulsory repayments are calculated using marginal rates. This means your compulsory repayment is calculated only on the income above the minimum repayment threshold. It is not a single rate, rather a range of rates dependent on income.
+Table 1: 2026–27 repayment thresholds and rates
+Repayment income | Repayment on this income |
+$0 – $69,528 | Nil |
+$69,529 – $129,717 | 15c for each $1 over $69,528 |
+$129,718 – $186,050 | $9,028 plus 17c for each $1 over $129,717 |
+$186,051 and over | 10% of your total repayment income |
+Your repayment income amount is calculated by adding up all of the following amounts:
+taxable income (excluding any assessable First Home Super Saver (FHSS) released amounts)
+reportable fringe benefits (regardless of the exempt status of your employer)
+total net investment loss (including net rental losses)
+reportable super contributions
+exempt foreign employment income amounts.
+Example 1: 2026–27 repayment
+Christina's repayment income is
+Christina's compulsory repayment towards her study or training loan for 2026–27 would be $2,527.80.
+Example 2: 2026–27 repayment
+Barry's repayment income is $118,450 + $18,614 = $137,064.
+Barry's compulsory repayment towards his study or training loan for 2026–27 would be $10,276.99.
+Example 3: 2026–27 repayment
+Priya's repayment income is $227,123 + $27,657 = $254,780.
+This is above the threshold of $179,286. This means Priya's repayment is 10% of her repayment income, which is calculated as follows:
+Priya's compulsory repayment towards her study or training loan for 2026–27 would be $25,478.
