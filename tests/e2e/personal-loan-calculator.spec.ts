@@ -97,6 +97,7 @@ test("shows the personal loan page: sections, computed example, sources, notice"
   const example = page.locator('[data-section="worked-example"]');
   const loan = amortize(15_000, 8.9, 48);
   const expected = rates(1_455_000, loan.payments);
+  await expect(example.locator("dt").first()).toHaveText("Loan amount (US dollars)");
   await expect(example).toContainText("USD");
   await expect(example).toContainText(dollar.format(loan.payment));
   await expect(example).toContainText(dollar.format(14_550));
