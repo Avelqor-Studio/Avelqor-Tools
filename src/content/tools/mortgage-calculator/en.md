@@ -20,7 +20,7 @@ example:
   currency: "USD"
 workedExample:
   inputs:
-    - label: "Home price"
+    - label: "Home price (US dollars)"
       value: "{{example.homePrice}}"
     - label: "Down payment"
       value: "{{example.downPayment}} of the price"

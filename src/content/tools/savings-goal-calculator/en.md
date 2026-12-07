@@ -15,10 +15,10 @@ example:
   months: 0
   monthlyAmount: 300
   timing: "end"
-  currency: "GBP"
+  currency: "USD"
 workedExample:
   inputs:
-    - label: "Savings goal (pounds sterling)"
+    - label: "Savings goal (US dollars)"
       value: "{{example.goal}}"
     - label: "Already saved"
       value: "{{example.currentSavings}}"

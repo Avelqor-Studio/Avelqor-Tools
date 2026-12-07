@@ -14,7 +14,7 @@ example:
   feeMode: "percent"
   feeTreatment: "deducted"
   firstPaymentDate: "2027-01-05"
-  currency: "GBP"
+  currency: "USD"
 workedExample:
   inputs:
     - label: "Loan amount"

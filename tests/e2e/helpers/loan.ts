@@ -67,7 +67,7 @@ export const scheduleRows = (page: Page) => page.locator('[role="region"] tbody 
 /**
  * An English finance page's server HTML: the calculator opens in USD (the "en" locale has no
  * region), its default result is in dollars, the worked example is in the same currency, and no
- * amount anywhere on the page is in euros.
+ * amount anywhere on the page is in euros or pounds.
  */
 export async function expectServerHtmlInUsd(
   request: APIRequestContext,
@@ -81,7 +81,7 @@ export async function expectServerHtmlInUsd(
   const example = html.match(/data-section="worked-example"(.*?)<\/section>/s)?.[1] ?? "";
   expect(example).toContain(expected.example);
   expect(example).not.toMatch(/[€£]/);
-  expect(html).not.toContain("€");
+  expect(html).not.toMatch(/[€£]/);
 }
 
 // Playwright's WebKit reports one style-src-attr violation per <select> under the enforced CSP

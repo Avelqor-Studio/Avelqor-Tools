@@ -11,7 +11,7 @@ import type { ToolExample } from "../types";
 // month" over `years` and `months`; `compare.noInterest` is the same goal at 0 %, and
 // `compare.time` is "how long" at `monthlyAmount` a month, written as the island writes it.
 
-const EXAMPLE_CURRENCY = "GBP";
+const EXAMPLE_CURRENCY = "USD";
 
 const KEYS = [
   "goal",

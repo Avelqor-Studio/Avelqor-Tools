@@ -3,6 +3,7 @@ import { expect, test } from "./helpers/fixtures";
 import {
   download,
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   fragment,
   money,
@@ -231,4 +232,12 @@ test("makes no request carrying user data while typing, copying and downloading"
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {
   await expectFitsNarrowScreen(page, PAGE, USD);
+});
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "monthlyAmount",
+    value: "$232.39",
+    example: "$15,000.00",
+  });
 });
