@@ -11,13 +11,13 @@ example:
   returned: 13500
   years: 3
   months: 0
-  currency: "EUR"
+  currency: "USD"
   otherReturned: 12000
   otherYears: 1
   lossReturned: 8000
 workedExample:
   inputs:
-    - label: "Amount invested (euros)"
+    - label: "Amount invested (US dollars)"
       value: "{{example.invested}}"
     - label: "Amount returned"
       value: "{{example.returned}}"

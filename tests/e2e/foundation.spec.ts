@@ -90,6 +90,7 @@ test.describe("Home", () => {
 test.describe("Tools directory", () => {
   test("lists every live tool by category with the count in bdi", async ({ page }) => {
     await page.goto("/tools/");
+    await expect(page).toHaveTitle("All Free Online Tools: Calculators, Image and QR Tools");
     // The counts come from the registry's sources (helpers/catalog.ts), never typed here.
     const catalog = liveCatalog();
     await expect(page.locator("h1 bdi")).toHaveText(String(catalog.length));
@@ -798,6 +799,11 @@ test.describe("text pages", () => {
       ).toHaveAttribute("href", path);
     });
   }
+
+  test("/methodology/ has its own title", async ({ page }) => {
+    await page.goto("/methodology/");
+    await expect(page).toHaveTitle("Methodology: How Avelqor Tools Calculates Results");
+  });
 
   test("the Terms' Licenses link resolves to the generated Licenses page", async ({ page }) => {
     await page.goto("/terms/");
