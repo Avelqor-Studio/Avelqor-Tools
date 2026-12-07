@@ -57,9 +57,11 @@ describe("UK take-home pay page: defaults and the worked example", () => {
     expect(result["month"]["takeHome"]).toBe(2_693.29);
     expect(result["taxYear"]).toEqual({
       label: "2026 to 2027",
-      from: "April 6, 2026",
-      to: "April 5, 2027",
+      from: "6 April 2026",
+      to: "5 April 2027",
     });
+    // Source dates are British style too, day first.
+    expect(result["sources"]["employerRates"]["checked"]).toMatch(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
     // Band limits as gross pay, as GOV.UK's public pages write them.
     expect(result["england"]["basic"]["upTo"]).toBe(50_270);
     expect(result["england"]["higher"]["upTo"]).toBe(125_140);

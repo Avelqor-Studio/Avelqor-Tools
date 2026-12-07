@@ -47,7 +47,7 @@ test("server-renders the worked example in pounds: £40,000 a year leaves £32,3
   expect(example).toContain("£5,486.00");
   expect(example).toContain("£2,194.40");
   expect(example).toContain("£32,319.60");
-  expect(html).toContain("Tax year 2026 to 2027: April 6, 2026 to April 5, 2027.");
+  expect(html).toContain("Tax year 2026 to 2027: 6 April 2026 to 5 April 2027.");
   // Pounds only, whatever the visitor's locale: no other currency anywhere on the page.
   const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   expect(text).not.toMatch(/[$€]\s?\d|US\$|\bUSD\b|\bEUR\b/);
@@ -85,7 +85,7 @@ test("shows the page: sections, worked example, sources, notice and the default 
   await expect(page.locator("[data-row]")).toHaveCount(4);
   // The tax year and every source, with the day it was read, next to the result.
   await expect(result(page, "tax-year")).toHaveText(
-    "Tax year 2026 to 2027: April 6, 2026 to April 5, 2027.",
+    "Tax year 2026 to 2027: 6 April 2026 to 5 April 2027.",
   );
   const sources = result(page, "source").getByRole("link");
   await expect(sources).toHaveCount(9);
@@ -96,6 +96,8 @@ test("shows the page: sections, worked example, sources, notice and the default 
   await expect(result(page, "source")).toContainText(
     "Rates and thresholds for employers 2026 to 2027 (HM Revenue & Customs (GOV.UK), checked ",
   );
+  // UK dates written the British way, day first.
+  await expect(result(page, "source").first()).toContainText(/checked \d{1,2} [A-Z][a-z]+ \d{4}\)/);
   await expect(page.getByRole("button", { name: /calculate/i })).toHaveCount(0);
   await expectTrustworthyPage(page, cspViolations);
   expect(problems).toEqual([]);

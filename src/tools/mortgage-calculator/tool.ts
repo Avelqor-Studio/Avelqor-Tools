@@ -15,6 +15,7 @@ const tool: ToolMeta = {
     "compound-interest",
     "personal-loan-calculator",
     "car-loan-calculator",
+    "take-home-pay-uk",
   ],
   nextStep: null,
   example,

@@ -295,9 +295,15 @@ export function evaluate(draft: TakeHomeDraft, context: TakeHomeContext): TakeHo
   };
 }
 
-/** A long date for "YYYY-MM-DD" in the page locale ("December 7, 2026" in English). */
+/**
+ * A long date for "YYYY-MM-DD". Every date on this page is a UK tax or source date, so English
+ * writes it the British way ("7 December 2026"); another locale keeps its own style.
+ */
 export function longDate(date: string, locale: Locale): string {
-  return contentFormatters(locale)
-    .date({ dateStyle: "long", timeZone: "UTC" })
-    .format(new Date(`${date}T00:00:00Z`));
+  const options: Intl.DateTimeFormatOptions = { dateStyle: "long", timeZone: "UTC" };
+  const format =
+    locale === "en"
+      ? new Intl.DateTimeFormat("en-GB", { ...options, numberingSystem: "latn" })
+      : contentFormatters(locale).date(options);
+  return format.format(new Date(`${date}T00:00:00Z`));
 }

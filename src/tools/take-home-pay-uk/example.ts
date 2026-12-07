@@ -131,6 +131,13 @@ function compute(inputs: Parameters<ToolExample["compute"]>[0]) {
     pensionPercent: PENSION_EXAMPLE,
     pensionMethod: "relief-at-source",
   });
+  // The copy says relief at source leaves the Income Tax as it is, and that both methods cost the
+  // same take-home pay on this pay: the build fails if not.
+  if (atSource.periods.year.deductions.incomeTax !== result.periods.year.deductions.incomeTax)
+    throw new Error("the copy says relief at source does not lower Income Tax; the model differs");
+  const cost = positive(result.takeHome - netPay.takeHome, "the pension's cost");
+  if (positive(result.takeHome - atSource.takeHome, "the pension's cost") !== cost)
+    throw new Error("the copy says both pension methods cost the same; the model differs");
 
   const periods = Object.fromEntries(
     PAY_PERIODS.map((period) => {
@@ -195,8 +202,8 @@ function compute(inputs: Parameters<ToolExample["compute"]>[0]) {
       relief: atSource.pensionRelief,
       fromPay: atSource.periods.year.deductions.pension,
       reliefRate: num(rules.pension.reliefAtSourceRate.value),
-      // What the contribution costs in take-home pay, net pay arrangement.
-      cost: positive(result.takeHome - netPay.takeHome, "the pension's cost"),
+      // What the contribution costs in take-home pay, either method.
+      cost,
     },
     loans,
     sources,
