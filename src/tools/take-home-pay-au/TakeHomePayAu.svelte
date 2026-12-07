@@ -222,6 +222,7 @@
       <Deferred>
         <Field
           type="number"
+          class="wide"
           label={t("th.pay", {}, locale)}
           hint={t("ta.pay.hint", {}, locale)}
           error={errors.get("pay")}
@@ -242,6 +243,7 @@
         <Field
           type="radio"
           segmented
+          class="wide period"
           label={t("th.per", {}, locale)}
           options={perOptions}
           bind:value={
@@ -395,10 +397,30 @@
       gap: var(--space-4);
     }
 
+    /* Four pay periods: where they don't fit at their own width, the segments share the row. */
+    @container (max-inline-size: 30rem) {
+      .inputs :global(.period .choices) {
+        inline-size: auto;
+      }
+
+      .inputs :global(.period .choice) {
+        min-inline-size: 0;
+        padding-inline: var(--space-2);
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+    }
+
     @container (min-inline-size: 36rem) {
       .inputs {
         grid-template-columns: 1fr 1fr;
         column-gap: var(--space-6);
+      }
+
+      /* Four pay periods don't fit half a row: the pay and its period each take the row, and the
+         salary sacrifice and the loan share the next. */
+      .inputs :global(.wide) {
+        grid-column: 1 / -1;
       }
 
       /* The checkbox sits beside the salary sacrifice, level with its input. */
