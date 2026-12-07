@@ -86,7 +86,7 @@ The calculator starts from your gross pay for the year. A monthly figure is mult
 ## Limits
 
 - The rates are for the {{result.taxYear.label}} tax year only, from {{result.taxYear.from}} to {{result.taxYear.to}}. Rates and thresholds can change every April. To compare a pay rise with how much prices have risen, try the [inflation calculator](/inflation-calculator/).
-- It is for employees paid through PAYE. It does not cover self-employed people or company directors, and it does not include benefits in kind, bonuses, other income or anything you pay through Self Assessment.
+- It is for employees paid through PAYE. It does not cover self-employed people or company directors, and it does not include benefits in kind, bonuses, other income or anything you pay through Self Assessment. For pay in Australia, use the [Australia take-home pay calculator](/au-take-home-pay-calculator/).
 - It uses the standard Personal Allowance. It does not read tax codes and does not include Marriage Allowance, Blind Person's Allowance or other allowances.
 - National Insurance uses the rates for category letter A only. Other category letters, which your payslip shows, are not modelled.
 - Pension contributions are a percentage of your whole gross pay. Salary sacrifice is not modelled. With relief at source, if you pay Income Tax above {{result.pension.reliefRate}}, your pension provider claims only the first {{result.pension.reliefRate}} for you; any further relief is not in the figures, and nor is the effect of the contribution on the Personal Allowance taper.

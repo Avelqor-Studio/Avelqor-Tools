@@ -21,7 +21,7 @@ const tool: ToolMeta = {
     "mortgage-calculator",
     "personal-loan-calculator",
     "retirement-calculator",
-    "inflation-calculator",
+    "car-loan-calculator",
   ],
   nextStep: null,
   example,

@@ -1,7 +1,7 @@
 {
   "ta.pay.hint": "Your salary or wages before tax, in Australian dollars, without the super your employer pays into your fund.",
   "ta.per.fortnight": "Fortnight",
-  "ta.studyLoan": "I'm repaying a HELP or other study and training loan",
+  "ta.studyLoan": "I'm repaying a HELP loan, such as HECS-HELP, or another study and training loan",
   "ta.sacrifice": "Salary sacrifice to super (optional)",
   "ta.sacrifice.hint": "In dollars, for the same period as your pay. Leave it empty or 0 for none.",
   "ta.result.fortnight": "Take-home pay a fortnight",

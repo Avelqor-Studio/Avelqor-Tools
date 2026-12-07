@@ -25,7 +25,9 @@ const pay = (page: Page) => page.getByRole("spinbutton", { name: "Gross pay", ex
 const sacrifice = (page: Page) =>
   page.getByRole("spinbutton", { name: "Salary sacrifice to super (optional)" });
 const loan = (page: Page) =>
-  page.getByRole("checkbox", { name: "I'm repaying a HELP or other study and training loan" });
+  page.getByRole("checkbox", {
+    name: "I'm repaying a HELP loan, such as HECS-HELP, or another study and training loan",
+  });
 const per = (page: Page, name: "Year" | "Month" | "Fortnight" | "Week") =>
   page.getByRole("radio", { name, exact: true });
 /** A breakdown row's yearly, monthly, fortnightly and weekly cells. */
