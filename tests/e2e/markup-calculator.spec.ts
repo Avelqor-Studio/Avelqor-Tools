@@ -12,6 +12,7 @@ import {
 import { expect, test } from "./helpers/fixtures";
 import {
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   fragment,
   money,
@@ -64,7 +65,7 @@ test("shows the markup page: sections, computed figures, sources, notice", async
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   // The worked example, computed at build time: 25 % on 80 is 100, a 20 % margin.
-  await expect(page.locator("main")).toContainText("a selling price of €100.00");
+  await expect(page.locator("main")).toContainText("a selling price of $100.00");
 
   // The conversion table, computed at build time from the frontmatter markups.
   const rows = page
@@ -362,3 +363,11 @@ for (const width of [360, 768, 1280] as const) {
     });
   });
 }
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "price",
+    value: "$100.00",
+    example: "$80.00",
+  });
+});

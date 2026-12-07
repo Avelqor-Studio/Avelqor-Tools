@@ -11,7 +11,7 @@ import type { ToolExample } from "../types";
 // the starting amount alone invested at once (`lumpSum`) or in equal monthly parts over the same
 // time (`spread`), with nothing else paid in.
 
-const EXAMPLE_CURRENCY = "EUR";
+const EXAMPLE_CURRENCY = "USD";
 
 const KEYS = [
   "initialAmount",

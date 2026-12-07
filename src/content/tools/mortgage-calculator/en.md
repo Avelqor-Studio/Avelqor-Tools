@@ -17,7 +17,7 @@ example:
   otherCosts: 0
   extraPayment: 100
   firstPaymentDate: "2027-01-01"
-  currency: "EUR"
+  currency: "USD"
 workedExample:
   inputs:
     - label: "Home price"

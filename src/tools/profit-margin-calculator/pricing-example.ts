@@ -10,7 +10,7 @@ import type { ToolExample } from "../types";
 
 // The worked example of the profit margin and markup pages: the page shows the
 // figures of the frontmatter `example`, so no number in the copy is typed by hand.
-// Amounts are written in the example's own `currency` input, which each locale's page sets (EUR
+// Amounts are written in the example's own `currency` input, which each locale's page sets (USD
 // in English, SAR in Arabic) and which must be one of the calculator's currencies; the
 // figures are the same in every locale. `result.*` are the figures from the cost and the price;
 // `result.own` is the price from the cost and the page's percentage, `result.other` the price from

@@ -17,10 +17,10 @@ example:
   annualFee: 0.5
   inflation: 2
   shortYears: 10
-  currency: "EUR"
+  currency: "USD"
 workedExample:
   inputs:
-    - label: "Starting amount (euros)"
+    - label: "Starting amount (US dollars)"
       value: "{{example.initialAmount}}"
     - label: "Monthly contribution, paid at the end of each month"
       value: "{{example.monthlyContribution}}"

@@ -12,6 +12,7 @@ import {
 import { expect, test } from "./helpers/fixtures";
 import {
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   fragment,
   openTool,
@@ -321,3 +322,11 @@ for (const width of [360, 768, 1280] as const) {
     });
   });
 }
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "sales",
+    value: "$12,500.00",
+    example: "$5,000.00",
+  });
+});
