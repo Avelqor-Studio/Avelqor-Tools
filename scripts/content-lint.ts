@@ -27,6 +27,7 @@ export const UI_STRING_FILES = [
   "src/i18n/ui.breakeven.en.json",
   "src/i18n/ui.roi.en.json",
   "src/i18n/ui.vat.en.json",
+  "src/i18n/ui.takehome.en.json",
 ] as const;
 /** The Arabic UI dictionaries that exist (`ui*.ar.json`, src/i18n/index.ts); none yet. */
 export const arUiStringFiles = (dir = "src/i18n"): string[] =>

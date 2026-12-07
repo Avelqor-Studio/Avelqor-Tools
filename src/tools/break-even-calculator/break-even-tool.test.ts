@@ -131,7 +131,7 @@ describe("break-even worked example", () => {
       price: 25,
       variableCost: 15,
       targetProfit: 0,
-      currency: "EUR",
+      currency: "USD",
       goal: 2000,
       raised: 30,
     });
@@ -142,7 +142,7 @@ describe("break-even worked example", () => {
       raised: { units: 334, contribution: 15 },
     });
     const inputs = { fixedCosts: 5000, price: 10, variableCost: 15, goal: 1, raised: 30 };
-    expect(() => tool.example.compute({ ...inputs, currency: "EUR" })).toThrow(
+    expect(() => tool.example.compute({ ...inputs, currency: "USD" })).toThrow(
       /needs a price above the variable cost/,
     );
     // Any of the calculator's currencies (each locale's page sets its own), not another code.

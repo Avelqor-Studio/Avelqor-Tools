@@ -97,11 +97,14 @@ const devPages = {
  * No preload links for the JavaScript dependencies of the chunks the QR island loads with
  * import() (render.ts, StyleControls.svelte): they depend only on modules the island has already
  * loaded, and WebKit fetched those links as classic scripts it never used, warning on every QR
- * page. Their stylesheets are still loaded with them. Every other dynamic import
- * keeps Vite's preloading: the build of any other page is the same with or without this plugin.
+ * page. Their stylesheets are still loaded with them. The UK take-home pay island is the same: the
+ * model and rules it loads after hydration (uk-loaded) share their input module with the island,
+ * so WebKit warned on those links too; the one small module the island has not loaded comes with
+ * the chunk's own import instead. Every other dynamic import keeps Vite's preloading: the build of
+ * any other page is the same with or without this plugin.
  * Set per environment, after Astro's own build options.
  */
-const QR_ISLAND = /(?:^|\/)QrGenerator\.[\w-]+\.js$/;
+const CSS_ONLY_PRELOAD_ISLANDS = /(?:^|\/)(?:QrGenerator|TakeHomePayUk)\.[\w-]+\.js$/;
 const qrCssOnlyPreload = {
   name: "avelqor:qr-css-only-preload",
   enforce: "post",
@@ -111,7 +114,9 @@ const qrCssOnlyPreload = {
       build: {
         modulePreload: {
           resolveDependencies: (_file, deps, { hostId }) =>
-            QR_ISLAND.test(hostId) ? deps.filter((dep) => dep.endsWith(".css")) : deps,
+            CSS_ONLY_PRELOAD_ISLANDS.test(hostId)
+              ? deps.filter((dep) => dep.endsWith(".css"))
+              : deps,
         },
       },
     };

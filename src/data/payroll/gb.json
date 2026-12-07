@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "country": "GB",
+  "currency": "GBP",
+  "lastUpdated": "2026-12-07",
+  "taxYear": {
+    "label": "2026 to 2027",
+    "from": "2026-04-06",
+    "to": "2027-04-05",
+    "source": "gb-employer-rates",
+    "checked": "2026-12-07",
+    "excerpt": "Unless otherwise stated, the following figures apply from 6 April 2026 to 5 April 2027.",
+    "crossCheck": {
+      "source": "gb-income-tax-rates",
+      "excerpt": "The current tax year is from 6 April 2026 to 5 April 2027."
+    }
+  },
+  "sources": {
+    "gb-employer-rates": {
+      "authority": "HM Revenue & Customs (GOV.UK)",
+      "title": "Rates and thresholds for employers 2026 to 2027",
+      "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+    },
+    "gb-income-tax-rates": {
+      "authority": "GOV.UK",
+      "title": "Income Tax rates and Personal Allowances",
+      "url": "https://www.gov.uk/income-tax-rates"
+    },
+    "gb-scottish-income-tax": {
+      "authority": "GOV.UK",
+      "title": "Income Tax in Scotland",
+      "url": "https://www.gov.uk/scottish-income-tax"
+    },
+    "gb-welsh-income-tax": {
+      "authority": "GOV.UK",
+      "title": "Income Tax in Wales",
+      "url": "https://www.gov.uk/welsh-income-tax"
+    },
+    "gb-national-insurance": {
+      "authority": "GOV.UK",
+      "title": "National Insurance: how much you pay",
+      "url": "https://www.gov.uk/national-insurance/how-much-you-pay"
+    },
+    "gb-student-loan-repayments": {
+      "authority": "GOV.UK",
+      "title": "Repaying your student loan: how much you repay",
+      "url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay"
+    },
+    "gb-pension-tax-relief": {
+      "authority": "GOV.UK",
+      "title": "Tax on your private pension contributions: tax relief",
+      "url": "https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief"
+    },
+    "gb-adjusted-net-income": {
+      "authority": "HM Revenue & Customs (GOV.UK)",
+      "title": "Personal Allowances: adjusted net income",
+      "url": "https://www.gov.uk/guidance/adjusted-net-income"
+    },
+    "gb-employer-further-guide": {
+      "authority": "HM Revenue & Customs (GOV.UK)",
+      "title": "2026 to 2027: Employer further guide to PAYE and National Insurance contributions",
+      "url": "https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions"
+    }
+  },
+  "incomeTax": {
+    "regions": [
+      {
+        "id": "england-ni",
+        "personalAllowance": {
+          "value": "12570",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "The standard employee personal allowance for the 2026 to 2027 tax year is: £12,570 per year",
+          "crossCheck": {
+            "source": "gb-income-tax-rates",
+            "excerpt": "The standard Personal Allowance is £12,570, which is the amount of income you do not have to pay tax on."
+          }
+        },
+        "bands": [
+          {
+            "id": "basic",
+            "rate": {
+              "value": "20",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | Up to £37,700 |",
+              "crossCheck": {
+                "source": "gb-income-tax-rates",
+                "excerpt": "Basic rate | £12,571 to £50,270 | 20% |"
+              }
+            },
+            "upTo": {
+              "value": "37700",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | Up to £37,700 |"
+            }
+          },
+          {
+            "id": "higher",
+            "rate": {
+              "value": "40",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 40% | From £37,701 to £125,140 |",
+              "crossCheck": {
+                "source": "gb-income-tax-rates",
+                "excerpt": "Higher rate | £50,271 to £125,140 | 40% |"
+              }
+            },
+            "upTo": {
+              "value": "125140",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 40% | From £37,701 to £125,140 |"
+            }
+          },
+          {
+            "id": "additional",
+            "rate": {
+              "value": "45",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Additional tax rate | 45% | Above £125,140 |",
+              "crossCheck": {
+                "source": "gb-income-tax-rates",
+                "excerpt": "Additional rate | over £125,140 | 45% |"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "scotland",
+        "personalAllowance": {
+          "value": "12570",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "The standard employee personal allowance for the 2026 to 2027 tax year is: £12,570 per year",
+          "crossCheck": {
+            "source": "gb-scottish-income-tax",
+            "excerpt": "The table shows the 2026 to 2027 Scottish Income Tax rates you pay in each band if you have a standard Personal Allowance of £12,570."
+          }
+        },
+        "bands": [
+          {
+            "id": "starter",
+            "rate": {
+              "value": "19",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Starter tax rate | 19% | Up to £3,967 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Starter rate | £12,571 to £16,537 | 19% |"
+              }
+            },
+            "upTo": {
+              "value": "3967",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Starter tax rate | 19% | Up to £3,967 |"
+            }
+          },
+          {
+            "id": "basic",
+            "rate": {
+              "value": "20",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | From £3,968 to £16,956 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Basic rate | £16,538 to £29,526 | 20% |"
+              }
+            },
+            "upTo": {
+              "value": "16956",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | From £3,968 to £16,956 |"
+            }
+          },
+          {
+            "id": "intermediate",
+            "rate": {
+              "value": "21",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Intermediate tax rate | 21% | From £16,957 to £31,092 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Intermediate rate | £29,527 to £43,662 | 21% |"
+              }
+            },
+            "upTo": {
+              "value": "31092",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Intermediate tax rate | 21% | From £16,957 to £31,092 |"
+            }
+          },
+          {
+            "id": "higher",
+            "rate": {
+              "value": "42",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 42% | From £31,093 to £62,430 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Higher rate | £43,663 to £75,000 | 42% |"
+              }
+            },
+            "upTo": {
+              "value": "62430",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 42% | From £31,093 to £62,430 |"
+            }
+          },
+          {
+            "id": "advanced",
+            "rate": {
+              "value": "45",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Advanced tax rate | 45% | From £62,431 to £125,140 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Advanced rate | £75,001 to £125,140 | 45% |"
+              }
+            },
+            "upTo": {
+              "value": "125140",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Advanced tax rate | 45% | From £62,431 to £125,140 |"
+            }
+          },
+          {
+            "id": "top",
+            "rate": {
+              "value": "48",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Top tax rate | 48% | Above £125,140 |",
+              "crossCheck": {
+                "source": "gb-scottish-income-tax",
+                "excerpt": "Top rate | over £125,140 | 48% |"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "wales",
+        "personalAllowance": {
+          "value": "12570",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "The standard employee personal allowance for the 2026 to 2027 tax year is: £12,570 per year",
+          "crossCheck": {
+            "source": "gb-welsh-income-tax",
+            "excerpt": "Personal Allowance | Up to £12,570 | 0% |"
+          }
+        },
+        "bands": [
+          {
+            "id": "basic",
+            "rate": {
+              "value": "20",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | Up to £37,700 |",
+              "crossCheck": {
+                "source": "gb-welsh-income-tax",
+                "excerpt": "Basic rate | £12,571 to £50,270 | 20% |"
+              }
+            },
+            "upTo": {
+              "value": "37700",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Basic tax rate | 20% | Up to £37,700 |"
+            }
+          },
+          {
+            "id": "higher",
+            "rate": {
+              "value": "40",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 40% | From £37,701 to £125,140 |",
+              "crossCheck": {
+                "source": "gb-welsh-income-tax",
+                "excerpt": "Higher rate | £50,271 to £125,140 | 40% |"
+              }
+            },
+            "upTo": {
+              "value": "125140",
+              "unit": "money",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Higher tax rate | 40% | From £37,701 to £125,140 |"
+            }
+          },
+          {
+            "id": "additional",
+            "rate": {
+              "value": "45",
+              "unit": "percent",
+              "source": "gb-employer-rates",
+              "checked": "2026-12-07",
+              "from": "2026-04-06",
+              "to": "2027-04-05",
+              "excerpt": "Additional tax rate | 45% | Above £125,140 |",
+              "crossCheck": {
+                "source": "gb-welsh-income-tax",
+                "excerpt": "Additional rate | over £125,140 | 45% |"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "taper": {
+      "above": {
+        "value": "100000",
+        "unit": "money",
+        "source": "gb-income-tax-rates",
+        "checked": "2026-12-07",
+        "from": "2026-04-06",
+        "to": "2027-04-05",
+        "excerpt": "Your personal allowance goes down by £1 for every £2 that your adjusted net income is above £100,000.",
+        "crossCheck": {
+          "source": "gb-adjusted-net-income",
+          "excerpt": "income-related reduction to the Personal Allowance — where you have an adjusted net income over £100,000"
+        }
+      },
+      "lose": {
+        "value": "1",
+        "unit": "money",
+        "source": "gb-income-tax-rates",
+        "checked": "2026-12-07",
+        "from": "2026-04-06",
+        "to": "2027-04-05",
+        "excerpt": "Your personal allowance goes down by £1 for every £2 that your adjusted net income is above £100,000."
+      },
+      "per": {
+        "value": "2",
+        "unit": "money",
+        "source": "gb-income-tax-rates",
+        "checked": "2026-12-07",
+        "from": "2026-04-06",
+        "to": "2027-04-05",
+        "excerpt": "Your personal allowance goes down by £1 for every £2 that your adjusted net income is above £100,000."
+      }
+    },
+    "netPayPension": {
+      "rule": "before-tax",
+      "source": "gb-employer-further-guide",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "PAYE purposes deduct the pension contributions from the employee’s gross pay",
+      "crossCheck": {
+        "source": "gb-pension-tax-relief",
+        "excerpt": "your employer takes workplace pension contributions out of your pay before deducting Income Tax"
+      }
+    }
+  },
+  "nationalInsurance": {
+    "primaryThreshold": {
+      "value": "12570",
+      "unit": "money",
+      "source": "gb-employer-rates",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "Primary threshold | £242 per week £1,048 per month £12,570 per year |"
+    },
+    "upperEarningsLimit": {
+      "value": "50270",
+      "unit": "money",
+      "source": "gb-employer-rates",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "Upper earnings limit | £967 per week £4,189 per month £50,270 per year |"
+    },
+    "mainRate": {
+      "value": "8",
+      "unit": "percent",
+      "source": "gb-employer-rates",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "A | 0% | 8% | 2% |",
+      "crossCheck": {
+        "source": "gb-national-insurance",
+        "excerpt": "£242 to £967 a week (£1,048 to £4,189 a month) | 8% |"
+      }
+    },
+    "upperRate": {
+      "value": "2",
+      "unit": "percent",
+      "source": "gb-employer-rates",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "A | 0% | 8% | 2% |",
+      "crossCheck": {
+        "source": "gb-national-insurance",
+        "excerpt": "Over £967 a week (£4,189 a month) | 2% |"
+      }
+    },
+    "netPayPension": {
+      "rule": "not-deducted",
+      "source": "gb-employer-further-guide",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "National Insurance contributions purposes do not deduct the pension contributions from the employee’s gross pay"
+    },
+    "rounding": {
+      "rule": "nearest-penny-half-down",
+      "source": "gb-employer-further-guide",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "round the resulting National Insurance contributions figures to the nearest penny, rounding down exact amounts of £0.005, in the normal way"
+    }
+  },
+  "studentLoans": {
+    "plans": [
+      {
+        "id": "plan-1",
+        "threshold": {
+          "value": "26900",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Employee earnings threshold for student loan plan 1 | £26,900 per year £2,241.66 per month £517.30 per week |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "Plan 1 | £26,900 | £2,241 | £517 |"
+          }
+        },
+        "rate": {
+          "value": "9",
+          "unit": "percent",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Student loan deductions | 9% |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "9% of your income over the threshold if you’re on Plan 1, 2, 4 or 5"
+          }
+        }
+      },
+      {
+        "id": "plan-2",
+        "threshold": {
+          "value": "29385",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Employee earnings threshold for student loan plan 2 | £29,385 per year £2,448.75 per month £565.09 per week |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "Plan 2 | £29,385 | £2,448 | £565 |"
+          }
+        },
+        "rate": {
+          "value": "9",
+          "unit": "percent",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Student loan deductions | 9% |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "9% of your income over the threshold if you’re on Plan 1, 2, 4 or 5"
+          }
+        }
+      },
+      {
+        "id": "plan-4",
+        "threshold": {
+          "value": "33795",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Employee earnings threshold for student loan plan 4 | £33,795 per year £2,816.25 per month £649.90 per week |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "Plan 4 | £33,795 | £2,816 | £649 |"
+          }
+        },
+        "rate": {
+          "value": "9",
+          "unit": "percent",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Student loan deductions | 9% |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "9% of your income over the threshold if you’re on Plan 1, 2, 4 or 5"
+          }
+        }
+      },
+      {
+        "id": "plan-5",
+        "threshold": {
+          "value": "25000",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Employee earnings threshold for student loan plan 5 | £25,000 per year £2,083.33 per month £480.76 per week |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "Plan 5 | £25,000 | £2,083 | £480 |"
+          }
+        },
+        "rate": {
+          "value": "9",
+          "unit": "percent",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Student loan deductions | 9% |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "9% of your income over the threshold if you’re on Plan 1, 2, 4 or 5"
+          }
+        }
+      },
+      {
+        "id": "postgraduate",
+        "threshold": {
+          "value": "21000",
+          "unit": "money",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Employee earnings threshold for postgraduate loan | £21,000 per year £1,750 per month £403.84 per week |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "Postgraduate Loan | £21,000 | £1,750 | £403 |"
+          }
+        },
+        "rate": {
+          "value": "6",
+          "unit": "percent",
+          "source": "gb-employer-rates",
+          "checked": "2026-12-07",
+          "from": "2026-04-06",
+          "to": "2027-04-05",
+          "excerpt": "Postgraduate loan deductions | 6% |",
+          "crossCheck": {
+            "source": "gb-student-loan-repayments",
+            "excerpt": "6% of your income over the threshold if you’re on a Postgraduate Loan plan"
+          }
+        }
+      }
+    ],
+    "earnings": {
+      "rule": "gross-pay",
+      "source": "gb-student-loan-repayments",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "How much you repay depends on your income - the amount you earn (including things like bonuses and overtime) before tax and other deductions."
+    },
+    "rounding": {
+      "rule": "down-to-pound",
+      "source": "gb-student-loan-repayments",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "9% of £509 = £45.81 This means the amount you’d repay each month would be £45."
+    },
+    "severalPlans": {
+      "rule": "lowest-threshold",
+      "source": "gb-student-loan-repayments",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "You’ll repay 9% of your income over the lowest threshold out of the plan types you have."
+    }
+  },
+  "pension": {
+    "reliefAtSourceRate": {
+      "value": "20",
+      "unit": "percent",
+      "source": "gb-pension-tax-relief",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "your pension provider claims tax relief from the government at the basic 20% rate and adds it to your pension pot (‘relief at source’)"
+    },
+    "reliefAtSource": {
+      "rule": "after-tax",
+      "source": "gb-employer-further-guide",
+      "checked": "2026-12-07",
+      "from": "2026-04-06",
+      "to": "2027-04-05",
+      "excerpt": "where you deduct employee’s contributions from net pay — the scheme then claims the tax relief from HMRC",
+      "crossCheck": {
+        "source": "gb-adjusted-net-income",
+        "excerpt": "So, for every £1 of pension contribution you made, take £1.25 from your ‘net income’."
+      }
+    }
+  }
+}

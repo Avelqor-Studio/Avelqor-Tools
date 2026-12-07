@@ -10,7 +10,12 @@ const tool: ToolMeta = {
   release: 1,
   slugs: { en: "retirement-calculator" },
   strings: ["ci", "gr", "ln", "rt"],
-  related: ["investment-calculator", "compound-interest", "savings-goal-calculator"],
+  related: [
+    "investment-calculator",
+    "compound-interest",
+    "savings-goal-calculator",
+    "take-home-pay-uk",
+  ],
   nextStep: null,
   example,
   stateKeys: STATE_KEYS,

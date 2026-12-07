@@ -241,7 +241,7 @@ describe("the markup page's conversion table", () => {
       cost: 80,
       price: 100,
       percent: 25,
-      currency: "EUR",
+      currency: "USD",
       chart: [10, 20, 25, 50, 75, 100],
     }) as { chart: Record<string, { markup: number; margin: number }> };
     const shown = Object.entries(result.chart).map(([row, { markup, margin }]) => [

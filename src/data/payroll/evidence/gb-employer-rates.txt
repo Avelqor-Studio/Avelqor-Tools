@@ -1,0 +1,51 @@
+# HM Revenue & Customs (GOV.UK): "Rates and thresholds for employers 2026 to 2027".
+url: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+method: page
+keep: ^Unless otherwise stated, the following figures apply from
+keep: ^(England and Northern Ireland|Scotland|Wales)$
+keep: ^The standard employee personal allowance for the
+keep: ^£[\d,]+ per year$
+keep: ^PAYE tax rate \|
+keep: ^(Basic|Higher|Additional|Starter|Intermediate|Advanced|Top) tax rate \|
+keep: ^Class 1 National Insurance thresholds \|
+keep: ^(Lower earnings limit|Primary threshold|Upper earnings limit) \|
+keep: ^National Insurance category letter \| Earnings at or above lower earnings limit
+keep: ^A \| 0% \|
+keep: ^Rate or threshold \|
+keep: ^Employee earnings threshold for (student loan plan \d|postgraduate loan) \|
+keep: ^(Student loan|Postgraduate loan) deductions \|
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+sha256: aeb9041c42b6c416d6a3f746452639af8122c812f34f64a7eaa816e3e867019b
+bytes: 163106
+---
+Unless otherwise stated, the following figures apply from 6 April 2026 to 5 April 2027.
+England and Northern Ireland
+The standard employee personal allowance for the 2026 to 2027 tax year is:
+£12,570 per year
+PAYE tax rate | Rate of tax | Annual earnings the rate applies to (above the PAYE threshold) |
+Basic tax rate | 20% | Up to £37,700 |
+Higher tax rate | 40% | From £37,701 to £125,140 |
+Additional tax rate | 45% | Above £125,140 |
+Scotland
+Starter tax rate | 19% | Up to £3,967 |
+Basic tax rate | 20% | From £3,968 to £16,956 |
+Intermediate tax rate | 21% | From £16,957 to £31,092 |
+Higher tax rate | 42% | From £31,093 to £62,430 |
+Advanced tax rate | 45% | From £62,431 to £125,140 |
+Top tax rate | 48% | Above £125,140 |
+Wales
+Class 1 National Insurance thresholds | 2026 to 2027 |
+Lower earnings limit | £129 per week £559 per month £6,708 per year |
+Primary threshold | £242 per week £1,048 per month £12,570 per year |
+Upper earnings limit | £967 per week £4,189 per month £50,270 per year |
+National Insurance category letter | Earnings at or above lower earnings limit up to and including primary threshold | Earnings above primary threshold up to and including upper earnings limit | Balance of earnings above upper earnings limit |
+A | 0% | 8% | 2% |
+Rate or threshold | 2026 to 2027 rate |
+Employee earnings threshold for student loan plan 1 | £26,900 per year £2,241.66 per month £517.30 per week |
+Employee earnings threshold for student loan plan 2 | £29,385 per year £2,448.75 per month £565.09 per week |
+Employee earnings threshold for student loan plan 4 | £33,795 per year £2,816.25 per month £649.90 per week |
+Employee earnings threshold for student loan plan 5 | £25,000 per year £2,083.33 per month £480.76 per week |
+Student loan deductions | 9% |
+Employee earnings threshold for postgraduate loan | £21,000 per year £1,750 per month £403.84 per week |
+Postgraduate loan deductions | 6% |

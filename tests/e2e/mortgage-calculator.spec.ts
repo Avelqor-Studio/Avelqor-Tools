@@ -5,6 +5,7 @@ import {
   csvCents,
   download,
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   field,
   fragment,
@@ -25,7 +26,6 @@ import { expectNoUserDataRequests } from "./helpers/network";
 // amortization in helpers/loan.ts. No right-to-left run: no Arabic page yet.
 const PAGE = "/mortgage-calculator/";
 const USD = "#v=1&c=USD&d=2027-01-01";
-const euro = new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" });
 
 const price = (page: Page) => page.getByLabel("Home price");
 const rate = (page: Page) => page.getByLabel("Annual interest rate (%)");
@@ -66,15 +66,15 @@ test("shows the mortgage page: sections, computed example, sources, notice, no v
   await expect(result(page, "periods")).toHaveText("300");
   await expect(page.getByRole("button", { name: /calculate/i })).toHaveCount(0);
 
-  // The worked example (euros) is computed at build time: 350,000 with 20 % down at 4.5 %.
+  // The worked example (US dollars) is computed at build time: 350,000 with 20 % down at 4.5 %.
   const example = page.locator('[data-section="worked-example"]');
   const withExtra = amortize(280_000, 4.5, 300, 100);
   const base = amortize(280_000, 4.5, 300);
-  await expect(example).toContainText("EUR");
-  await expect(example).toContainText(euro.format(base.payment));
-  await expect(example).toContainText(euro.format(base.payment + 190));
-  await expect(example).toContainText(euro.format(withExtra.interest));
-  await expect(example).toContainText(euro.format(base.interest - withExtra.interest));
+  await expect(example).toContainText("USD");
+  await expect(example).toContainText(money.format(base.payment));
+  await expect(example).toContainText(money.format(base.payment + 190));
+  await expect(example).toContainText(money.format(withExtra.interest));
+  await expect(example).toContainText(money.format(base.interest - withExtra.interest));
   await expect(example).toContainText(String(base.periods - withExtra.periods));
 
   await expectTrustworthyPage(page, cspViolations);
@@ -271,4 +271,12 @@ test("makes no request carrying user data while typing, copying and downloading"
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {
   await expectFitsNarrowScreen(page, PAGE, USD);
+});
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "loanAmount",
+    value: "$240,000.00",
+    example: "$350,000.00",
+  });
 });

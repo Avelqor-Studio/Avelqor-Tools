@@ -17,10 +17,10 @@ example:
   annualFee: 0.5
   inflation: 2
   shortYears: 10
-  currency: "EUR"
+  currency: "USD"
 workedExample:
   inputs:
-    - label: "Starting amount (euros)"
+    - label: "Starting amount (US dollars)"
       value: "{{example.initialAmount}}"
     - label: "Monthly contribution, paid at the end of each month"
       value: "{{example.monthlyContribution}}"
@@ -79,7 +79,7 @@ The expected return is an effective annual rate: the growth over a whole year. T
 
 The fee is a percentage of your balance each year, such as a fund's expense ratio or an advisory fee. It multiplies each year's growth by one minus the fee, spread over the 12 months. The Cost of the fee is how much more you would have without it.
 
-Today's money is the balance divided by the rise in prices since today, at your inflation rate. It answers what the money will buy, not how many euros or dollars you will have.
+Today's money is the balance divided by the rise in prices since today, at your inflation rate. It answers what the money will buy, not how much money you will have.
 
 To see how long savings last once you start living on them, use the [retirement calculator](/retirement-calculator/). To work out how much to invest each month to reach a set amount, use the [savings goal calculator](/savings-goal-calculator/).
 

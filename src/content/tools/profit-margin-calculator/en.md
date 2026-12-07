@@ -10,10 +10,10 @@ example:
   cost: 45
   price: 75
   percent: 40
-  currency: "EUR"
+  currency: "USD"
 workedExample:
   inputs:
-    - label: "Cost (euros)"
+    - label: "Cost (US dollars)"
       value: "{{example.cost}}"
     - label: "Selling price"
       value: "{{example.price}}"

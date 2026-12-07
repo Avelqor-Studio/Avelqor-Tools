@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeEntities, htmlToLines, tedbToLines } from "./tax-rates-evidence";
+import { decodeEntities, htmlToLines, parseArgs, tedbToLines } from "./tax-rates-evidence";
 
 describe("tax rates evidence capture", () => {
   it("decodes named and numeric entities", () => {
@@ -34,5 +34,24 @@ describe("tax rates evidence capture", () => {
     expect(tedbToLines(xml)).toEqual([
       "<memberState>BE</memberState><type>REDUCED</type><rate><type>PARKING_RATE</type><value>12.0</value></rate><situationOn>2026-07-01+02:00</situationOn><category><identifier>FUEL</identifier></category>",
     ]);
+  });
+});
+
+describe("tax rates evidence arguments", () => {
+  it("writes to the tax rates folder unless --dir names another, and keeps the source ids", () => {
+    expect(parseArgs(["gb-hmrc"])).toEqual({
+      dir: "src/data/tax-rates/evidence",
+      wanted: new Set(["gb-hmrc"]),
+    });
+    expect(parseArgs(["--dir", "src/data/payroll/evidence", "gb-employer-rates"])).toEqual({
+      dir: "src/data/payroll/evidence",
+      wanted: new Set(["gb-employer-rates"]),
+    });
+    expect(parseArgs(["--dir", "src/data/payroll/evidence"]).wanted.size).toBe(0);
+  });
+
+  it("refuses --dir without a folder", () => {
+    expect(() => parseArgs(["--dir"])).toThrow("--dir needs a folder");
+    expect(() => parseArgs(["--dir", "--other"])).toThrow("--dir needs a folder");
   });
 });

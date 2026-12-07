@@ -33,6 +33,7 @@
     "data:cpi": "node scripts/cpi.ts",
     "check:cpi-fresh": "vitest run --mode cpi-fresh --silent=false src/data/cpi/cpi.test.ts",
     "data:tax-rates": "node scripts/tax-rates-evidence.ts",
+    "data:payroll": "node scripts/tax-rates-evidence.ts --dir src/data/payroll/evidence",
     "knip": "knip",
     "design:screenshots": "node scripts/design-review/screenshots.ts",
     "design:foundation": "node scripts/design-review/foundation.ts",

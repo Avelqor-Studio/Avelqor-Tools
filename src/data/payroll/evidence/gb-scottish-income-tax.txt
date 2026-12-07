@@ -1,0 +1,22 @@
+# GOV.UK: "Income Tax in Scotland".
+url: https://www.gov.uk/scottish-income-tax
+method: page
+keep: ^You pay Scottish Income Tax if you live in Scotland
+keep: ^The table shows the 2026 to 2027 Scottish Income Tax rates
+keep: ^\| Taxable income \| Scottish tax rate
+keep: ^(Personal Allowance|Starter rate|Basic rate|Intermediate rate|Higher rate|Advanced rate|Top rate) \|
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/scottish-income-tax
+sha256: 750f268c59c82c1bf6805553720235936e243f2414606812bfade8b124098ef5
+bytes: 80059
+---
+You pay Scottish Income Tax if you live in Scotland. It’s paid to the Scottish Government.
+The table shows the 2026 to 2027 Scottish Income Tax rates you pay in each band if you have a standard Personal Allowance of £12,570. You do not get a Personal Allowance if you earn over £125,140.
+| Taxable income | Scottish tax rate |
+Personal Allowance | Up to £12,570 | 0% |
+Starter rate | £12,571 to £16,537 | 19% |
+Basic rate | £16,538 to £29,526 | 20% |
+Intermediate rate | £29,527 to £43,662 | 21% |
+Higher rate | £43,663 to £75,000 | 42% |
+Advanced rate | £75,001 to £125,140 | 45% |
+Top rate | over £125,140 | 48% |

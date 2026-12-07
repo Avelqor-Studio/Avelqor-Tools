@@ -41,12 +41,13 @@ import arRoi from "./ui.roi.ar.json";
 import roi from "./ui.roi.en.json";
 import arServer from "./ui.server.ar.json";
 import server from "./ui.server.en.json";
+import takeHome from "./ui.takehome.en.json";
 import vat from "./ui.vat.en.json";
 
 /**
  * Every UI key: the shared dictionary, the deferred one, the server one, the
  * profit margin and markup pages' own, the inflation calculator's and the
- * break-even, ROI and VAT calculators'.
+ * break-even, ROI, VAT and UK take-home pay calculators'.
  */
 const ALL_KEYS = [
   ...Object.keys(en),
@@ -57,6 +58,7 @@ const ALL_KEYS = [
   ...Object.keys(breakEven),
   ...Object.keys(roi),
   ...Object.keys(vat),
+  ...Object.keys(takeHome),
 ];
 
 /**
@@ -399,6 +401,27 @@ describe("VAT calculator strings", () => {
     expect(current.t("vt.mode.add")).toBe(vat["vt.mode.add"]);
     // English only: no reviewed Arabic string yet.
     expect(current.missingUiKeys("ar")).toContain("vt.mode.add");
+  });
+});
+
+describe("UK take-home pay calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+    };
+    expect(Object.keys(takeHome).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./take-home");
+    expect(current.t("th.row.incomeTax")).toBe(takeHome["th.row.incomeTax"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("th.row.incomeTax");
   });
 });
 

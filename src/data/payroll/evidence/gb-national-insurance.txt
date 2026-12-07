@@ -1,0 +1,15 @@
+# GOV.UK: "National Insurance: introduction", How much you pay.
+url: https://www.gov.uk/national-insurance/how-much-you-pay
+method: page
+keep: ^The Class 1 National Insurance rates for most people
+keep: ^Your pay \| From
+keep: ^(£242 to £967|Over £967)
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/national-insurance/how-much-you-pay
+sha256: 6e809c208987dd3fadd049b8d96c5ca8668bbf5a1c9100040dc16937421297f3
+bytes: 81928
+---
+The Class 1 National Insurance rates for most people for the 2026 to 2027 tax year are:
+Your pay | From 6 April 2026 to 5 April 2027 |
+£242 to £967 a week (£1,048 to £4,189 a month) | 8% |
+Over £967 a week (£4,189 a month) | 2% |

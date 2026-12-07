@@ -4,7 +4,8 @@ import { STATE_KEYS } from "./state";
 
 // The compound interest engine in reverse ("how much to save each month"). There is no
 // `/savings-calculator/` page: the compound interest page covers plain savings. The island is the shared growth shell (SavingsGoalCalculator.svelte). `related`: compound interest
-// (watch savings grow), the mortgage and car loan pages (save a deposit or borrow), investment.
+// (watch savings grow), the mortgage and car loan pages (save a deposit or borrow), investment, and UK
+// take-home pay (what there is to save from).
 const tool: ToolMeta = {
   id: "savings-goal-calculator",
   category: "finance",
@@ -16,6 +17,7 @@ const tool: ToolMeta = {
     "mortgage-calculator",
     "car-loan-calculator",
     "investment-calculator",
+    "take-home-pay-uk",
   ],
   nextStep: null,
   example,

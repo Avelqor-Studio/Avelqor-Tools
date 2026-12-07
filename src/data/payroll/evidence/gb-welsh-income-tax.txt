@@ -1,0 +1,19 @@
+# GOV.UK: "Income Tax in Wales".
+url: https://www.gov.uk/welsh-income-tax
+method: page
+keep: ^You pay Welsh Income Tax rates if you live in Wales
+keep: ^Rates and bands for 2026 to 2027
+keep: ^Band \| Taxable income \| Tax rate
+keep: ^(Personal Allowance|Basic rate|Higher rate|Additional rate) \|
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/welsh-income-tax
+sha256: 4590758cb5b47417fc8bf9fb5d99ebe2fbb74da7965f21948125780d57d1f1b4
+bytes: 72631
+---
+You pay Welsh Income Tax rates if you live in Wales. These rates have been set by the Welsh Government.
+Rates and bands for 2026 to 2027
+Band | Taxable income | Tax rate |
+Personal Allowance | Up to £12,570 | 0% |
+Basic rate | £12,571 to £50,270 | 20% |
+Higher rate | £50,271 to £125,140 | 40% |
+Additional rate | over £125,140 | 45% |

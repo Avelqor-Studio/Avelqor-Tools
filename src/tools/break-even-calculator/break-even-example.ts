@@ -5,7 +5,7 @@ import type { ToolExample } from "../types";
 
 // The break-even page's worked example: the page shows the figures of the
 // frontmatter `example`, so no number in the copy is typed by hand. Amounts are
-// written in the example's own `currency` input, which each locale's page sets (EUR in English, SAR
+// written in the example's own `currency` input, which each locale's page sets (USD in English, SAR
 // in Arabic) and which must be one of the calculator's currencies. `result.*` is the
 // break-even point of the example's inputs; `result.goal.*` the same with the `goal` target
 // profit; `result.raised.*` the same at the `raised` selling price (the FAQ on a price rise).

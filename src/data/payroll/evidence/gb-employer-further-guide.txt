@@ -1,0 +1,22 @@
+# HM Revenue & Customs (GOV.UK): "2026 to 2027: Employer further guide to PAYE and National Insurance contributions" (CWG2).
+url: https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions
+method: page
+keep: ^2026 to 2027: Employer further guide to PAYE and National Insurance contributions$
+keep: ^Tax relief for employee contributions to registered pension schemes is given by either
+keep: ^‘(net pay|relief at source)’ — read PTM0442
+keep: ^Where you deduct contributions under the net pay arrangement
+keep: ^(PAYE|National Insurance contributions) purposes (do not )?deduct the pension contributions from the employee’s gross pay
+keep: rounding down exact amounts of £0\.005, in the normal way
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions
+sha256: 9e449d21c2c89e3489d1f33833757706efc2646c1726696448e60ab528cb7bd5
+bytes: 1406071
+---
+2026 to 2027: Employer further guide to PAYE and National Insurance contributions
+Tax relief for employee contributions to registered pension schemes is given by either:
+‘net pay’ — read PTM044230 — Contributions: tax relief for members: methods: net pay for details of the arrangement where you deduct employees’ contributions from gross pay before working out their tax
+‘relief at source’ — read PTM044220 — Contributions: tax relief for members: methods: relief at source for details of the method where you deduct employee’s contributions from net pay — the scheme then claims the tax relief from HMRC — the Pensions Regulator provides guidance on which tax relief method may be best for your employees
+Where you deduct contributions under the net pay arrangement, an employee is entitled only to tax relief, and not relief from National Insurance contributions.
+PAYE purposes deduct the pension contributions from the employee’s gross pay
+National Insurance contributions purposes do not deduct the pension contributions from the employee’s gross pay
+apply the 3 weekly lower and UEL and primary, secondary and UST’s to the total payment and round the resulting National Insurance contributions figures to the nearest penny, rounding down exact amounts of £0.005, in the normal way

@@ -10,11 +10,11 @@ example:
   cost: 80
   price: 100
   percent: 25
-  currency: "EUR"
+  currency: "USD"
   chart: [10, 20, 25, 50, 75, 100]
 workedExample:
   inputs:
-    - label: "Cost (euros)"
+    - label: "Cost (US dollars)"
       value: "{{example.cost}}"
     - label: "Markup"
       value: "{{example.percent}}"

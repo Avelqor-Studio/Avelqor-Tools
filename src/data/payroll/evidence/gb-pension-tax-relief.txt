@@ -1,0 +1,18 @@
+# GOV.UK: "Tax on your private pension contributions", Tax relief.
+url: https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief
+method: page
+keep: ^There are two kinds of pension schemes where you get relief automatically
+keep: ^your employer takes workplace pension contributions out of your pay before deducting Income Tax
+keep: ^your pension provider claims tax relief from the government at the basic 20% rate
+keep: ^If your rate of Income Tax in Scotland is 19%
+keep: ^you pay Income Tax at a rate above 20% and your pension provider claims the first 20%
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief
+sha256: 7a9680773f0298f0af14e776809a7f9d5b8af20c1ad704b72388bf81e6984f60
+bytes: 85940
+---
+There are two kinds of pension schemes where you get relief automatically. Either:
+your employer takes workplace pension contributions out of your pay before deducting Income Tax
+your pension provider claims tax relief from the government at the basic 20% rate and adds it to your pension pot (‘relief at source’)
+If your rate of Income Tax in Scotland is 19% your pension provider will claim tax relief for you at a rate of 20%. You do not need to pay the difference.
+you pay Income Tax at a rate above 20% and your pension provider claims the first 20% for you (relief at source)

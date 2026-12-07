@@ -11,12 +11,12 @@ example:
   price: 25
   variableCost: 15
   targetProfit: 0
-  currency: "EUR"
+  currency: "USD"
   goal: 2000
   raised: 30
 workedExample:
   inputs:
-    - label: "Fixed costs (euros)"
+    - label: "Fixed costs (US dollars)"
       value: "{{example.fixedCosts}}"
     - label: "Selling price per unit"
       value: "{{example.price}}"

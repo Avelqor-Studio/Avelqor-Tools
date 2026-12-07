@@ -5,6 +5,7 @@ import {
   csvCents,
   download,
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   field,
   fragment,
@@ -23,7 +24,7 @@ import { expectNoUserDataRequests } from "./helpers/network";
 // check, axe and the narrow layout. No right-to-left run: no Arabic page yet.
 const PAGE = "/personal-loan-calculator/";
 const USD = "#v=1&c=USD&d=2027-01-01";
-const pound = new Intl.NumberFormat("en-US", { style: "currency", currency: "GBP" });
+const dollar = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 // As the page formats rates: percent units, at most two decimals.
 const percentFormat = new Intl.NumberFormat("en-US", {
   style: "unit",
@@ -92,14 +93,14 @@ test("shows the personal loan page: sections, computed example, sources, notice"
   await expect(result(page, "annualRateWithFee")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /calculate/i })).toHaveCount(0);
 
-  // The worked example (pounds): 15,000 at 8.9 % over 48 months, a 3 % fee taken from the loan.
+  // The worked example (US dollars): 15,000 at 8.9 % over 48 months, a 3 % fee taken from the loan.
   const example = page.locator('[data-section="worked-example"]');
   const loan = amortize(15_000, 8.9, 48);
   const expected = rates(1_455_000, loan.payments);
-  await expect(example).toContainText("GBP");
-  await expect(example).toContainText(pound.format(loan.payment));
-  await expect(example).toContainText(pound.format(14_550));
-  await expect(example).toContainText(pound.format(loan.interest + 450));
+  await expect(example).toContainText("USD");
+  await expect(example).toContainText(dollar.format(loan.payment));
+  await expect(example).toContainText(dollar.format(14_550));
+  await expect(example).toContainText(dollar.format(loan.interest + 450));
   await expect(example).toContainText(expected.nominal);
   await expect(example).toContainText(expected.effective);
 
@@ -244,4 +245,12 @@ test("makes no request carrying user data while typing, copying and downloading"
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {
   await expectFitsNarrowScreen(page, PAGE, USD);
+});
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "payment",
+    value: "$322.68",
+    example: "$15,000.00",
+  });
 });

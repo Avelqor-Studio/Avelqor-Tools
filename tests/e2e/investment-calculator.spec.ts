@@ -3,6 +3,7 @@ import { expect, test } from "./helpers/fixtures";
 import {
   download,
   expectFitsNarrowScreen,
+  expectServerHtmlInUsd,
   expectTrustworthyPage,
   fragment,
   money,
@@ -38,8 +39,6 @@ function value(start: number, monthly: number, annual: number, months: number, f
   return start * growth + (monthly * (growth - 1)) / i;
 }
 
-const euro = new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" });
-
 test("shows the investment page: sections, computed example, sources, notice", async ({
   page,
   cspViolations,
@@ -72,10 +71,10 @@ test("shows the investment page: sections, computed example, sources, notice", a
 
   // The worked example's lump-sum line: 10,000 for 25 years at 6 % less a 0.5 % fee.
   const faq = page.locator('[data-section="faq"]');
-  await expect(faq).toContainText(euro.format(10_000 * (1.06 * 0.995) ** 25));
-  // The "in 10 years" answer uses the 10-year run (€70,712.32, €58,008.73 in today's money).
-  await expect(faq).toContainText("€70,712.32");
-  await expect(faq).toContainText("€58,008.73");
+  await expect(faq).toContainText(money.format(10_000 * (1.06 * 0.995) ** 25));
+  // The "in 10 years" answer uses the 10-year run ($70,712.32, $58,008.73 in today's money).
+  await expect(faq).toContainText("$70,712.32");
+  await expect(faq).toContainText("$58,008.73");
   await expect(page.locator("main")).toContainText("SIP calculator");
 
   await expectTrustworthyPage(page, cspViolations);
@@ -193,4 +192,12 @@ test("makes no request carrying user data while typing, copying and downloading"
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {
   await expectFitsNarrowScreen(page, PAGE, USD);
+});
+
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  await expectServerHtmlInUsd(request, PAGE, {
+    result: "totalContributions",
+    value: "$58,000.00",
+    example: "$10,000.00",
+  });
 });

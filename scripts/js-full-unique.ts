@@ -77,6 +77,12 @@ const fmt = (bytes: number) => bytes.toLocaleString("en-US");
 const ACCEPTED = [
   { page: "/inflation-calculator/", chunk: /\/cpi\.[\w-]+\.js$/, data: "CPI", on: "2026-11-23" },
   { page: "/vat-calculator/", chunk: /\/rates\.[\w-]+\.js$/, data: "tax rates", on: "2026-12-04" },
+  {
+    page: "/uk-take-home-pay-calculator/",
+    chunk: /\/uk-loaded\.[\w-]+\.js$/,
+    data: "UK payroll rules",
+    on: "2026-12-07",
+  },
 ] as const;
 
 const percentOfTarget = (bytes: number) => `${((bytes / TARGET_BYTES) * 100).toFixed(1)}%`;

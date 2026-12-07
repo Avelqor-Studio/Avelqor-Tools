@@ -129,7 +129,7 @@ describe("mortgage example", () => {
     annualRate: 6,
     termYears: 25,
     firstPaymentDate: "2027-01-01",
-    currency: "EUR",
+    currency: "USD",
   };
 
   it("returns the loan figures and the mortgage amounts, without the schedule", () => {
@@ -148,15 +148,15 @@ describe("mortgage example", () => {
   });
 
   it("refuses another currency, a down payment amount and unknown keys", () => {
-    expect(() => example.compute({ ...inputs, currency: "USD" })).toThrow('"currency" must be EUR');
+    expect(() => example.compute({ ...inputs, currency: "EUR" })).toThrow('"currency" must be USD');
     expect(() => example.compute({ ...inputs, downPaymentMode: "amount" })).toThrow(
       '"downPaymentMode" must be one of percent',
     );
     expect(() => example.compute({ ...inputs, pmi: 1 })).toThrow('"pmi" is not a mortgage');
   });
 
-  it("formats money in euros and rates as a unit", () => {
-    expect(example.formats?.["result.totalMonthlyPayment"]).toMatchObject({ currency: "EUR" });
+  it("formats money in US dollars and rates as a unit", () => {
+    expect(example.formats?.["result.totalMonthlyPayment"]).toMatchObject({ currency: "USD" });
     expect(example.formats?.["example.downPayment"]).toMatchObject({ style: "unit" });
   });
 });

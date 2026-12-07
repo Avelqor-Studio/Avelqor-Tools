@@ -3,7 +3,7 @@
 // written here, independent of src/lib/finance, and the page, CSV and layout checks every one of
 // them runs the same way as tests/e2e/loan-calculator.spec.ts.
 import { readFileSync } from "node:fs";
-import type { Download, Page } from "@playwright/test";
+import type { APIRequestContext, Download, Page } from "@playwright/test";
 import { expectNoAxeViolations } from "./axe";
 import type { CspViolation } from "./csp";
 import { expect } from "./fixtures";
@@ -63,6 +63,26 @@ export const field = (page: Page, label: string) => page.getByLabel(label, { exa
 export const download = (page: Page) => page.getByRole("button", { name: "Download CSV" });
 export const yearShown = (page: Page) => field(page, "Year shown");
 export const scheduleRows = (page: Page) => page.locator('[role="region"] tbody tr');
+
+/**
+ * An English finance page's server HTML: the calculator opens in USD (the "en" locale has no
+ * region), its default result is in dollars, the worked example is in the same currency, and no
+ * amount anywhere on the page is in euros or pounds.
+ */
+export async function expectServerHtmlInUsd(
+  request: APIRequestContext,
+  path: string,
+  expected: { readonly result: string; readonly value: string; readonly example: string },
+): Promise<void> {
+  const html = await (await request.get(path)).text();
+  expect(html).toMatch(/<option value="USD" selected[^>]*>/);
+  expect(html).not.toMatch(/<option value="(?!USD")[A-Z]{3}" selected/);
+  expect(html).toContain(`data-result="${expected.result}">${expected.value}<`);
+  const example = html.match(/data-section="worked-example"(.*?)<\/section>/s)?.[1] ?? "";
+  expect(example).toContain(expected.example);
+  expect(example).not.toMatch(/[€£]/);
+  expect(html).not.toMatch(/[€£]/);
+}
 
 // Playwright's WebKit reports one style-src-attr violation per <select> under the enforced CSP
 // (see compound-interest.spec.ts): the checks drop exactly those reports in WebKit and count them.

@@ -3,10 +3,10 @@ import { exampleReader } from "../loan-calculator/example-inputs";
 import type { ToolExample } from "../types";
 
 // The worked example: the page shows the figures of the frontmatter `example`,
-// so no number in the copy is typed by hand. The example is in euros: amounts are
+// so no number in the copy is typed by hand. The example is in US dollars: amounts are
 // formatted in EXAMPLE_CURRENCY, and an example in another currency is refused.
 
-const EXAMPLE_CURRENCY = "EUR";
+const EXAMPLE_CURRENCY = "USD";
 
 const KEYS = [
   "homePrice",

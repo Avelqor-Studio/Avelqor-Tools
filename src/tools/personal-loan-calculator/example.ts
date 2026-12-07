@@ -3,12 +3,12 @@ import { exampleReader } from "../loan-calculator/example-inputs";
 import type { ToolExample } from "../types";
 
 // The worked example: the page shows the figures of the frontmatter `example`,
-// so no number in the copy is typed by hand. The example is in pounds sterling: amounts
+// so no number in the copy is typed by hand. The example is in US dollars: amounts
 // are formatted in EXAMPLE_CURRENCY, and an example in another currency is refused. Its symbol is in
 // the site's font subset (src/styles/fonts.css); ₹, for example, is not, and a page full of them
 // pays for a system font fallback during its first layout.
 
-const EXAMPLE_CURRENCY = "GBP";
+const EXAMPLE_CURRENCY = "USD";
 
 const KEYS = [
   "amount",

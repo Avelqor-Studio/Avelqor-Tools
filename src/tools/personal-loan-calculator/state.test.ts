@@ -104,7 +104,7 @@ describe("personal loan example", () => {
     feeMode: "percent",
     feeTreatment: "deducted",
     firstPaymentDate: "2027-01-05",
-    currency: "GBP",
+    currency: "USD",
   };
 
   it("returns the loan figures and the fee figures, without the schedule", () => {
@@ -119,7 +119,7 @@ describe("personal loan example", () => {
   });
 
   it("refuses another currency, a fee amount and unknown keys", () => {
-    expect(() => example.compute({ ...inputs, currency: "USD" })).toThrow('"currency" must be GBP');
+    expect(() => example.compute({ ...inputs, currency: "GBP" })).toThrow('"currency" must be USD');
     expect(() => example.compute({ ...inputs, feeMode: "amount" })).toThrow('"feeMode"');
     expect(() => example.compute({ ...inputs, apr: 14 })).toThrow('"apr" is not a personal loan');
   });
