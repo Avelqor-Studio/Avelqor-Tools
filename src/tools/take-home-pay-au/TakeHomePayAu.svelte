@@ -407,6 +407,7 @@
         min-inline-size: 0;
         padding-inline: var(--space-2);
         overflow-wrap: anywhere;
+        hyphens: auto;
         text-align: center;
       }
     }
