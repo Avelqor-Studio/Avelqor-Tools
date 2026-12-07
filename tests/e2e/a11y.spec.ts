@@ -55,6 +55,25 @@ async function open(page: Page, path: string): Promise<void> {
 }
 
 /**
+ * Scrolls through the page and back, so each content-visibility: auto section is laid out once
+ * and keeps its real size. Until then a section off screen takes its placeholder size and its
+ * text, laid out but not painted, can overlap the boxes below it: target-size then measures
+ * links against text nobody can see or tap.
+ */
+async function layOutEverySection(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const frames = () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
+      scrollTo(0, y);
+      await frames();
+    }
+    scrollTo(0, 0);
+    await frames();
+  });
+}
+
+/**
  * Elements that stick out of the viewport sideways, as short selectors, or [] when it reflows.
  * A page that scrolls sideways fails even when every offender sits inside a scrolling or
  * clipping box (then the page width itself is reported).
@@ -89,6 +108,7 @@ for (const path of PAGES) {
       test(`has no axe violations (${scheme})`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
         await open(page, path);
+        await layOutEverySection(page);
         await expectNoAxeViolations(page, { legacy: true, targetSize: true });
       });
     }
