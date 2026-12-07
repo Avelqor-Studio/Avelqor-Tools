@@ -1,6 +1,6 @@
 // Gross-to-net building blocks shared by every country's take-home pay model: exact percentages of
 // amounts in whole minor units (pence, cents), progressive bands, the rounding modes payroll rules
-// use and the split of a yearly figure into pay periods. A country's model (uk.ts) reads its
+// use and the split of a yearly figure into pay periods. A country's model (uk.ts, au.ts) reads its
 // figures from its rules file and combines these. Pure: no DOM, no I/O.
 //
 // - Amounts are BigInt minor units, so a yearly pay of 52,000,000,000 (a weekly 1,000,000,000)
@@ -25,8 +25,8 @@ export interface Rounding {
   readonly step: bigint;
 }
 
-/** An exact fraction n / d, n ≥ 0, d > 0. */
-interface Fraction {
+/** An exact fraction n / d, d > 0; n ≥ 0 unless a function says otherwise. */
+export interface Fraction {
   readonly n: bigint;
   readonly d: bigint;
 }
@@ -51,6 +51,25 @@ export function divideRounded(n: bigint, d: bigint, rounding: Rounding): bigint 
         : 2n * rest > unit;
   return (up ? whole + 1n : whole) * rounding.step;
 }
+
+/** `rate` percent of `amount`, exactly. */
+export const percentFraction = (amount: bigint, rate: string): Fraction => {
+  const { n, d } = percent(rate);
+  return { n: amount * n, d };
+};
+
+/** a + b, or a − b with `sign` -1n; the result can be negative. */
+export const addFractions = (a: Fraction, b: Fraction, sign: 1n | -1n = 1n): Fraction => ({
+  n: a.n * b.d + sign * b.n * a.d,
+  d: a.d * b.d,
+});
+
+/** The fraction, or 0 when it is negative. */
+export const atLeastZero = (value: Fraction): Fraction => (value.n < 0n ? { n: 0n, d: 1n } : value);
+
+/** A fraction of minor units, n ≥ 0, rounded to a whole number of `step`s. */
+export const roundFraction = (value: Fraction, rounding: Rounding): bigint =>
+  divideRounded(value.n, value.d, rounding);
 
 /** `rate` percent of `amount`, rounded once. */
 export const percentOf = (amount: bigint, rate: string, rounding: Rounding): bigint => {
