@@ -83,6 +83,12 @@ const ACCEPTED = [
     data: "UK payroll rules",
     on: "2026-12-07",
   },
+  {
+    page: "/au-take-home-pay-calculator/",
+    chunk: /\/au-loaded\.[\w-]+\.js$/,
+    data: "Australian payroll rules",
+    on: "2026-12-07",
+  },
 ] as const;
 
 const percentOfTarget = (bytes: number) => `${((bytes / TARGET_BYTES) * 100).toFixed(1)}%`;

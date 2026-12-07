@@ -87,11 +87,11 @@ describe("the reviewed Arabic strings", () => {
     expect(needed.filter((key) => key.startsWith("gr."))).toEqual(["gr.error.whole"]);
     expect(count(/^ri\./)).toBe(21);
     expect(count(/^ci\./)).toBe(63);
-    // The chrome, with the Arabic names of the 9 English-only tools: the VAT calculator's, linked
-    // from the profit margin and markup pages, and the UK take-home pay calculator's, which the
-    // build asks for because every server string is chrome.
-    expect(count(/^toolName\./)).toBe(9);
-    expect(count(/^(?!ln\.|pr\.|pm\.|mu\.|be\.|gr\.|ri\.|ci\.)/)).toBe(170);
+    // The chrome, with the Arabic names of the 10 English-only tools: the VAT calculator's, linked
+    // from the profit margin and markup pages, and the UK and Australian take-home pay
+    // calculators', which the build asks for because every server string is chrome.
+    expect(count(/^toolName\./)).toBe(10);
+    expect(count(/^(?!ln\.|pr\.|pm\.|mu\.|be\.|gr\.|ri\.|ci\.)/)).toBe(171);
   });
 });
 

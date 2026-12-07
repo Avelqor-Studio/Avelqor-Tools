@@ -18,6 +18,7 @@ const FINANCE = [
   "/savings-goal-calculator/",
   "/inflation-calculator/",
   "/uk-take-home-pay-calculator/",
+  "/au-take-home-pay-calculator/",
   "/roi-calculator/",
   // The Business hub's calculators use the same deferred parts (VAT included).
   "/profit-margin-calculator/",

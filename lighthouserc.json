@@ -15,6 +15,7 @@
         "http://127.0.0.1:8789/savings-goal-calculator/",
         "http://127.0.0.1:8789/inflation-calculator/",
         "http://127.0.0.1:8789/uk-take-home-pay-calculator/",
+        "http://127.0.0.1:8789/au-take-home-pay-calculator/",
         "http://127.0.0.1:8789/roi-calculator/",
         "http://127.0.0.1:8789/profit-margin-calculator/",
         "http://127.0.0.1:8789/markup-calculator/",
