@@ -62,7 +62,7 @@ A take-home pay calculator, also called a salary calculator, pay calculator or t
 
 1. Enter your gross pay: your salary or wages before tax, without the super your employer pays. Choose whether it is a yearly, monthly, fortnightly or weekly amount.
 2. If you sacrifice part of your salary to super, enter the amount for the same period as your pay.
-3. If you are repaying a HELP debt or another study and training loan, tick the box.
+3. If you are repaying a HELP loan, such as HECS-HELP, or another study and training loan, tick the box.
 4. Read your take-home pay a year, a month, a fortnight and a week, and the breakdown of each deduction. Under it, the page shows your super guarantee, the income year and the ATO pages the rates come from, with the date each was checked. Select Copy link to keep the calculation.
 
 ## How it works
