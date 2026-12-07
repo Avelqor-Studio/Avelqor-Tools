@@ -247,15 +247,20 @@ export function evaluate(draft: TakeHomeDraft, context: TakeHomeContext): TakeHo
   ];
 
   const notes: { key: string; text: string }[] = [
-    result.lowIncomeTaxOffset > 0
+    // No tax before the offset leaves nothing for it to reduce, so the plain note applies.
+    result.lowIncomeTaxOffset > 0 && result.taxBeforeOffset > 0
       ? {
           key: "tax",
           text: t(
-            "ta.note.offset",
+            // The offset is not refundable: one at least as large as the tax leaves no tax at all.
+            result.lowIncomeTaxOffset >= result.taxBeforeOffset
+              ? "ta.note.offsetNil"
+              : "ta.note.offset",
             {
               taxable: money(result.taxableIncome),
               before: money(result.taxBeforeOffset),
               offset: money(result.lowIncomeTaxOffset),
+              tax: money(periods.year.deductions.incomeTax),
             },
             locale,
           ),
@@ -302,7 +307,8 @@ export function evaluate(draft: TakeHomeDraft, context: TakeHomeContext): TakeHo
   notes.push({
     key: "super",
     text: t(
-      "ta.note.super",
+      // Above the maximum contribution base the guarantee stops growing with pay.
+      result.gross > data.maximumContributionBase ? "ta.note.superCapped" : "ta.note.super",
       { amount: money(result.superGuarantee), rate: format.percent(data.superRate) },
       locale,
     ),

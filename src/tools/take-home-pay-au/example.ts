@@ -141,7 +141,6 @@ function compute(inputs: Parameters<ToolExample["compute"]>[0]) {
       topRate: num(studyLoans.top.rate.value),
       repayment,
       takeHome: loan.takeHome,
-      repaymentIncome: loan.repaymentIncome,
     },
     super: {
       rate: num(superGuarantee.rate.value),
@@ -152,16 +151,12 @@ function compute(inputs: Parameters<ToolExample["compute"]>[0]) {
     sacrifice: {
       amount: SACRIFICE_EXAMPLE,
       taxable: sacrifice.taxableIncome,
-      incomeTax: after.incomeTax,
-      medicareLevy: after.medicareLevy,
-      takeHome: sacrifice.takeHome,
       // What the sacrifice saves in tax and levy, and what it costs in take-home pay.
       saved: positive(
         before.incomeTax + before.medicareLevy - after.incomeTax - after.medicareLevy,
         "the tax and levy with a salary sacrifice",
       ),
       cost: positive(result.takeHome - sacrifice.takeHome, "the take-home pay with a sacrifice"),
-      contributions: sacrifice.concessionalContributions,
     },
     sources,
     maxPay: AU_MAX_PAY,
@@ -169,7 +164,7 @@ function compute(inputs: Parameters<ToolExample["compute"]>[0]) {
 }
 
 const money: Intl.NumberFormatOptions = { style: "currency", currency: "AUD" };
-/** Whole dollars: thresholds, caps and the example's pay, all whole in the rules. */
+/** Whole dollars: thresholds, caps, the example's pay and the pay limit, all whole. */
 const dollars: Intl.NumberFormatOptions = {
   style: "currency",
   currency: "AUD",
@@ -215,19 +210,14 @@ export const example: ToolExample = {
     ["result.loans.topRate", percent],
     ["result.loans.repayment", money],
     ["result.loans.takeHome", money],
-    ["result.loans.repaymentIncome", money],
     ["result.super.rate", percent],
     ["result.super.amount", money],
     ["result.super.base", dollars],
     ["result.super.cap", dollars],
     ["result.sacrifice.amount", dollars],
     ["result.sacrifice.taxable", money],
-    ["result.sacrifice.incomeTax", money],
-    ["result.sacrifice.medicareLevy", money],
-    ["result.sacrifice.takeHome", money],
     ["result.sacrifice.saved", money],
     ["result.sacrifice.cost", money],
-    ["result.sacrifice.contributions", money],
-    ["result.maxPay", money],
+    ["result.maxPay", dollars],
   ]),
 };

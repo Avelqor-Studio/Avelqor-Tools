@@ -74,15 +74,13 @@ describe("Australian take-home pay page: defaults and the worked example", () =>
     expect(result["sources"]["residentRates"]["checked"]).toMatch(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
     // $80,000 of repayment income: 15% of the $10,472 over $69,528.
     expect(result["loans"]).toMatchObject({ repayment: 1_570.8, takeHome: 62_309.2 });
-    // $5,000 sacrificed: tax on $75,000 is $4,020 + 30% of $30,000 = $13,020, levy $1,500.
-    expect(result["sacrifice"]).toMatchObject({
+    // $5,000 sacrificed: tax on $75,000 is $4,020 + 30% of $30,000 = $13,020, levy $1,500, so
+    // $1,600 less than the $14,520 and $1,600 on $80,000; take-home falls by $5,000 - $1,600.
+    expect(result["sacrifice"]).toEqual({
+      amount: 5_000,
       taxable: 75_000,
-      incomeTax: 13_020,
-      medicareLevy: 1_500,
-      takeHome: 60_480,
       saved: 1_600,
       cost: 3_400,
-      contributions: 14_600,
     });
     expect(result["medicare"]).toEqual({
       rate: 2,
@@ -167,6 +165,20 @@ describe("Australian take-home pay page: in the browser", () => {
     expect(outcome.notes[1]?.text).toContain("A$28,011.00");
   });
 
+  it("says the offset stops at no tax, and leaves it out when there is no tax to reduce", async () => {
+    const calculate = await loadAuTakeHome();
+    // $20,000: tax 15% of $1,800 = $270, and the $700 offset takes it to nothing.
+    const nil = evaluate(draft({ pay: 20_000 }), context(calculate));
+    expect(nil.kind === "ok" && nil.notes[0]?.text).toBe(
+      "Taxable income: A$20,000.00. Income tax on it is A$270.00, less a low income tax offset of A$700.00, which brings it down to A$0.00: the offset cannot take tax below zero.",
+    );
+    // $15,000 is under the tax-free threshold: no tax before the offset.
+    const free = evaluate(draft({ pay: 15_000 }), context(calculate));
+    expect(free.kind === "ok" && free.notes[0]?.text).toBe(
+      "Taxable income: A$15,000.00. Income tax on it is A$0.00.",
+    );
+  });
+
   it("lists a study loan and a salary sacrifice once chosen", async () => {
     const outcome = evaluate(
       draft({ studyLoan: true, salarySacrifice: 5_000 }),
@@ -200,6 +212,14 @@ describe("Australian take-home pay page: in the browser", () => {
     const calculate = await loadAuTakeHome();
     const high = evaluate(draft({ pay: 300_000 }), context(calculate));
     expect(high.kind === "ok" && high.notes.map((note) => note.key)).toContain("superMax");
+    // $300,000: 12% of the $270,830 base is $32,499.60, not 12% of the pay.
+    expect(high.kind === "ok" && high.notes.find((note) => note.key === "super")?.text).toBe(
+      "Your employer also pays A$32,499.60 a year of super guarantee into your super fund: 12% of your qualifying earnings up to the maximum contribution base, not of all the pay you entered. It is paid on top of your pay, so it is not in your take-home pay.",
+    );
+    const below = evaluate(draft({ pay: 80_000 }), context(calculate));
+    expect(below.kind === "ok" && below.notes.find((note) => note.key === "super")?.text).toContain(
+      "12% of the pay you entered",
+    );
     // $250,000: super 12% = $30,000, plus $5,000 sacrificed, is over the $32,500 cap.
     const over = evaluate(draft({ pay: 250_000, salarySacrifice: 5_000 }), context(calculate));
     expect(over.kind === "ok" && over.notes.map((note) => note.key)).toContain("cap");

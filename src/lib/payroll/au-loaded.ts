@@ -1,5 +1,5 @@
 // The Australian take-home pay model with its rules, as one module: the island loads it with a
-// dynamic import (load.ts) after hydration, so neither the rules nor the model is in the page's
+// dynamic import (load-au.ts) after hydration, so neither the rules nor the model is in the page's
 // initial JS.
 import rules from "../../data/payroll/au.json";
 import type { AuPayrollRules } from "../../data/payroll/au-schema";

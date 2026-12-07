@@ -1,6 +1,6 @@
 // The Australian take-home pay model's inputs, results and input checks, without the model itself:
 // the island imports this module to validate fields and type results, while the model and its rules
-// load on their own after hydration (load.ts). Pure: no DOM, no I/O.
+// load on their own after hydration (load-au.ts). Pure: no DOM, no I/O.
 
 import { type FinanceIssue, type NumberRule, numberIssue } from "../finance/rules";
 
