@@ -16,7 +16,7 @@ const PAYROLL_SCHEMA_VERSION = 1;
  */
 export const PAYROLL_MAX_AGE_DAYS = 100;
 
-export interface PayrollSource {
+interface PayrollSource {
   /** Who publishes the page, e.g. "HM Revenue & Customs (GOV.UK)". */
   readonly authority: string;
   /** The page's title. */
@@ -58,7 +58,7 @@ export interface Rule extends Sourced {
   readonly rule: string;
 }
 
-export interface TaxYear extends Omit<Sourced, "from" | "to"> {
+interface TaxYear extends Omit<Sourced, "from" | "to"> {
   /** As the sources write it: "2026 to 2027", "2026–27". */
   readonly label: string;
   readonly from: string;
@@ -151,7 +151,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MONEY = /^(0|[1-9]\d{0,11})(\.\d{1,2})?$/;
 const PERCENT = /^(0|[1-9]\d?|100)(\.\d{0,3}[1-9])?$/;
 
-export function isDate(value: unknown): value is string {
+function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !DATE.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
@@ -159,7 +159,7 @@ export function isDate(value: unknown): value is string {
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
-export const isText = (value: unknown): value is string =>
+const isText = (value: unknown): value is string =>
   typeof value === "string" && value.trim() !== "";
 
 /** Every Figure and Rule in the rules, with its path: any object with an `excerpt`, but the tax year. */

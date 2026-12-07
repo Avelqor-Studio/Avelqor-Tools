@@ -49,7 +49,7 @@ import {
 const CENT_HALF_DOWN: Rounding = { mode: "half-down", step: 1n };
 
 /** A money Figure in cents. */
-export const cents = (figure: Figure): bigint => {
+const cents = (figure: Figure): bigint => {
   const [whole = "0", decimals = ""] = figure.value.split(".");
   return BigInt(whole) * 100n + BigInt(decimals.padEnd(2, "0") || "0");
 };
