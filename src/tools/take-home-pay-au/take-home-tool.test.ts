@@ -170,7 +170,7 @@ describe("Australian take-home pay page: in the browser", () => {
     // $20,000: tax 15% of $1,800 = $270, and the $700 offset takes it to nothing.
     const nil = evaluate(draft({ pay: 20_000 }), context(calculate));
     expect(nil.kind === "ok" && nil.notes[0]?.text).toBe(
-      "Taxable income: A$20,000.00. Income tax on it is A$270.00, less a low income tax offset of A$700.00, which brings it down to A$0.00: the offset cannot take tax below zero.",
+      "Taxable income: A$20,000.00. Income tax on it is A$270.00. Your low income tax offset of A$700.00 covers all of it, so your income tax is A$0.00. The offset cannot take tax below zero, and the unused part is not refunded.",
     );
     // $15,000 is under the tax-free threshold: no tax before the offset.
     const free = evaluate(draft({ pay: 15_000 }), context(calculate));
@@ -211,10 +211,9 @@ describe("Australian take-home pay page: in the browser", () => {
   it("notes the maximum contribution base and the concessional cap when passed", async () => {
     const calculate = await loadAuTakeHome();
     const high = evaluate(draft({ pay: 300_000 }), context(calculate));
-    expect(high.kind === "ok" && high.notes.map((note) => note.key)).toContain("superMax");
     // $300,000: 12% of the $270,830 base is $32,499.60, not 12% of the pay.
     expect(high.kind === "ok" && high.notes.find((note) => note.key === "super")?.text).toBe(
-      "Your employer also pays A$32,499.60 a year of super guarantee into your super fund: 12% of your qualifying earnings up to the maximum contribution base, not of all the pay you entered. It is paid on top of your pay, so it is not in your take-home pay.",
+      "Your employer must pay at least A$32,499.60 a year of super guarantee into your super fund: 12% of your qualifying earnings up to the maximum contribution base of A$270,830.00. Once your qualifying earnings for the year reach that base, your employer can stop paying the super guarantee for the year. It is paid on top of your pay, so it is not in your take-home pay.",
     );
     const below = evaluate(draft({ pay: 80_000 }), context(calculate));
     expect(below.kind === "ok" && below.notes.find((note) => note.key === "super")?.text).toContain(
@@ -231,7 +230,7 @@ describe("Australian take-home pay page: in the browser", () => {
     expect(empty.kind === "invalid" && empty.errors.has("pay")).toBe(true);
     const sacrifice = evaluate(draft({ salarySacrifice: 90_000 }), context(calculate));
     expect(sacrifice.kind === "invalid" && sacrifice.errors.get("salarySacrifice")).toBe(
-      "Enter a salary sacrifice no more than your pay.",
+      "Enter a salary sacrifice up to the amount of your pay.",
     );
     // All pay sacrificed: no tax, but the loan repayment is on $80,000 of repayment income.
     const all = evaluate(draft({ salarySacrifice: 80_000, studyLoan: true }), context(calculate));

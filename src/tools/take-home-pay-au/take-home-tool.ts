@@ -309,15 +309,14 @@ export function evaluate(draft: TakeHomeDraft, context: TakeHomeContext): TakeHo
     text: t(
       // Above the maximum contribution base the guarantee stops growing with pay.
       result.gross > data.maximumContributionBase ? "ta.note.superCapped" : "ta.note.super",
-      { amount: money(result.superGuarantee), rate: format.percent(data.superRate) },
+      {
+        amount: money(result.superGuarantee),
+        rate: format.percent(data.superRate),
+        base: money(data.maximumContributionBase),
+      },
       locale,
     ),
   });
-  if (result.gross > data.maximumContributionBase)
-    notes.push({
-      key: "superMax",
-      text: t("ta.note.superMax", { base: money(data.maximumContributionBase) }, locale),
-    });
   if (result.concessionalContributions > data.concessionalCap)
     notes.push({
       key: "cap",

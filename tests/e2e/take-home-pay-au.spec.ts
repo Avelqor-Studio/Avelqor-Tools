@@ -187,7 +187,9 @@ test("validates the pay and the salary sacrifice", async ({ page }) => {
   await expect(result(page, "year")).toHaveCount(0);
   await pay(page).fill("80000");
   await sacrifice(page).fill("90000");
-  await expect(page.getByText("Enter a salary sacrifice no more than your pay.")).toBeVisible();
+  await expect(
+    page.getByText("Enter a salary sacrifice up to the amount of your pay."),
+  ).toBeVisible();
   await expect(result(page, "year")).toHaveCount(0);
   // All of it sacrificed with a study loan: the repayment is more than what is left.
   await sacrifice(page).fill("80000");
