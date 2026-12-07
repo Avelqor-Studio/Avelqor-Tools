@@ -397,6 +397,27 @@ describe.runIf(import.meta.env.MODE === "js-budget")("dist/ of the real build", 
     expect(loading).toEqual([]);
   });
 
+  // The same for the UK payroll rules and model, reached only through loadUkTakeHome()'s dynamic
+  // import. The take-home pay page seeds the defaults' result as server props.
+  it("keeps the UK payroll rules' chunk out of every page's initial JS", () => {
+    const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+    const astro = join(dist, "_astro");
+    const chunks = readdirSync(astro)
+      .filter((name) => name.endsWith(".js"))
+      .filter((name) => {
+        const code = readFileSync(join(astro, name), "utf8");
+        return code.includes("gb-employer-rates") && code.includes("studentLoans");
+      });
+    expect(chunks).toHaveLength(1);
+    const chunk = `/_astro/${chunks[0]}`;
+    const pages = htmlPages(dist);
+    expect(pages).toContain("/uk-take-home-pay-calculator/");
+    const loading = pages.filter((page) =>
+      measurePage(dist, page).files.some((file) => file.name === chunk),
+    );
+    expect(loading).toEqual([]);
+  });
+
   // The held-page list (NOINDEX_PAGES) is server-only. Minifiers keep property names,
   // so this fails if the list goes back into an object a client module imports (i18nConfig).
   it("keeps the held-page list out of client chunks", () => {

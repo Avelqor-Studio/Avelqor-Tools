@@ -38,6 +38,8 @@ import RetirementCalculator from "./retirement-calculator/RetirementCalculator.s
 import RoiCalculator from "./roi-calculator/RoiCalculator.svelte";
 import SavingsGoalCalculator from "./savings-goal-calculator/SavingsGoalCalculator.svelte";
 import SvgToPng from "./svg-to-png/SvgToPng.svelte";
+import { islandData as takeHomeIslandData } from "./take-home-pay-uk/island-data";
+import TakeHomePayUk from "./take-home-pay-uk/TakeHomePayUk.svelte";
 import TiffToJpg from "./tiff-to-jpg/TiffToJpg.svelte";
 import { islandData as vatIslandData } from "./vat-calculator/island-data";
 import VatCalculator from "./vat-calculator/VatCalculator.svelte";
@@ -107,6 +109,8 @@ const converterLinks: Partial<Record<PresetId, string>> = Object.fromEntries(
 // the server through the dataset's lazy loader; the browser loads the rest after hydration.
 const inflationData =
   Astro.props.tool.id === "inflation-calculator" ? islandData(await loadCpiDataset()) : undefined;
+// The UK take-home pay calculator's tax year, sources and default result, read from its rules.
+const takeHomeData = Astro.props.tool.id === "take-home-pay-uk" ? takeHomeIslandData() : undefined;
 // The VAT calculator's default-country rows and their source, read the same way.
 const vatData =
   Astro.props.tool.id === "vat-calculator" ? vatIslandData(await loadTaxRates()) : undefined;
@@ -134,6 +138,9 @@ const vatData =
 {Astro.props.tool.id === "roi-calculator" && <RoiCalculator client:warm {...currencyLocalized} />}
 {Astro.props.tool.id === "inflation-calculator" && inflationData && (
   <InflationCalculator client:warm data={inflationData} />
+)}
+{Astro.props.tool.id === "take-home-pay-uk" && takeHomeData && (
+  <TakeHomePayUk client:warm data={takeHomeData} />
 )}
 {Astro.props.tool.id === "vat-calculator" && vatData && (
   <VatCalculator client:warm data={vatData} />

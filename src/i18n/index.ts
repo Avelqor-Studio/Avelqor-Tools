@@ -14,6 +14,7 @@ import inflationEn from "./ui.inflation.en.json";
 import marginEn from "./ui.margin.en.json";
 import roiEn from "./ui.roi.en.json";
 import serverEn from "./ui.server.en.json";
+import takeHomeEn from "./ui.takehome.en.json";
 import vatEn from "./ui.vat.en.json";
 
 export type { Direction, I18nConfig, Locale };
@@ -51,6 +52,8 @@ type InflationUiKey = keyof typeof inflationEn;
 type CalculatorUiKey = keyof typeof breakEvenEn | keyof typeof roiEn;
 /** The VAT calculator's strings (ui.vat.en.json), registered by `./vat`. */
 type VatUiKey = keyof typeof vatEn;
+/** The UK take-home pay calculator's strings (ui.takehome.en.json), registered by `./take-home`. */
+type TakeHomeUiKey = keyof typeof takeHomeEn;
 export type UiKey =
   | keyof typeof en
   | DeferredUiKey
@@ -58,7 +61,8 @@ export type UiKey =
   | MarginUiKey
   | InflationUiKey
   | CalculatorUiKey
-  | VatUiKey;
+  | VatUiKey
+  | TakeHomeUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
 
 /** Some UI strings of one locale, by key: an island's `strings` prop (`localeStrings`). */
@@ -217,6 +221,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(breakEvenEn),
     ...Object.keys(roiEn),
     ...Object.keys(vatEn),
+    ...Object.keys(takeHomeEn),
   ] as UiKey[];
   return [...new Set(keys)];
 }
