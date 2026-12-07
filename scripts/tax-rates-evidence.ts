@@ -1,6 +1,8 @@
-// Tax rates evidence capture: `pnpm data:tax-rates`. Run by hand, never in CI or the build.
+// Tax rates evidence capture: `pnpm data:tax-rates`, and `pnpm data:payroll` for the payroll
+// rules (`--dir src/data/payroll/evidence`). Run by hand, never in CI or the build.
 //
-// Each file in src/data/tax-rates/evidence/ is the trail for one official source. Its header names
+// Each file in src/data/tax-rates/evidence/ (or the `--dir` folder) is the trail for one official
+// source. Its header names
 // the URL, how it is read and which lines to keep (`keep:` regular expressions); everything below
 // `---` is written by this script. For each file the script fetches the URL, records the date, the
 // response's SHA-256 and size, turns the response into text lines (HTML: tags stripped, one line
@@ -10,7 +12,7 @@
 // The rates in rates.json are typed by hand from these lines; the tests require every row's
 // excerpt to be in its source's evidence and its rate to be in its excerpt. After a
 // capture, `git diff src/data/tax-rates/evidence/` shows what the authorities changed.
-// Usage: node scripts/tax-rates-evidence.ts [source-id ...]
+// Usage: node scripts/tax-rates-evidence.ts [--dir <folder>] [source-id ...]
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -177,14 +179,23 @@ async function capture(path: string): Promise<string> {
   return `${head.join("\n")}\n---\n${[...new Set(kept)].join("\n")}\n`;
 }
 
+/** `--dir <path>` and the source ids after it; the tax rates' evidence folder by default. */
+export function parseArgs(args: readonly string[]): { dir: string; wanted: Set<string> } {
+  const at = args.indexOf("--dir");
+  if (at === -1) return { dir: EVIDENCE_DIR, wanted: new Set(args) };
+  const dir = args[at + 1];
+  if (dir === undefined || dir.startsWith("--")) throw new Error("--dir needs a folder");
+  return { dir, wanted: new Set(args.filter((_, index) => index !== at && index !== at + 1)) };
+}
+
 async function main() {
-  const wanted = new Set(process.argv.slice(2));
-  const files = readdirSync(EVIDENCE_DIR)
+  const { dir, wanted } = parseArgs(process.argv.slice(2));
+  const files = readdirSync(dir)
     .filter((name) => name.endsWith(".txt"))
     .filter((name) => wanted.size === 0 || wanted.has(basename(name, ".txt")));
   const failures: string[] = [];
   for (const name of files) {
-    const path = resolve(EVIDENCE_DIR, name);
+    const path = resolve(dir, name);
     try {
       writeFileSync(path, await capture(path));
       console.log(`ok    ${name}`);

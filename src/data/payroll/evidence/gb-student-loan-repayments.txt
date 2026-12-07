@@ -1,0 +1,33 @@
+# GOV.UK: "Repaying your student loan", How much you repay.
+url: https://www.gov.uk/repaying-your-student-loan/what-you-pay
+method: page
+keep: ^How much you repay depends on your income
+keep: ^Plan type \| Yearly income threshold
+keep: ^(Plan [1245]|Postgraduate Loan) \| £
+keep: ^\d% of your income over the threshold if
+keep: ^You’re on Plan 1 and have an income of £33,000 a year
+keep: ^£2,750 – £2,241
+keep: ^9% of £509 =
+keep: ^This means the amount you’d repay each month would be £45\.
+keep: ^You’ll repay 9% of your income over the lowest threshold
+keep: ^You’ll repay 6% of your income over the Postgraduate Loan threshold
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/repaying-your-student-loan/what-you-pay
+sha256: 67e1c4373843f3795b11553c507ccb6f89f852292bc7f9adedc9c9855500ecaa
+bytes: 111392
+---
+How much you repay depends on your income - the amount you earn (including things like bonuses and overtime) before tax and other deductions.
+Plan type | Yearly income threshold | Monthly income threshold | Weekly income threshold |
+Plan 1 | £26,900 | £2,241 | £517 |
+Plan 2 | £29,385 | £2,448 | £565 |
+Plan 4 | £33,795 | £2,816 | £649 |
+Plan 5 | £25,000 | £2,083 | £480 |
+Postgraduate Loan | £21,000 | £1,750 | £403 |
+9% of your income over the threshold if you’re on Plan 1, 2, 4 or 5
+6% of your income over the threshold if you’re on a Postgraduate Loan plan
+You’re on Plan 1 and have an income of £33,000 a year, meaning you get paid £2,750 each month.
+£2,750 – £2,241 (your income minus the Plan 1 threshold) = £509
+9% of £509 = £45.81
+This means the amount you’d repay each month would be £45.
+You’ll repay 9% of your income over the lowest threshold out of the plan types you have.
+You’ll repay 6% of your income over the Postgraduate Loan threshold (£21,000 a year) and 9% of your income over the lowest threshold for any other plan types you have.

@@ -1,0 +1,16 @@
+# HM Revenue & Customs (GOV.UK): "Personal Allowances: adjusted net income".
+url: https://www.gov.uk/guidance/adjusted-net-income
+method: page
+keep: ^Adjusted net income is total taxable income before any Personal Allowances
+keep: ^income-related reduction to the Personal Allowance
+keep: ^If you made a contribution to a private pension scheme where your pension provider has already given you tax relief at basic rate
+keep: ^So, for every £1 of pension contribution you made, take £1\.25
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/guidance/adjusted-net-income
+sha256: cd1e5df11d400a45e4ed265123fb19134eb1c8b1545ce0f44a9d877fa82c25ad
+bytes: 83435
+---
+Adjusted net income is total taxable income before any Personal Allowances and less certain tax reliefs, for example:
+income-related reduction to the Personal Allowance — where you have an adjusted net income over £100,000 (regardless of your date of birth)
+If you made a contribution to a private pension scheme where your pension provider has already given you tax relief at basic rate, take off the ‘grossed-up’ amount — what you paid plus the basic rate of tax.
+So, for every £1 of pension contribution you made, take £1.25 from your ‘net income’.

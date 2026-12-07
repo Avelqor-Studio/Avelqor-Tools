@@ -1,0 +1,23 @@
+# GOV.UK: "Income Tax rates and Personal Allowances".
+url: https://www.gov.uk/income-tax-rates
+method: page
+keep: ^The current tax year is from
+keep: ^The standard Personal Allowance is
+keep: ^Your personal allowance goes down by
+keep: ^Band \| Taxable income \| Tax rate
+keep: ^(Personal Allowance|Basic rate|Higher rate|Additional rate) \|
+keep: ^Income tax bands are different if you live in Scotland
+retrieved: 2026-12-07
+final-url: https://www.gov.uk/income-tax-rates
+sha256: fa8073aec7109277e921b3469be18f66669238aa2848bc5172f924c8e4376769
+bytes: 87985
+---
+The current tax year is from 6 April 2026 to 5 April 2027.
+The standard Personal Allowance is £12,570, which is the amount of income you do not have to pay tax on.
+Your personal allowance goes down by £1 for every £2 that your adjusted net income is above £100,000. This means your allowance is zero if your income is £125,140 or above.
+Income tax bands are different if you live in Scotland.
+Band | Taxable income | Tax rate |
+Personal Allowance | Up to £12,570 | 0% |
+Basic rate | £12,571 to £50,270 | 20% |
+Higher rate | £50,271 to £125,140 | 40% |
+Additional rate | over £125,140 | 45% |
