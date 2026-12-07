@@ -5,7 +5,7 @@ import type { ToolExample } from "../types";
 
 // The ROI page's worked example: the page shows the figures of the frontmatter
 // `example`, so no number in the copy is typed by hand. Amounts are written in the
-// example's own `currency` input, which each locale's page sets (EUR in English, SAR in Arabic)
+// example's own `currency` input, which each locale's page sets (USD in English, SAR in Arabic)
 // and which must be one of the calculator's currencies. `result.*` is the example's
 // ROI; `result.other.*` a second investment of the same amount returning `otherReturned` over
 // `otherYears` (the FAQ on comparing investments); `result.loss.*` the example's investment

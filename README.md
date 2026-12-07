@@ -113,6 +113,6 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## License
 
-Copyright (c) 2026 Suliaman Ibrahim. All rights reserved. This repository is published for
+Copyright (c) 2026 Suliaman İbrahim. All rights reserved. This repository is published for
 reference only; see [LICENSE](LICENSE). Third-party packages and fonts keep their own licenses,
 listed on the site's `/licenses/` page.

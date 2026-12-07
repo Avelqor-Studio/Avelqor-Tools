@@ -78,6 +78,16 @@ test("shows the ROI page: sections, computed figures, sources, notice", async ({
   expect(problems).toEqual([]);
 });
 
+test("opens in USD in its server HTML, the worked example's currency", async ({ request }) => {
+  const html = await (await request.get(PAGE)).text();
+  expect(html).toMatch(/<option value="USD" selected[^>]*>/);
+  expect(html).not.toMatch(/<option value="(?!USD")[A-Z]{3}" selected/);
+  expect(html).toContain('data-result="gain">$3,500.00<');
+  const example = html.match(/data-section="worked-example"(.*?)<\/section>/s)?.[1] ?? "";
+  expect(example).toContain("$3,500.00");
+  expect(html).not.toContain("€");
+});
+
 test("shows a loss, hides the annualized ROI under 12 months and rejects 0 invested", async ({
   page,
 }) => {

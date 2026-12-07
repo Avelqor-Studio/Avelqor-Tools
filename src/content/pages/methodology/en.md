@@ -1,5 +1,5 @@
 ---
-title: "Methodology"
+title: "Methodology: How Avelqor Tools Calculates Results"
 description: "How Avelqor Tools checks its calculators, file tools and QR codes: tested formulas, examples computed from the tool's code, dated sources and browser tests."
 h1: "Methodology"
 summary: "Every tool's logic has automated tests, checked against independent references where they exist. Worked examples are computed by the tool's own code when the page is built. Finance pages state their method and assumptions and link dated sources. A change goes live only after it passes these tests."
