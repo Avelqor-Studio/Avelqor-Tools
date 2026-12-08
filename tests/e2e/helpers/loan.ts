@@ -121,7 +121,7 @@ export async function expectTrustworthyPage(
     .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
   expect(hrefs.length).toBeGreaterThanOrEqual(3);
   for (const href of hrefs) expect(href).toMatch(/^https:\/\//);
-  await expect(page.getByRole("note")).toContainText("not financial advice");
+  await expect(page.getByRole("note")).toContainText(/not financial (?:or tax )?advice/);
   await expect(page.locator("main")).not.toContainText("{{");
 
   await expectNoAxeViolations(page);

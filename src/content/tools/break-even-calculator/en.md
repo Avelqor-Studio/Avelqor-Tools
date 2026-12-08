@@ -80,7 +80,7 @@ With fixed costs *F*, a target profit *T* (0 for the break-even point), a sellin
 
 - The calculation assumes one product, or one average unit, at one price and one variable cost per unit. Discounts and a mix of products with different contributions are not modeled.
 - Fixed costs are treated as fixed for the period you enter. Over a longer period or a much larger volume they can change, for example with new staff or premises.
-- Enter prices and costs without VAT or other sales tax, and use the same period for the fixed costs and the target profit. Taxes on profit are not included.
+- Enter prices and costs without VAT or other sales tax (the [VAT calculator](/vat-calculator/) takes VAT out of a price), and use the same period for the fixed costs and the target profit. Taxes on profit are not included.
 - Amounts go up to 1,000,000,000. The currency list changes only how amounts are written and the smallest unit they round to. It does not convert money.
 - Results are estimates for planning. They are not financial advice.
 
