@@ -292,6 +292,18 @@
       border-color: var(--ink);
     }
 
+    /* A time control's focus can sit on a part inside it (an hour or minute segment, the clock
+       button), where Chromium matches neither :focus-visible nor :focus on the input: it gets the
+       same ring whenever focus is within it. */
+    input[type="time"].control:focus-within {
+      outline: var(--focus-ring-width) solid var(--focus);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    input[type="time"].control:focus-within:not([aria-invalid="true"]) {
+      border-color: var(--ink);
+    }
+
     /* Error: a 2px danger edge without layout shift; the icon and message carry the meaning too. */
     .control[aria-invalid="true"] {
       border-color: var(--danger);
