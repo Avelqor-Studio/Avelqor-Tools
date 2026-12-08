@@ -22,6 +22,8 @@ const meta = (
   }
 ).icons;
 const themes = parseTokens(readFileSync("src/styles/tokens.css", "utf8"));
+// A category tile's file and class, by category id: the school hub uses the supplied education tile.
+const tileName = (id: string) => (id === "school" ? "education" : id);
 
 describe("Avelqor tool and category tiles", () => {
   it.each(files)("%s meets RULES.md", (file) => {
@@ -45,7 +47,7 @@ describe("Avelqor tool and category tiles", () => {
   });
 
   it("keys every file once: tool tiles by tool, category tiles by live category id", () => {
-    const keyed = [...Object.keys(TOOL_TILES), ...Object.keys(CATEGORY_TILES)].map(
+    const keyed = [...Object.keys(TOOL_TILES), ...Object.keys(CATEGORY_TILES).map(tileName)].map(
       (k) => `${k}.svg`,
     );
     expect(keyed.toSorted()).toEqual(files.toSorted());
@@ -57,7 +59,7 @@ describe("Avelqor tool and category tiles", () => {
     expect(registry.getTool("compound-interest")?.tile).toBe("compound-interest");
     expect(registry.getTool("exif-remover")?.tile).toBe("exif-remove");
     expect(registry.getTool("heic-to-jpg")?.tile).toBe("image-convert");
-    expect(CATEGORY_IDS.filter((id) => !CATEGORY_TILES[id])).toEqual(["developer", "text"]);
+    expect(CATEGORY_IDS.filter((id) => !CATEGORY_TILES[id])).toEqual(["developer", "pdf"]);
   });
 
   it("renders a tile decorative, at the asked size, never mirrored", () => {
@@ -69,8 +71,10 @@ describe("Avelqor tool and category tiles", () => {
     expect(plate).toContain('class="ti ti-image"');
     expect(plate).not.toContain("icon-mirror");
     // Without a tile, the glyph on its category plate (the fallback).
-    const fallback = render(ToolIconPlate, { props: { category: "text", icon: "wrench" } }).body;
-    expect(fallback).toContain('data-category="text"');
+    const fallback = render(ToolIconPlate, {
+      props: { category: "developer", icon: "wrench" },
+    }).body;
+    expect(fallback).toContain('data-category="developer"');
     expect(fallback).not.toContain('class="ti ');
   });
 
@@ -78,7 +82,7 @@ describe("Avelqor tool and category tiles", () => {
     expect(render(CategoryTile, { props: { category: "qr", size: 24 } }).body).toContain(
       'class="ti ti-qr"',
     );
-    expect(render(CategoryTile, { props: { category: "text", size: 24 } }).body).not.toContain(
+    expect(render(CategoryTile, { props: { category: "developer", size: 24 } }).body).not.toContain(
       "<svg",
     );
   });
@@ -95,7 +99,7 @@ describe("Avelqor tool and category tiles", () => {
   it("colors each tile class from its category token only", () => {
     const css = readFileSync("src/styles/tool-icons.css", "utf8");
     for (const id of Object.keys(CATEGORY_TILES))
-      expect(css).toContain(`.ti-${id} {\n    --ti-strong: var(--cat-${id}-icon);`);
+      expect(css).toContain(`.ti-${tileName(id)} {\n    --ti-strong: var(--cat-${id}-icon);`);
   });
 
   it("keeps every file byte for byte as supplied (SHA256SUMS)", () => {
@@ -111,9 +115,8 @@ describe("Avelqor tool and category tiles", () => {
   });
 });
 
-// Hub tiles prepared for pdf, time and school (the supplied education tile): the
-// supplied tile as is, the others drawn to the same rules, not wired until each hub
-// publishes (with its ids, tokens and CSS). `business` was wired with its first tools.
+// The pdf hub's tile, drawn to the same rules and not wired until the hub has its first tool.
+// `business`, `time` and the school hub's supplied education tile were wired with their hubs.
 // No text sits on a plate
 // (RULES.md), so contrast is the icon color against its plate, the page and the cards, and the glyph
 // against the front plate.
@@ -126,11 +129,11 @@ describe("prepared hub tiles", () => {
   >;
 
   it("holds one tile for each hub that is not published yet", () => {
-    expect(prepared.toSorted()).toEqual(["education.svg", "pdf.svg", "time.svg"]);
+    expect(prepared.toSorted()).toEqual(["pdf.svg"]);
   });
 
   it("uses the supplied education tile byte for byte (the school hub)", () => {
-    const bytes = readFileSync(`${PREPARED}/education.svg`);
+    const bytes = readFileSync(`${DIR}/education.svg`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(
       "8dd77a4b5a4f79d3ddd3f0740a82ca2d40a6d1b65a124884778af66033b39927",
     );

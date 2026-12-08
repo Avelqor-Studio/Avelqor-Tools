@@ -247,7 +247,8 @@ describe("content folders", () => {
       { where: "src/content/tools/ghost", message: 'no tool "ghost" in the registry' },
       {
         where: "src/content/categories/cooking",
-        message: '"cooking" is not a category id (finance, business, image, qr, developer, text)',
+        message:
+          '"cooking" is not a category id (finance, business, image, qr, developer, text, pdf, time, school)',
       },
     ]);
   });

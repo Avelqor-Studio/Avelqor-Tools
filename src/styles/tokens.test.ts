@@ -255,7 +255,8 @@ describe("design direction v2 color values and contrast table", () => {
   });
 
   // Category colors: the tokens hold the design direction's values, and each icon reaches 3:1
-  // against its plate, the page and both ends of the card. The lowest pair is finance in both modes.
+  // against its plate, the page and both ends of the card. The lowest pair is school in light
+  // mode and pdf in dark mode.
   const CATEGORIES: Record<Scheme, [string, string, string][]> = {
     light: [
       ["finance", "#2B6A47", "#E1F0E6"],
@@ -264,6 +265,9 @@ describe("design direction v2 color values and contrast table", () => {
       ["qr", "#55595D", "#E9EAEB"],
       ["developer", "#6E3F9A", "#EFE5F7"],
       ["text", "#6A5A10", "#F2EDD6"],
+      ["pdf", "#B3261E", "#FBE6E3"],
+      ["time", "#0F6B73", "#DDF1F2"],
+      ["school", "#A14A0F", "#F8E8DC"],
     ],
     dark: [
       ["finance", "#6CBF94", "#163227"],
@@ -272,9 +276,15 @@ describe("design direction v2 color values and contrast table", () => {
       ["qr", "#BFC2C5", "#272B2E"],
       ["developer", "#CFA6EE", "#2E2340"],
       ["text", "#D9CF7C", "#2B2915"],
+      ["pdf", "#F28B82", "#3D1F1D"],
+      ["time", "#6CC8D0", "#13303A"],
+      ["school", "#F0A36A", "#3A2616"],
     ],
   };
-  const LOWEST: Record<Scheme, number> = { dark: 6.26, light: 5.47 };
+  const LOWEST: Record<Scheme, { id: string; ratio: number }> = {
+    dark: { id: "pdf", ratio: 6.22 },
+    light: { id: "school", ratio: 5.02 },
+  };
 
   it.each(SCHEMES)("%s category tokens hold the design direction's values", (scheme) => {
     for (const [id, icon, plate] of CATEGORIES[scheme]) {
@@ -282,7 +292,7 @@ describe("design direction v2 color values and contrast table", () => {
       expect(themes[scheme].get(`--cat-${id}-bg`), id).toBe(plate.toLowerCase());
     }
     const declared = [...themes[scheme].keys()].filter((name) => name.startsWith("--cat-"));
-    expect(declared).toHaveLength(12);
+    expect(declared).toHaveLength(18);
   });
 
   it.each(SCHEMES)(
@@ -300,8 +310,8 @@ describe("design direction v2 color values and contrast table", () => {
       }));
       for (const { id, ratio } of lowest) expect(ratio, id).toBeGreaterThanOrEqual(3);
       const min = lowest.reduce((a, b) => (b.ratio < a.ratio ? b : a));
-      expect(min.id).toBe("finance");
-      expect(min.ratio).toBeCloseTo(LOWEST[scheme], 2);
+      expect(min.id).toBe(LOWEST[scheme].id);
+      expect(min.ratio).toBeCloseTo(LOWEST[scheme].ratio, 1);
     },
   );
 

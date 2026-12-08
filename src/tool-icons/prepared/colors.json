@@ -1,13 +1,15 @@
 {
-  "note": "Hub colors prepared for pdf, time and the school hub. `education` is the school hub: its tile is the supplied education.svg, class ti-education, and its icon colors are the strong colors of the archive's icons.json. Not tokens yet: they join src/styles/tokens.css with the hub ids. business already has its tokens.",
+  "note": "Hub colors prepared for pdf. Not tokens yet: they join src/styles/tokens.css when the pdf hub gets its first tool. time and school (the supplied education tile) are in tokens.css.",
   "light": {
-    "pdf": { "icon": "#B3261E", "bg": "#FBE6E3" },
-    "time": { "icon": "#0F6B73", "bg": "#DDF1F2" },
-    "education": { "icon": "#A14A0F", "bg": "#F8E8DC" }
+    "pdf": {
+      "icon": "#B3261E",
+      "bg": "#FBE6E3"
+    }
   },
   "dark": {
-    "pdf": { "icon": "#F28B82", "bg": "#3D1F1D" },
-    "time": { "icon": "#6CC8D0", "bg": "#13303A" },
-    "education": { "icon": "#F0A36A", "bg": "#3A2616" }
+    "pdf": {
+      "icon": "#F28B82",
+      "bg": "#3D1F1D"
+    }
   }
 }

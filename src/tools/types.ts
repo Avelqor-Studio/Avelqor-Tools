@@ -5,7 +5,17 @@ import type { ToolTileName } from "../tool-icons";
 import type { ToolIconName } from "./icons";
 
 // The site's hubs. A hub is published only once it has a live tool.
-export const CATEGORY_IDS = ["finance", "business", "image", "qr", "developer", "text"] as const;
+export const CATEGORY_IDS = [
+  "finance",
+  "business",
+  "image",
+  "qr",
+  "developer",
+  "text",
+  "pdf",
+  "time",
+  "school",
+] as const;
 
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
