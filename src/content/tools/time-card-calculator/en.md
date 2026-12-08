@@ -86,6 +86,8 @@ Under the US Fair Labor Standards Act, covered nonexempt employees must get over
 
 Some states set their own rules. California, for example, requires overtime pay for work over eight hours in one workday as well as over 40 hours in one workweek. Other countries have their own laws, and a contract can pay more than the law requires. Set the threshold and the overtime rate to the rule that applies to you.
 
+If you know your hours and are paid a salary or a bonus as well, the [overtime calculator](/overtime-calculator/) works out the regular rate those payments raise and the overtime pay on it.
+
 ## Rounding clock times
 
 US federal rules accept an employer rounding start and stop times to the nearest 5 minutes, or to the nearest tenth or quarter of an hour, as long as the rounding averages out so that employees are paid for all the time they actually work. With rounding to the nearest quarter hour, {{example.earlyStart}} to {{example.lateEnd}} counts as {{result.rounded.day}} instead of {{result.exact.day}}.

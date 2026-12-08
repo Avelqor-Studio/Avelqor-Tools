@@ -22,6 +22,7 @@
         "http://127.0.0.1:8789/break-even-calculator/",
         "http://127.0.0.1:8789/vat-calculator/",
         "http://127.0.0.1:8789/time-card-calculator/",
+        "http://127.0.0.1:8789/overtime-calculator/",
         "http://127.0.0.1:8789/exif-remover/",
         "http://127.0.0.1:8789/resize-image/",
         "http://127.0.0.1:8789/image-converter/",

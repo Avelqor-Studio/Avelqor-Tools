@@ -1,4 +1,4 @@
-import { ArrowRightLeft, Clock, FileImage, Scaling, Wrench } from "lucide";
+import { ArrowRightLeft, Clock, FileImage, Scaling, Timer, Wrench } from "lucide";
 import type { AnyIcon } from "../components/core/icon";
 import { calculator, exifRemove, qr } from "../icons";
 
@@ -23,6 +23,8 @@ export const TOOL_ICONS = {
   "arrow-right-left": ArrowRightLeft,
   // The time card calculator.
   clock: Clock,
+  // The overtime calculator.
+  timer: Timer,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;

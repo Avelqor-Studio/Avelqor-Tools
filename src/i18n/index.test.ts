@@ -43,6 +43,7 @@ import arServer from "./ui.server.ar.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
+import overtime from "./ui.overtime.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
 
@@ -63,6 +64,7 @@ const ALL_KEYS = [
   ...Object.keys(takeHome),
   ...Object.keys(takeHomeAu),
   ...Object.keys(timeCard),
+  ...Object.keys(overtime),
 ];
 
 /**
@@ -428,6 +430,30 @@ describe("time card calculator strings", () => {
     expect(current.t("tc.result.total")).toBe(timeCard["tc.result.total"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("tc.result.total");
+  });
+});
+
+describe("overtime calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+    };
+    expect(Object.keys(overtime).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./overtime");
+    expect(current.t("ot.result.total")).toBe(overtime["ot.result.total"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("ot.result.total");
   });
 });
 
