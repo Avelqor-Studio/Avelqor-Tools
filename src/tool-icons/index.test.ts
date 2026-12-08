@@ -46,7 +46,7 @@ describe("Avelqor tool and category tiles", () => {
     expect(entry?.mirrorInRtl).toBe(false);
   });
 
-  it("keys every file once: tool tiles by tool, category tiles by live category id", () => {
+  it("keys every file once: tool tiles by tool, category tiles by category id", () => {
     const keyed = [...Object.keys(TOOL_TILES), ...Object.keys(CATEGORY_TILES).map(tileName)].map(
       (k) => `${k}.svg`,
     );

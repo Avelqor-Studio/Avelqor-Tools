@@ -2,11 +2,11 @@
 // (RULES.md, icons.json), copied byte for byte into ./svg/ after the conformance check. Colors come
 // from the `.ti` rules in src/styles/tool-icons.css and the category tokens: the
 // files hold classes, never colors. No tool or category icon mirrors in right-to-left layouts.
-// Only icons for registered tools and live categories are here; a tool adds its tile in the same
-// change as its tool.ts. Categories without a tile (developer, pdf) keep the fallback: no category
-// plate (a category color never appears without its icon). Tiles for hubs that are not planned yet
-// wait in ./prepared/. The school hub's tile is the supplied `education.svg`, kept as supplied, so its
-// class is `ti-education`.
+// Tiles for registered tools and for the hubs in use; a tool adds its tile in the same change as
+// its tool.ts. Categories without a tile (developer, pdf) keep the fallback: no category plate (a
+// category color never appears without its icon). The pdf tile waits in ./prepared/ until that hub
+// gets its first tool. The school hub's tile is the supplied `education.svg`, kept as supplied, so
+// its class is `ti-education`.
 import type { CategoryId } from "../tools/types";
 import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
 import business from "./svg/business.svg?raw";

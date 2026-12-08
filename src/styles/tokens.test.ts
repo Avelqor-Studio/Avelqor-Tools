@@ -282,7 +282,7 @@ describe("design direction v2 color values and contrast table", () => {
     ],
   };
   const LOWEST: Record<Scheme, { id: string; ratio: number }> = {
-    dark: { id: "pdf", ratio: 6.22 },
+    dark: { id: "pdf", ratio: 6.23 },
     light: { id: "school", ratio: 5.02 },
   };
 
@@ -311,7 +311,7 @@ describe("design direction v2 color values and contrast table", () => {
       for (const { id, ratio } of lowest) expect(ratio, id).toBeGreaterThanOrEqual(3);
       const min = lowest.reduce((a, b) => (b.ratio < a.ratio ? b : a));
       expect(min.id).toBe(LOWEST[scheme].id);
-      expect(min.ratio).toBeCloseTo(LOWEST[scheme].ratio, 1);
+      expect(min.ratio).toBeCloseTo(LOWEST[scheme].ratio, 2);
     },
   );
 
