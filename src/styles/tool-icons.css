@@ -56,6 +56,19 @@
     --ti-strong: var(--cat-qr-icon);
   }
 
+  .ti-text {
+    --ti-strong: var(--cat-text-icon);
+  }
+
+  .ti-time {
+    --ti-strong: var(--cat-time-icon);
+  }
+
+  /* The school hub: the supplied education tile keeps its own class. */
+  .ti-education {
+    --ti-strong: var(--cat-school-icon);
+  }
+
   @media (forced-colors: active) {
     .ti .b,
     .ti .f {

@@ -464,7 +464,7 @@ describe("Arabic rules", () => {
     const { allowed } = arabicLists();
     expect(allowed.slice(0, 2)).toEqual(["Avelqor Tools", "Avelqor"]);
     // the Arabic style guide's list of Latin terms kept as written.
-    const kept = ["APR", "CSV", "Excel", "PMT", "PNG", "QR", "WebP", "YYYY-MM-DD"];
+    const kept = ["APR", "CSV", "Excel", "PDF", "PMT", "PNG", "QR", "WebP", "YYYY-MM-DD"];
     // Vendor and standard names, written as their owners write them in Arabic (glossary D8).
     const vendors = ["Chrome", "Edge", "Google", "Microsoft", "ISO", "SIX"];
     // The Business pages: "markup" once per page, the sources' publishers.

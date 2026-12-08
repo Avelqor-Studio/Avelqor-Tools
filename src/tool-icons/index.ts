@@ -2,15 +2,16 @@
 // (RULES.md, icons.json), copied byte for byte into ./svg/ after the conformance check. Colors come
 // from the `.ti` rules in src/styles/tool-icons.css and the category tokens: the
 // files hold classes, never colors. No tool or category icon mirrors in right-to-left layouts.
-// Only icons for registered tools and live categories are here; a tool adds its tile in the same
-// change as its tool.ts. Categories without a supplied tile (developer, text) keep the fallback:
-// no category plate (a category color never appears without its icon). Tiles for hubs that have
-// not published yet wait in ./prepared/ and are wired with the hub: `business` was
-// wired with its first tools.
+// Tiles for registered tools and for the hubs in use; a tool adds its tile in the same change as
+// its tool.ts. Categories without a tile (developer, pdf) keep the fallback: no category plate (a
+// category color never appears without its icon). The pdf tile waits in ./prepared/ until that hub
+// gets its first tool. The school hub's tile is the supplied `education.svg`, kept as supplied, so
+// its class is `ti-education`.
 import type { CategoryId } from "../tools/types";
 import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
 import business from "./svg/business.svg?raw";
 import compoundInterest from "./svg/compound-interest.svg?raw";
+import education from "./svg/education.svg?raw";
 import exifRemove from "./svg/exif-remove.svg?raw";
 import finance from "./svg/finance.svg?raw";
 import image from "./svg/image.svg?raw";
@@ -28,6 +29,8 @@ import qrWifi from "./svg/qr-wifi.svg?raw";
 import retirementCalculator from "./svg/retirement-calculator.svg?raw";
 import roiCalculator from "./svg/roi-calculator.svg?raw";
 import savingsGoalCalculator from "./svg/savings-goal-calculator.svg?raw";
+import text from "./svg/text.svg?raw";
+import time from "./svg/time.svg?raw";
 import vatCalculator from "./svg/vat-calculator.svg?raw";
 
 /** Tool tiles by key; `ToolMeta.tile` names one. */
@@ -59,6 +62,9 @@ export const CATEGORY_TILES: Readonly<Partial<Record<CategoryId, string>>> = {
   business,
   image,
   qr,
+  text,
+  time,
+  school: education,
 };
 
 /**

@@ -27,6 +27,9 @@ const APPLICATION_CATEGORY: Readonly<Record<CategoryId, string>> = {
   qr: "UtilitiesApplication",
   developer: "DeveloperApplication",
   text: "UtilitiesApplication",
+  pdf: "UtilitiesApplication",
+  time: "UtilitiesApplication",
+  school: "EducationalApplication",
 };
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);

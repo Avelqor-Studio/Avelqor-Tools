@@ -69,6 +69,12 @@
     --cat-developer-bg: #efe5f7;
     --cat-text-icon: #6a5a10;
     --cat-text-bg: #f2edd6;
+    --cat-pdf-icon: #b3261e;
+    --cat-pdf-bg: #fbe6e3;
+    --cat-time-icon: #0f6b73;
+    --cat-time-bg: #ddf1f2;
+    --cat-school-icon: #a14a0f;
+    --cat-school-bg: #f8e8dc;
 
     /* Focus ring (at least 2px, at least 3:1 against the background it sits on) */
     --focus-ring-width: 2px;
@@ -202,6 +208,12 @@
       --cat-developer-bg: #2e2340;
       --cat-text-icon: #d9cf7c;
       --cat-text-bg: #2b2915;
+      --cat-pdf-icon: #f28b82;
+      --cat-pdf-bg: #3d1f1d;
+      --cat-time-icon: #6cc8d0;
+      --cat-time-bg: #13303a;
+      --cat-school-icon: #f0a36a;
+      --cat-school-bg: #3a2616;
     }
   }
 
@@ -233,6 +245,12 @@
     --cat-developer-bg: #2e2340;
     --cat-text-icon: #d9cf7c;
     --cat-text-bg: #2b2915;
+    --cat-pdf-icon: #f28b82;
+    --cat-pdf-bg: #3d1f1d;
+    --cat-time-icon: #6cc8d0;
+    --cat-time-bg: #13303a;
+    --cat-school-icon: #f0a36a;
+    --cat-school-bg: #3a2616;
   }
 
   @media (prefers-reduced-motion: reduce) {

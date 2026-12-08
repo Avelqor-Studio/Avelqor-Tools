@@ -267,8 +267,8 @@ export const PAIRS: Pair[] = [
   // Chart bars sit on the results card.
   ...cross(["--chart-neutral", "--chart-result"], CARDS, UI),
   // Category icons on their plate, the page and the card.
-  ...["finance", "business", "image", "qr", "developer", "text"].flatMap((id) =>
-    cross([`--cat-${id}-icon`], [`--cat-${id}-bg`, "--paper", ...CARDS], UI),
+  ...["finance", "business", "image", "qr", "developer", "text", "pdf", "time", "school"].flatMap(
+    (id) => cross([`--cat-${id}-icon`], [`--cat-${id}-bg`, "--paper", ...CARDS], UI),
   ),
 ];
 
