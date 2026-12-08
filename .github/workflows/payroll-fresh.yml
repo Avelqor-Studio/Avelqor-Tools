@@ -1,0 +1,38 @@
+name: payroll-fresh
+
+# Once a day, fail when a payroll rules file (src/data/payroll/*.json) is for a tax year that has
+# ended (`pnpm check:payroll-fresh`): a take-home pay page would still show that year's figures.
+# Runs on main only and never on a PR, so an ended tax year doesn't block unrelated work; on PRs
+# the same test only warns. The fix is the new tax year's rules (`pnpm data:payroll`, then the
+# rules file).
+
+on:
+  schedule:
+    - cron: "29 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  payroll-fresh:
+    if: github.ref == 'refs/heads/main'
+    # ubuntu-24.04, not ubuntu-latest: the latter is Ubuntu 26.04, untested with Playwright 1.64.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: Payroll rules tax year
+        env:
+          PAYROLL_FRESHNESS: hard
+        run: pnpm check:payroll-fresh

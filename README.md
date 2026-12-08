@@ -58,6 +58,7 @@ pnpm dev          # http://localhost:4321/
 | `pnpm check:launch` | Launch-only checks: related tools per live tool, and that every source link on `/licenses/` answers. |
 | `pnpm check:headers` | After a deploy: checks the security headers of the production and preview hosts. |
 | `pnpm check:cpi-fresh` | Fails when the CPI dataset is stale (run daily on `main`). |
+| `pnpm check:payroll-fresh` | Fails when a payroll rules file is for a tax year that has ended (run daily on `main`). |
 | `pnpm data:cpi` | Refreshes the CPI dataset (`src/data/cpi/`) from BLS, Eurostat and ONS. |
 | `pnpm data:tax-rates` | Re-reads every VAT, GST and sales tax source into `src/data/tax-rates/evidence/`. |
 | `pnpm new-tool` | Scaffolds a new tool (`pnpm new-tool <id> --category <hub>`). |
@@ -96,8 +97,8 @@ runners:
 - `e2e`: builds `dist/` once, then runs each Playwright project, the JS budget and Lighthouse CI
   (in three shards) in parallel on that build. The `e2e` job is the gate over all of them.
 
-`cpi-fresh` runs daily on `main`; `indexnow` submits changed URLs after a deploy once the
-repository variable `SITE_LIVE` is `true`.
+`cpi-fresh` and `payroll-fresh` run daily on `main`; `indexnow` submits changed URLs after a
+deploy once the repository variable `SITE_LIVE` is `true`.
 
 ## Deployment
 
