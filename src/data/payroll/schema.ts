@@ -331,6 +331,15 @@ export const validateUkPayrollRules = (data: unknown): string[] =>
 export const checkedAgeDays = (checked: string, today: string): number =>
   Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${checked}T00:00:00Z`)) / 86_400_000);
 
+/**
+ * A line when `today` ("YYYY-MM-DD") is after the last day of the rules' tax year, else null: the
+ * page would still show a tax year that has ended. ISO dates compare correctly as strings.
+ */
+export const endedTaxYear = (data: PayrollRulesBase, today: string): string | null =>
+  today > data.taxYear.to
+    ? `${data.country}: tax year ${data.taxYear.label} ended ${data.taxYear.to}: update the rules for the new tax year (pnpm data:payroll)`
+    : null;
+
 /** One line per source last checked more than PAYROLL_MAX_AGE_DAYS before `today`. */
 export function staleSources(data: PayrollRulesBase, today: string): string[] {
   const oldest = new Map<string, string>();
