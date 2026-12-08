@@ -1,0 +1,19 @@
+# Australian Taxation Office: "Fortnightly tax table".
+url: https://www.ato.gov.au/tax-rates-and-codes/tax-table-fortnightly
+method: page
+keep: ^Published
+keep: ^This tax table applies to payments made from
+keep: ^A payee has fortnightly earnings of
+keep: ^claiming the tax-free threshold, use column 2 to find
+keep: ^A financial year sometimes has 27 pays instead of 26 pays
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/tax-table-fortnightly
+sha256: 10bd4a35141d7a3763f55a68cf31e9ca12fbbe45cca6a4514612895f3a27d8c4
+bytes: 737578
+---
+Published 17 June 2026
+This tax table applies to payments made from 1 July 2026.
+A payee has fortnightly earnings of $989.80.
+claiming the tax-free threshold, use column 2 to find the correct amount to withhold ($40).
+A financial year sometimes has 27 pays instead of 26 pays. As this tax table is based on 26 pays, the extra pay may result in insufficient amounts being withheld for an individual's end of year tax assessment. You should let your payees know when there are 27 pays.
+A payee has fortnightly earnings of $987 and, if using column 2, the amount to be withheld is $40.

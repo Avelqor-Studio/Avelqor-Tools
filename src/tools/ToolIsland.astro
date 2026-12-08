@@ -38,6 +38,8 @@ import RetirementCalculator from "./retirement-calculator/RetirementCalculator.s
 import RoiCalculator from "./roi-calculator/RoiCalculator.svelte";
 import SavingsGoalCalculator from "./savings-goal-calculator/SavingsGoalCalculator.svelte";
 import SvgToPng from "./svg-to-png/SvgToPng.svelte";
+import { islandData as takeHomeAuIslandData } from "./take-home-pay-au/island-data";
+import TakeHomePayAu from "./take-home-pay-au/TakeHomePayAu.svelte";
 import { islandData as takeHomeIslandData } from "./take-home-pay-uk/island-data";
 import TakeHomePayUk from "./take-home-pay-uk/TakeHomePayUk.svelte";
 import TiffToJpg from "./tiff-to-jpg/TiffToJpg.svelte";
@@ -111,6 +113,9 @@ const inflationData =
   Astro.props.tool.id === "inflation-calculator" ? islandData(await loadCpiDataset()) : undefined;
 // The UK take-home pay calculator's tax year, sources and default result, read from its rules.
 const takeHomeData = Astro.props.tool.id === "take-home-pay-uk" ? takeHomeIslandData() : undefined;
+// The Australian one's income year, sources, note figures and default result, read the same way.
+const takeHomeAuData =
+  Astro.props.tool.id === "take-home-pay-au" ? takeHomeAuIslandData() : undefined;
 // The VAT calculator's default-country rows and their source, read the same way.
 const vatData =
   Astro.props.tool.id === "vat-calculator" ? vatIslandData(await loadTaxRates()) : undefined;
@@ -141,6 +146,9 @@ const vatData =
 )}
 {Astro.props.tool.id === "take-home-pay-uk" && takeHomeData && (
   <TakeHomePayUk client:warm data={takeHomeData} />
+)}
+{Astro.props.tool.id === "take-home-pay-au" && takeHomeAuData && (
+  <TakeHomePayAu client:warm data={takeHomeAuData} />
 )}
 {Astro.props.tool.id === "vat-calculator" && vatData && (
   <VatCalculator client:warm data={vatData} />

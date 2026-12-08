@@ -1,0 +1,18 @@
+# Australian Taxation Office: "What payments are qualifying earnings".
+url: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings
+method: page
+keep: ^Last updated
+keep: ^This information is only for employee earnings paid from 1 July 2026
+keep: ^The minimum super guarantee for your employees
+keep: ^Ordinary time earnings i\.e\. payments for ordinary hours
+keep: ^Salary sacrifice amounts that would qualify as qualifying earnings
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings
+sha256: 31c2ea1b00870de99ab3edba36bec950647d6859b4014a1acbb57ad2ab3343ae
+bytes: 976775
+---
+Last updated 2 September 2026
+This information is only for employee earnings paid from 1 July 2026.
+The minimum super guarantee for your employees (including eligible contractors) is 12% of their qualifying earnings for the pay period.
+Ordinary time earnings i.e. payments for ordinary hours of work, including certain types of paid leave, allowances, bonuses and lump sum payments. There are no changes to what payments are considered ordinary time earnings under Payday Super.
+Salary sacrifice amounts that would qualify as qualifying earnings had they not been sacrificed to superannuation. This is effectively the same as the rule that applied prior to Payday Super.

@@ -1,0 +1,16 @@
+# Australian Taxation Office: "Concessional contributions cap".
+url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+method: page
+keep: ^Last updated
+keep: ^Recent legislative changes mean certain employer contributions
+keep: ^From 1 July 2026, the concessional contributions cap is
+keep: ^If you have unused cap amounts from previous years
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+sha256: e45399eac9539f7b403c056b6582e21dd7f902ec980b83601f874bd7bbd7756c
+bytes: 664745
+---
+Last updated 7 December 2026
+Recent legislative changes mean certain employer contributions won’t be counted when working out if you exceed your concessional contributions cap for the 2026–27 year.
+From 1 July 2026, the concessional contributions cap is $32,500.
+If you have unused cap amounts from previous years, you may be able to carry them forward to increase your contribution caps in later years.

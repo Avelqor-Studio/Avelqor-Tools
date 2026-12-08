@@ -1,0 +1,14 @@
+# Australian Taxation Office: "Tax tables", the July 2026 updates.
+url: https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview
+method: page
+keep: ^Last updated
+keep: ^The tax cuts made by the Treasury Laws Amendment
+keep: ^Specifically, the Act amends the Income Tax Rates Act 1986
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview
+sha256: 6ee60edcb112d77831a9c1c404a916f80fa9942ba14f43d5d8b1be38d0f97dd3
+bytes: 590852
+---
+Last updated 17 June 2026
+The tax cuts made by the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (the Act) will apply to the 2026–27 income year resulting in updates to all 15 withholding schedules and 12 tax tables from 1 July 2026.
+Specifically, the Act amends the Income Tax Rates Act 1986, which modified income tax rates for individuals for the 2026–27 income year. The Act also amends the Medicare Levy Act 1986 and the A New Tax System (Medicare Levy Surcharge – Fringe Benefits) Act 1999 which increased Medicare levy low-income thresholds.

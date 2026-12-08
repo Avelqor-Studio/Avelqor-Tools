@@ -19,14 +19,23 @@ import margin from "./ui.margin.en.json";
 import roi from "./ui.roi.en.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
+import takeHomeAu from "./ui.takehome-au.en.json";
 import vat from "./ui.vat.en.json";
 
 /** Namespaces of the client dictionary that the server renders on tool pages: no island asks. */
 const CHROME = ["nextStep", "privacy"];
 
-const CLIENT_KEYS = [en, deferred, margin, inflation, breakEven, roi, vat, takeHome].flatMap((d) =>
-  Object.keys(d),
-);
+const CLIENT_KEYS = [
+  en,
+  deferred,
+  margin,
+  inflation,
+  breakEven,
+  roi,
+  vat,
+  takeHome,
+  takeHomeAu,
+].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 
 /** Each tool's island component, from its line in ToolIsland.astro, else its folder's components. */

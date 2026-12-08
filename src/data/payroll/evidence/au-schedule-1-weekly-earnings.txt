@@ -1,0 +1,16 @@
+# Australian Taxation Office: Schedule 1, "Working out the weekly earnings".
+url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings
+method: page
+keep: ^Published
+keep: ^(fortnightly|monthly), divide the sum|^monthly, obtain the sum
+keep: ^(fortnightly|monthly) – work out the rounded weekly withholding amount
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings
+sha256: c997c26833173f58bec159c6d9a65fdb9abc8c7b2a05a89356454c7118a2b2e7
+bytes: 533729
+---
+Published 17 June 2026
+fortnightly, divide the sum of the fortnightly earnings and the amount of any allowances subject to withholding by 2. Ignore any cents in the result and then add 99 cents.
+monthly, obtain the sum of the monthly earnings and the amount of any allowances subject to withholding (if the result is an amount ending in 33 cents, add one cent), multiply this amount by 3 and then divide by 13. Ignore any cents in the result and then add 99 cents.
+fortnightly – work out the rounded weekly withholding amount applicable to the weekly equivalent of earnings, before any adjustment for tax offsets. Multiply this amount by 2.
+monthly – work out the rounded weekly withholding amount applicable to the weekly equivalent of earnings, before any adjustment for tax offsets. Multiply this amount by 13, divide the product by 3 and round the result to the nearest dollar.

@@ -1,0 +1,18 @@
+# Australian Taxation Office: Schedule 1, "Examples of calculating the withholding amounts".
+url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/examples-of-calculating-the-withholding-amounts
+method: page
+keep: ^Published
+keep: ^Jabe.s weekly earnings are
+keep: ^Therefore, scale 2 is applied\.$
+keep: ^x = 1,333\.99$
+keep: ^= 245\.1449 or \$245\.00
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/examples-of-calculating-the-withholding-amounts
+sha256: 791e745f8fe3201b86dbba564c0939322a91dfe8e58973c040e359bd8d7d0dfc
+bytes: 543277
+---
+Published 17 June 2026
+Jabe's weekly earnings are $1,333.45. Jabe has completed a Tax file number declaration claiming the tax-free threshold. Jabe has also provided a Medicare levy variation declaration with 5 children shown at question 12.
+Therefore, scale 2 is applied.
+x = 1,333.99
+= 245.1449 or $245.00 (rounded to nearest dollar)

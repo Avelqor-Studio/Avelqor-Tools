@@ -20,7 +20,8 @@ const loose = (data: UkPayrollRules) => data as unknown as Record<string, any>;
 const EVIDENCE_DIR = new URL("./evidence/", import.meta.url);
 const evidence = new Map(
   readdirSync(EVIDENCE_DIR)
-    .filter((name) => name.endsWith(".txt"))
+    // The UK's sources only: another country's evidence is in the same folder.
+    .filter((name) => name.startsWith("gb-") && name.endsWith(".txt"))
     .map((name) => [
       name.slice(0, -4),
       parseEvidence(readFileSync(new URL(name, EVIDENCE_DIR), "utf8")),

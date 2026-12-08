@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "country": "AU",
+  "currency": "AUD",
+  "lastUpdated": "2026-12-07",
+  "taxYear": {
+    "label": "2026–27",
+    "from": "2026-07-01",
+    "to": "2027-06-30",
+    "source": "au-tax-tables",
+    "checked": "2026-12-07",
+    "excerpt": "The tax cuts made by the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (the Act) will apply to the 2026–27 income year resulting in updates to all 15 withholding schedules and 12 tax tables from 1 July 2026.",
+    "crossCheck": {
+      "source": "au-super-guarantee",
+      "excerpt": "1 July 2026 – 30 June 2027 | 12.00 | 11 |"
+    }
+  },
+  "sources": {
+    "au-resident-rates": {
+      "authority": "Australian Taxation Office",
+      "title": "Tax rates – Australian resident",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+    },
+    "au-medicare-levy": {
+      "authority": "Australian Taxation Office",
+      "title": "What is the Medicare levy?",
+      "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy"
+    },
+    "au-medicare-low-income": {
+      "authority": "Australian Taxation Office",
+      "title": "Medicare levy reduction for low-income earners",
+      "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"
+    },
+    "au-low-income-tax-offset": {
+      "authority": "Australian Taxation Office",
+      "title": "Low income tax offset",
+      "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset"
+    },
+    "au-study-loans": {
+      "authority": "Australian Taxation Office",
+      "title": "Study and training loan repayment thresholds and rates",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates"
+    },
+    "au-super-guarantee": {
+      "authority": "Australian Taxation Office",
+      "title": "Super guarantee",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+    },
+    "au-qualifying-earnings": {
+      "authority": "Australian Taxation Office",
+      "title": "What payments are qualifying earnings",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings"
+    },
+    "au-salary-sacrifice-super": {
+      "authority": "Australian Taxation Office",
+      "title": "Salary sacrificing super",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super"
+    },
+    "au-salary-sacrifice-employees": {
+      "authority": "Australian Taxation Office",
+      "title": "Salary sacrificing for employees",
+      "url": "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/salary-sacrificing-for-employees"
+    },
+    "au-contributions-caps": {
+      "authority": "Australian Taxation Office",
+      "title": "Contributions caps",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps"
+    },
+    "au-concessional-cap": {
+      "authority": "Australian Taxation Office",
+      "title": "Concessional contributions cap",
+      "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"
+    },
+    "au-tax-tables": {
+      "authority": "Australian Taxation Office",
+      "title": "Tax tables",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview"
+    },
+    "au-schedule-1-coefficients": {
+      "authority": "Australian Taxation Office",
+      "title": "Schedule 1 – Coefficients to use in formulas for withholding from weekly payments",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments"
+    },
+    "au-schedule-1-formulas": {
+      "authority": "Australian Taxation Office",
+      "title": "Schedule 1 – Using a formula",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula"
+    },
+    "au-schedule-1-weekly-earnings": {
+      "authority": "Australian Taxation Office",
+      "title": "Schedule 1 – Working out the weekly earnings",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings"
+    },
+    "au-tax-table-fortnightly": {
+      "authority": "Australian Taxation Office",
+      "title": "Fortnightly tax table",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-table-fortnightly"
+    }
+  },
+  "incomeTax": {
+    "taxFreeThreshold": {
+      "value": "18200",
+      "unit": "money",
+      "source": "au-resident-rates",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Resident tax rates 2026–27 Taxable income | Tax on this income | 0 – $18,200 | Nil |"
+    },
+    "rows": [
+      {
+        "over": {
+          "value": "18200",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$18,201 – $45,000 | 15c for each $1 over $18,200 |"
+        },
+        "rate": {
+          "value": "15",
+          "unit": "percent",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$18,201 – $45,000 | 15c for each $1 over $18,200 |"
+        }
+      },
+      {
+        "over": {
+          "value": "45000",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$45,001 – $135,000 | $4,020 plus 30c for each $1 over $45,000 |"
+        },
+        "base": {
+          "value": "4020",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$45,001 – $135,000 | $4,020 plus 30c for each $1 over $45,000 |"
+        },
+        "rate": {
+          "value": "30",
+          "unit": "percent",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$45,001 – $135,000 | $4,020 plus 30c for each $1 over $45,000 |"
+        }
+      },
+      {
+        "over": {
+          "value": "135000",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$135,001 – $190,000 | $31,020 plus 37c for each $1 over $135,000 |"
+        },
+        "base": {
+          "value": "31020",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$135,001 – $190,000 | $31,020 plus 37c for each $1 over $135,000 |"
+        },
+        "rate": {
+          "value": "37",
+          "unit": "percent",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$135,001 – $190,000 | $31,020 plus 37c for each $1 over $135,000 |"
+        }
+      },
+      {
+        "over": {
+          "value": "190000",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$190,001 and over | $51,370 plus 45c for each $1 over $190,000 |"
+        },
+        "base": {
+          "value": "51370",
+          "unit": "money",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$190,001 and over | $51,370 plus 45c for each $1 over $190,000 |"
+        },
+        "rate": {
+          "value": "45",
+          "unit": "percent",
+          "source": "au-resident-rates",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$190,001 and over | $51,370 plus 45c for each $1 over $190,000 |"
+        }
+      }
+    ]
+  },
+  "medicareLevy": {
+    "rate": {
+      "value": "2",
+      "unit": "percent",
+      "source": "au-resident-rates",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "$190,001 and over | $51,370 plus 45c for each $1 over $190,000 | The above rates do not include the Medicare levy of 2%.",
+      "crossCheck": {
+        "source": "au-medicare-levy",
+        "excerpt": "The Medicare levy is 2% of your taxable income."
+      }
+    },
+    "lowIncomeReduction": {
+      "rule": "not-applied",
+      "source": "au-medicare-low-income",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "In 2025–26, you don't have to pay the Medicare levy if your taxable income is equal to or less than the lower Medicare levy threshold."
+    },
+    "withholdingNoLevyUpTo": {
+      "value": "28011",
+      "unit": "money",
+      "source": "au-schedule-1-coefficients",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "For scale 2, no Medicare levy is payable by a person whose taxable income for the year is $28,011 ($538 per week) or less."
+    },
+    "withholdingReducedBelow": {
+      "value": "35013",
+      "unit": "money",
+      "source": "au-schedule-1-coefficients",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "If the taxable income exceeds $28,011 but is less than $35,013 ($673 per week), the levy is shaded in at the rate of 10% of the excess over $28,011 ."
+    }
+  },
+  "lowIncomeTaxOffset": {
+    "maximum": {
+      "value": "700",
+      "unit": "money",
+      "source": "au-low-income-tax-offset",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "$37,500 or less, you will get the maximum offset of $700"
+    },
+    "fullUpTo": {
+      "value": "37500",
+      "unit": "money",
+      "source": "au-low-income-tax-offset",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "$37,500 or less, you will get the maximum offset of $700"
+    },
+    "rows": [
+      {
+        "over": {
+          "value": "37500",
+          "unit": "money",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $37,501 and $45,000, you will get $700 minus 5 cents for every $1 above $37,500"
+        },
+        "base": {
+          "value": "700",
+          "unit": "money",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $37,501 and $45,000, you will get $700 minus 5 cents for every $1 above $37,500"
+        },
+        "rate": {
+          "value": "5",
+          "unit": "percent",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $37,501 and $45,000, you will get $700 minus 5 cents for every $1 above $37,500"
+        }
+      },
+      {
+        "over": {
+          "value": "45000",
+          "unit": "money",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $45,001 and $66,667, you will get $325 minus 1.5 cents for every $1 above $45,000."
+        },
+        "base": {
+          "value": "325",
+          "unit": "money",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $45,001 and $66,667, you will get $325 minus 1.5 cents for every $1 above $45,000."
+        },
+        "rate": {
+          "value": "1.5",
+          "unit": "percent",
+          "source": "au-low-income-tax-offset",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "between $45,001 and $66,667, you will get $325 minus 1.5 cents for every $1 above $45,000."
+        }
+      }
+    ],
+    "endsAt": {
+      "value": "66667",
+      "unit": "money",
+      "source": "au-low-income-tax-offset",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "You may be eligible for the low income tax offset (LITO) if you earn up to $66,667."
+    },
+    "limit": {
+      "rule": "not-below-zero",
+      "source": "au-low-income-tax-offset",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "This offset reduces the tax you need to pay and can only reduce your tax payable to $0."
+    }
+  },
+  "studyLoans": {
+    "threshold": {
+      "value": "69528",
+      "unit": "money",
+      "source": "au-study-loans",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Table 1: 2026–27 repayment thresholds and rates Repayment income | Repayment on this income | $0 – $69,528 | Nil |"
+    },
+    "rows": [
+      {
+        "over": {
+          "value": "69528",
+          "unit": "money",
+          "source": "au-study-loans",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$69,529 – $129,717 | 15c for each $1 over $69,528 |"
+        },
+        "rate": {
+          "value": "15",
+          "unit": "percent",
+          "source": "au-study-loans",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$69,529 – $129,717 | 15c for each $1 over $69,528 |"
+        }
+      },
+      {
+        "over": {
+          "value": "129717",
+          "unit": "money",
+          "source": "au-study-loans",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$129,718 – $186,050 | $9,028 plus 17c for each $1 over $129,717 |"
+        },
+        "base": {
+          "value": "9028",
+          "unit": "money",
+          "source": "au-study-loans",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$129,718 – $186,050 | $9,028 plus 17c for each $1 over $129,717 |"
+        },
+        "rate": {
+          "value": "17",
+          "unit": "percent",
+          "source": "au-study-loans",
+          "checked": "2026-12-07",
+          "from": "2026-07-01",
+          "to": "2027-06-30",
+          "excerpt": "$129,718 – $186,050 | $9,028 plus 17c for each $1 over $129,717 |"
+        }
+      }
+    ],
+    "top": {
+      "from": {
+        "value": "186051",
+        "unit": "money",
+        "source": "au-study-loans",
+        "checked": "2026-12-07",
+        "from": "2026-07-01",
+        "to": "2027-06-30",
+        "excerpt": "$186,051 and over | 10% of your total repayment income |"
+      },
+      "rate": {
+        "value": "10",
+        "unit": "percent",
+        "source": "au-study-loans",
+        "checked": "2026-12-07",
+        "from": "2026-07-01",
+        "to": "2027-06-30",
+        "excerpt": "$186,051 and over | 10% of your total repayment income |"
+      }
+    },
+    "repaymentIncome": {
+      "rule": "taxable-income-plus-reportable-super",
+      "source": "au-study-loans",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Your repayment income amount is calculated by adding up all of the following amounts: taxable income (excluding any assessable First Home Super Saver (FHSS) released amounts) reportable fringe benefits (regardless of the exempt status of your employer) total net investment loss (including net rental losses) reportable super contributions exempt foreign employment income amounts."
+    }
+  },
+  "superGuarantee": {
+    "rate": {
+      "value": "12",
+      "unit": "percent",
+      "source": "au-super-guarantee",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Period | General super guarantee (%) | Super guarantee (%) for Norfolk Island (transitional rate) (from 1 July 2016) | 1 July 2026 – 30 June 2027 | 12.00 | 11 |",
+      "crossCheck": {
+        "source": "au-qualifying-earnings",
+        "excerpt": "The minimum super guarantee for your employees (including eligible contractors) is 12% of their qualifying earnings for the pay period."
+      }
+    },
+    "maximumContributionBase": {
+      "value": "270830",
+      "unit": "money",
+      "source": "au-super-guarantee",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Table 23: Maximum contribution base from 1 July 2026 Income year | Maximum contribution base (annual) | 2026–27 | $270,830 |"
+    },
+    "maximum": {
+      "rule": "can-stop-at-maximum",
+      "source": "au-super-guarantee",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "If your payments of qualifying earnings to your employee reach the maximum contribution base in a financial year, you can stop paying the minimum super guarantee contributions for the employee for that year."
+    },
+    "salarySacrifice": {
+      "rule": "includes-salary-sacrifice",
+      "source": "au-qualifying-earnings",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Salary sacrifice amounts that would qualify as qualifying earnings had they not been sacrificed to superannuation.",
+      "crossCheck": {
+        "source": "au-salary-sacrifice-super",
+        "excerpt": "Your employer must still pay your full super guarantee as though there was no salary sacrifice arrangement in place."
+      }
+    }
+  },
+  "salarySacrifice": {
+    "taxableIncome": {
+      "rule": "not-assessable",
+      "source": "au-salary-sacrifice-super",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "The sacrificed component of your total salary package is not counted as assessable income for tax purposes. This means that it is not subject to pay as you go (PAYG) withholding tax.",
+      "crossCheck": {
+        "source": "au-salary-sacrifice-employees",
+        "excerpt": "A salary sacrifice arrangement reduces your taxable income, meaning you may pay less tax on your income."
+      }
+    },
+    "reportable": {
+      "rule": "reportable-super-contribution",
+      "source": "au-salary-sacrifice-super",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "However, salary sacrifice super contributions are included in your reportable super contributions and must be included in your tax return."
+    },
+    "concessionalCap": {
+      "value": "32500",
+      "unit": "money",
+      "source": "au-contributions-caps",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "Income year | Date | Your age at this date | Your concessional contribution cap | 2026–27 | n/a | All ages | $32,500 |",
+      "crossCheck": {
+        "source": "au-concessional-cap",
+        "excerpt": "From 1 July 2026, the concessional contributions cap is $32,500."
+      }
+    }
+  },
+  "payPeriods": {
+    "week": {
+      "rule": "52",
+      "source": "au-schedule-1-formulas",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "In some years, you may have 53 pays instead of the usual 52. As this schedule is based on 52 pays,"
+    },
+    "fortnight": {
+      "rule": "26",
+      "source": "au-schedule-1-formulas",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "In some years, you may have 27 pays instead of the usual 26. As this schedule is based on 26 pays,",
+      "crossCheck": {
+        "source": "au-tax-table-fortnightly",
+        "excerpt": "A financial year sometimes has 27 pays instead of 26 pays. As this tax table is based on 26 pays,"
+      }
+    },
+    "month": {
+      "rule": "13-weeks-in-3-months",
+      "source": "au-schedule-1-weekly-earnings",
+      "checked": "2026-12-07",
+      "from": "2026-07-01",
+      "to": "2027-06-30",
+      "excerpt": "monthly, obtain the sum of the monthly earnings and the amount of any allowances subject to withholding (if the result is an amount ending in 33 cents, add one cent), multiply this amount by 3 and then divide by 13."
+    }
+  }
+}

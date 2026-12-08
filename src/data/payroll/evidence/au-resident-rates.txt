@@ -1,0 +1,32 @@
+# Australian Taxation Office: "Tax rates – Australian resident", the 2026–27 table.
+url: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+method: page
+keep: ^Last updated
+keep: ^Use these tax rates if you were both:$
+keep: ^an Australian resident for tax purposes for the full year$
+keep: ^entitled to the full tax-free threshold\.$
+keep: ^Resident tax rates 2026–27$
+keep: ^Taxable income \| Tax on this income \|$
+keep: ^0 – \$18,200 \| Nil \|$
+keep: ^\$18,201 – \$45,000 \| 15c
+keep: ^\$45,001 – \$135,000 \| \$4,020 plus
+keep: ^\$135,001 – \$190,000 \| \$31,020 plus
+keep: ^\$190,001 and over \| \$51,370 plus
+keep: ^The above rates do not include the Medicare levy of 2%\.$
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+sha256: 5e6c39d80c01cafe34df8174b5115b06c131b83650411271f65d1c519b559683
+bytes: 1045314
+---
+Last updated 13 August 2026
+Use these tax rates if you were both:
+an Australian resident for tax purposes for the full year
+entitled to the full tax-free threshold.
+Resident tax rates 2026–27
+Taxable income | Tax on this income |
+0 – $18,200 | Nil |
+$18,201 – $45,000 | 15c for each $1 over $18,200 |
+$45,001 – $135,000 | $4,020 plus 30c for each $1 over $45,000 |
+$135,001 – $190,000 | $31,020 plus 37c for each $1 over $135,000 |
+$190,001 and over | $51,370 plus 45c for each $1 over $190,000 |
+The above rates do not include the Medicare levy of 2%.

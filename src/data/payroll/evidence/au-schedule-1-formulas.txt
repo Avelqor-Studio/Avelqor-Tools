@@ -1,0 +1,21 @@
+# Australian Taxation Office: Schedule 1, "Using a formula".
+url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula
+method: page
+keep: ^Published
+keep: ^y is the weekly withholding amount
+keep: ^x is the number of whole dollars in the weekly earnings
+keep: ^The formulas relate only to working out withholding amounts before any tax offsets
+keep: ^Withholding amounts calculated as a result of applying the formulas are rounded
+keep: ^In some years, you may have (53|27) pays instead of the usual
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula
+sha256: 011923e7132092abe5f5c7397d952aafec2ec778ee100299196df25f06d9b54d
+bytes: 547572
+---
+Published 17 June 2026
+y is the weekly withholding amount expressed in dollars
+x is the number of whole dollars in the weekly earnings plus 99 cents
+The formulas relate only to working out withholding amounts before any tax offsets and Medicare levy adjustments are allowed. For instructions on the treatment of tax offsets and Medicare levy adjustments, refer to Tax offsets and Medicare levy adjustment.
+Withholding amounts calculated as a result of applying the formulas are rounded to the nearest dollar. Values ending in 50 cents are rounded up to the next dollar. Do this rounding directly – that is, don't make a preliminary rounding to the nearest cent.
+In some years, you may have 53 pays instead of the usual 52. As this schedule is based on 52 pays, the extra pay may result in insufficient amounts being withheld for an individual's end of year income tax assessment. You should let your payees know when there are 53 pays.
+In some years, you may have 27 pays instead of the usual 26. As this schedule is based on 26 pays, the extra pay may result in insufficient amounts being withheld for an individual's end of year income tax assessment. You should let your payees know when there are 27 pays.

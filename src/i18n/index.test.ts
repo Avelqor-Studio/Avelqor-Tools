@@ -42,12 +42,13 @@ import roi from "./ui.roi.en.json";
 import arServer from "./ui.server.ar.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
+import takeHomeAu from "./ui.takehome-au.en.json";
 import vat from "./ui.vat.en.json";
 
 /**
  * Every UI key: the shared dictionary, the deferred one, the server one, the
  * profit margin and markup pages' own, the inflation calculator's and the
- * break-even, ROI, VAT and UK take-home pay calculators'.
+ * break-even, ROI, VAT, UK and Australian take-home pay calculators'.
  */
 const ALL_KEYS = [
   ...Object.keys(en),
@@ -59,6 +60,7 @@ const ALL_KEYS = [
   ...Object.keys(roi),
   ...Object.keys(vat),
   ...Object.keys(takeHome),
+  ...Object.keys(takeHomeAu),
 ];
 
 /**
@@ -422,6 +424,29 @@ describe("UK take-home pay calculator strings", () => {
     expect(current.t("th.row.incomeTax")).toBe(takeHome["th.row.incomeTax"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("th.row.incomeTax");
+  });
+});
+
+describe("Australian take-home pay calculator strings", () => {
+  it("are in no other dictionary, and resolve with the shared ones once registered", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+    };
+    expect(Object.keys(takeHomeAu).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./take-home-au");
+    expect(current.t("ta.row.medicareLevy")).toBe(takeHomeAu["ta.row.medicareLevy"]);
+    expect(current.t("th.loading")).toBe(takeHome["th.loading"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("ta.row.medicareLevy");
   });
 });
 

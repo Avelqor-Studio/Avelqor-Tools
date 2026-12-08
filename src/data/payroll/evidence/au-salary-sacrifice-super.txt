@@ -1,0 +1,26 @@
+# Australian Taxation Office: "Salary sacrificing super".
+url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+method: page
+keep: ^Last updated
+keep: ^You can use a salary sacrifice arrangement to have some of your salary
+keep: ^Salary sacrifice super contributions do not:$
+keep: ^reduce the amount that your employer calculates your super entitlement on$
+keep: ^count towards the amount of super guarantee contributions
+keep: ^Salary sacrifice super contributions are classified as employer super contributions
+keep: ^The sacrificed component of your total salary package
+keep: ^mean you exceed your concessional
+keep: ^be subject to Division 293 tax
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+sha256: 44eca30fa74d6e85aded5630c112fb8bb611f47a8200072ace0cace2390c158c
+bytes: 535613
+---
+Last updated 21 April 2026
+You can use a salary sacrifice arrangement to have some of your salary or wages paid into your super fund instead of to you. This effectively reduces your taxable income, meaning you pay less tax on your income. These concessional contributions are taxed in the super fund at a rate of 15%, which is generally less than your marginal tax rate.
+Salary sacrifice super contributions do not:
+reduce the amount that your employer calculates your super entitlement on
+count towards the amount of super guarantee contributions that your employer makes.
+Salary sacrifice super contributions are classified as employer super contributions, rather than your personal contributions. They are additional to your super guarantee entitlements. Your employer must still pay your full super guarantee as though there was no salary sacrifice arrangement in place.
+The sacrificed component of your total salary package is not counted as assessable income for tax purposes. This means that it is not subject to pay as you go (PAYG) withholding tax. However, salary sacrifice super contributions are included in your reportable super contributions and must be included in your tax return.
+mean you exceed your concessional (before-tax) contributions cap, which limits the amount that can be contributed to your super fund that is taxed at the concessional rate of 15%
+be subject to Division 293 tax, which applies in respect of your concessional contributions when your combined income and concessional super contributions for Division 293 purposes is more than $250,000.

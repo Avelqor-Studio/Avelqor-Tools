@@ -1,0 +1,18 @@
+# Australian Taxation Office: "Salary sacrificing for employees".
+url: https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/salary-sacrificing-for-employees
+method: page
+keep: ^Last updated
+keep: ^A salary sacrifice arrangement reduces your taxable income
+keep: ^A salary sacrifice arrangement may affect:$
+keep: ^study and training support loan compulsory repayments$
+keep: ^Your salary sacrificed super contributions are additional to your super guarantee
+retrieved: 2026-12-07
+final-url: https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/salary-sacrificing-for-employees
+sha256: 4e2a51844adde74059a217b9f0cfcde5ef184c69904f744cdbac4627c21a0d44
+bytes: 606113
+---
+Last updated 11 August 2026
+A salary sacrifice arrangement reduces your taxable income, meaning you may pay less tax on your income.
+A salary sacrifice arrangement may affect:
+study and training support loan compulsory repayments
+Your salary sacrificed super contributions are additional to your super guarantee entitlements. Your employer must still pay your full super guarantee entitlements as though there was no salary sacrifice.
