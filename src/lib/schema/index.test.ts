@@ -205,6 +205,9 @@ describe("node builders", () => {
     ["qr", "UtilitiesApplication"],
     ["developer", "DeveloperApplication"],
     ["text", "UtilitiesApplication"],
+    ["pdf", "UtilitiesApplication"],
+    ["time", "UtilitiesApplication"],
+    ["school", "EducationalApplication"],
   ] as const)("maps the %s hub to %s", (category, expected) => {
     expect(webApplicationNode(tool(category), data, SITE, "en")["applicationCategory"]).toBe(
       expected,

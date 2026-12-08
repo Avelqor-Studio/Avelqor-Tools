@@ -84,6 +84,21 @@
       --plate-bg: var(--cat-text-bg);
     }
 
+    .plate[data-category="pdf"] {
+      --plate-icon: var(--cat-pdf-icon);
+      --plate-bg: var(--cat-pdf-bg);
+    }
+
+    .plate[data-category="time"] {
+      --plate-icon: var(--cat-time-icon);
+      --plate-bg: var(--cat-time-bg);
+    }
+
+    .plate[data-category="school"] {
+      --plate-icon: var(--cat-school-icon);
+      --plate-bg: var(--cat-school-bg);
+    }
+
     .plate.sm {
       inline-size: 1.75rem;
       block-size: 1.75rem;
