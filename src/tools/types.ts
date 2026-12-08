@@ -27,7 +27,7 @@ export type Release = 1 | 2 | 3;
 export type PrivacyId = "files" | "inputs";
 
 /** Page-level notice, UI string `notice.<id>`. */
-export type NoticeId = "finance";
+export type NoticeId = "finance" | "tax";
 
 /** Tool state as the island holds it, keyed by state field name. */
 type ToolState = Readonly<Record<string, unknown>>;

@@ -69,6 +69,9 @@ test("shows the page: sections, worked example, sources, notice and the default 
   const problems = await openTool(page, PAGE, "");
   await expect(page).toHaveTitle("VAT Calculator: Add or Remove VAT (UK 20% or Any Rate)");
   await expect(page.getByRole("heading", { level: 1, name: "VAT Calculator" })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText(
+    "It is not financial or tax advice: check which rate applies with your tax authority.",
+  );
   for (const name of [
     "How to use the calculator",
     "How it works",

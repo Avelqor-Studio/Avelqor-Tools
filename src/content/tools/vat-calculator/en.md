@@ -1,10 +1,10 @@
 ---
 title: "VAT Calculator: Add or Remove VAT (UK 20% or Any Rate)"
-description: "Add or remove VAT on any amount. Use the UK 20% rate or any other rate and get the net, VAT and gross figures instantly. Free, no sign-up."
+description: "Add or remove VAT on any amount: the UK 20% rate or any country's rate, with reverse VAT from a gross price. Net, VAT and gross figures, free in your browser."
 h1: "VAT Calculator"
 subtitle: "Add VAT to a net price or take it out of a gross price, at a country's official rate or at your own."
 primaryKeyword: "vat calculator"
-directAnswer: "To add VAT at the UK standard rate of {{result.uk.rate}}, multiply the net price by {{result.uk.multiplier}}, so {{result.add.net}} becomes {{result.add.gross}}. To remove VAT, divide the gross price by {{result.uk.multiplier}}, so {{result.remove.gross}} becomes {{result.remove.net}} again; this VAT calculator does both at the rate of any country it lists or at a rate you enter."
+directAnswer: "To add VAT at the UK standard rate of {{result.uk.rate}}, multiply the net price by {{result.uk.multiplier}}, so {{result.add.net}} becomes {{result.add.gross}}. To remove VAT, divide the gross price by {{result.uk.multiplier}}, so {{result.remove.gross}} becomes {{result.remove.net}} again. This VAT calculator does both, at the rate of any country it lists or at a rate you enter."
 updated: 2026-12-04
 example:
   mode: "add"
@@ -87,13 +87,13 @@ So the VAT inside a gross price is the fraction rate ÷ (1 + rate) of it: {{resu
 
 ## Limits
 
-- The calculator does the arithmetic for the rate you choose. Which rate applies to a sale depends on what is sold, to whom and where, under each country's rules. It is not tax advice.
+- The calculator does the arithmetic for the rate you choose. Which rate applies to a sale depends on what is sold, to whom and where, under each country's rules.
 - Exempt goods and services carry no VAT, which is not the same as the zero rate. In the UK, postage stamps and financial and property transactions are examples of exempt supplies.
 - Only national rates are listed. Rates that apply only in some regions or territories of a country, and rates the two European Commission sources disagree on, are left out.
 - A rate changes when a country's law changes. The date under the result shows when the rates were last checked.
 - There are no US rates. In the United States, most states and municipalities charge a sales tax at their own percentages, which this page does not cover.
 - Amounts go up to {{result.maxAmount}}. The currency changes how amounts are written and the smallest unit the VAT is rounded to. Nothing is converted between currencies.
-- Results are estimates for planning. They are not financial or tax advice.
+- Results are for planning. They are not financial or tax advice.
 
 To see what you keep from a sale, take the net price to the [profit margin calculator](/profit-margin-calculator/) or the [markup calculator](/markup-calculator/). More pricing tools are on the [Business calculators](/business/) page, and every tool is in [all tools](/tools/).
 

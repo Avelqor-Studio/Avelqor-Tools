@@ -19,7 +19,7 @@ const tool: ToolMeta = {
   sensitiveKeys: [],
   schema: { howTo: false },
   privacy: "inputs",
-  notice: "finance",
+  notice: "tax",
   icon: "calculator",
   tile: "vat-calculator",
   needs: { worker: false, wasm: [] },
