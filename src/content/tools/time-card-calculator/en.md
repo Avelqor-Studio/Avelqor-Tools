@@ -76,7 +76,9 @@ For each day, the calculator takes the time from Start to End and subtracts the 
 
 The hours up to the overtime threshold are regular hours, and every hour above it is an overtime hour. Pay is worked out on the exact minutes: the regular hours at the hourly rate, plus the overtime hours at the overtime rate. Each amount is rounded half up to the currency's smallest unit (a cent, a yen, a fils), and the gross pay is their sum.
 
-Decimal hours are the minutes divided by 60, shown to two decimal places: {{result.day}} is {{result.dayDecimal}} hours.
+The overtime rate shown is rounded to the currency's smallest unit, but the overtime pay uses the exact rate, so it can differ by a cent from the shown rate times the overtime hours.
+
+Decimal hours are the minutes divided by 60, shown to two decimal places: {{result.day}} is {{result.dayDecimal}} hours. Each day and the total are rounded on their own, so the days' decimal hours can add up to slightly more or less than the total.
 
 ## Overtime rules
 

@@ -844,7 +844,7 @@
   "time-card-calculator": {
    "category": "business",
    "arrangement": "calculate",
-   "bytes": 364,
+   "bytes": 377,
    "layers": 3,
    "elements": 4,
    "mirrorInRtl": false,

@@ -58,12 +58,15 @@ describe("Field", () => {
     expect(attr(input(html({ type: "text", label: "A", id: "own" })), "id")).toBe("own");
   });
 
-  it("renders number, color, textarea and checkbox controls", () => {
+  it("renders number, color, time, textarea and checkbox controls", () => {
     const number = input(html({ type: "number", label: "N", value: 4, min: 1 }));
     expect(number).toContain('type="number"');
     expect(number).toContain('min="1"');
     expect(number).toContain('value="4"');
     expect(input(html({ type: "color", label: "C" }))).toContain('type="color"');
+    const time = input(html({ type: "time", label: "Start", value: "09:30" }));
+    expect(time).toContain('type="time"');
+    expect(time).toContain('value="09:30"');
 
     const textarea = first(
       html({ type: "textarea", label: "T", id: "t", hint: "H" }),

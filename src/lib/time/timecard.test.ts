@@ -104,8 +104,8 @@ describe("calculateTimeCard", () => {
       480,
     );
     expect(calculateTimeCard(week([day("08:53", "17:07")])).totalMinutes).toBe(494);
-    // 08:57–17:03 at 6 min: 08:54 (8:57 is 3 from 8:54 and 3 from 9:00 → up: 9:00) and 17:03 →
-    // 17:06 (half up). 9:00–17:06 = 486.
+    // 08:57–17:03 at 6 min: 08:57 → 09:00 (3 from 08:54 and from 09:00: halfway, up) and
+    // 17:03 → 17:06 (halfway, up). 09:00–17:06 = 486.
     expect(calculateTimeCard(week([day("08:57", "17:03")], { rounding: 6 })).totalMinutes).toBe(
       486,
     );

@@ -196,9 +196,9 @@
   {/if}
 
   <div class="inputs" oninput={changed} onchange={changed}>
-    <fieldset class="group">
+    <fieldset class="group" aria-describedby={`${uid}-days-hint`}>
       <legend>{t("tc.days", {}, locale)}</legend>
-      <p class="group-hint">{t("tc.days.hint", {}, locale)}</p>
+      <p class="group-hint" id={`${uid}-days-hint`}>{t("tc.days.hint", {}, locale)}</p>
       <Deferred>
         {#each DAY_INDEXES as day (day)}
           <Deferred>

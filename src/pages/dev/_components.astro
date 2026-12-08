@@ -141,6 +141,7 @@ const fieldTypes = [
   { type: "select", label: "Select" },
   { type: "textarea", label: "Textarea" },
   { type: "color", label: "Color" },
+  { type: "time", label: "Time" },
   { type: "checkbox", label: "Checkbox" },
   { type: "radio", label: "Radio" },
 ] as const;
@@ -425,6 +426,8 @@ const iconColors = ["ink", "muted", "danger", "success", "warning"];
                         return <Field type="textarea" value="Longer text" {...common} />;
                       case "color":
                         return <Field type="color" {...common} />;
+                      case "time":
+                        return <Field type="time" value="09:30" {...common} />;
                       case "checkbox":
                         return <Field type="checkbox" checked {...common} />;
                       case "radio":

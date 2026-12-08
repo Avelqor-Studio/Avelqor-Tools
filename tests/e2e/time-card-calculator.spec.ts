@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./helpers/fixtures";
 import {
   expectFitsNarrowScreen,
@@ -167,15 +167,48 @@ test("validates the clock times, breaks and the overtime rule", async ({ page })
   await expect(page.locator("main")).not.toContainText("Infinity");
 });
 
-test("works with the keyboard and announces the total", async ({ page }) => {
+/** Presses Tab until `target` has focus: a time input takes one Tab per segment (hour, minute…). */
+async function tabTo(page: Page, target: Locator): Promise<void> {
+  for (let presses = 0; presses < 5; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((element) => element === document.activeElement)) return;
+  }
+  await expect(target).toBeFocused();
+}
+
+test("works with the keyboard and announces the total", async ({ page, browserName, isMobile }) => {
   await openTool(page, PAGE, "");
+  // Monday's fields in order, then Tuesday's start.
+  await start(page, "Monday").focus();
+  await tabTo(page, end(page, "Monday"));
+  await tabTo(page, rest(page, "Monday"));
+  await tabTo(page, start(page, "Tuesday"));
+
+  // Monday's start hour up from 08 to 09, so Monday is 7 h 30 min. Desktop Chromium steps the
+  // focused hour with the arrow keys; WebKit's and the mobile time controls don't, so they fill it.
+  if (browserName === "chromium" && !isMobile) {
+    await start(page, "Monday").focus();
+    await page.keyboard.press("ArrowUp");
+  } else {
+    await start(page, "Monday").fill("09:00");
+  }
+  await expect(start(page, "Monday")).toHaveValue("09:00");
+  await expect(result(page, "total")).toHaveText("41 h 30 min");
+
+  // Friday's break typed: 90 minutes, so Friday is 7 h 30 min too.
   await rest(page, "Friday").focus();
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.type("90");
-  await page.keyboard.press("Tab");
-  // Friday 8 h 30 min − 1 h: 41 h 30 min.
-  await expect(result(page, "total")).toHaveText("41 h 30 min");
-  await expect(page.locator("[data-announcer]")).toHaveText("Total hours: 41 h 30 min.");
+  await tabTo(page, start(page, "Saturday"));
+  await expect(result(page, "total")).toHaveText("40 h 30 min");
+  await expect(page.locator("[data-announcer]")).toHaveText("Total hours: 40 h 30 min.");
+
+  // The pay group follows the days: rate, currency, threshold, multiplier, rounding.
+  await rate(page).focus();
+  await tabTo(page, page.getByLabel("Currency", { exact: true }));
+  await tabTo(page, threshold(page));
+  await tabTo(page, multiplier(page));
+  await tabTo(page, rounding(page));
 });
 
 test("the share link carries and restores every input, and Reset clears it", async ({ page }) => {
