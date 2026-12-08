@@ -62,7 +62,7 @@
   }
 
   type Shape =
-    | (Omit<NoShape, "value"> & { type: "text" | "color" | "textarea"; value?: string })
+    | (Omit<NoShape, "value"> & { type: "text" | "time" | "color" | "textarea"; value?: string })
     | (Omit<NoShape, "value"> & { type: "number"; value?: number | null })
     | (Omit<NoShape, "checked"> & { type: "checkbox"; checked?: boolean })
     | (Omit<NoShape, "value" | "options"> & {
@@ -190,6 +190,8 @@
     {@render hintMessage()}
     {#if type === "text"}
       <input {...inputRest} {...attrs} class="control" type="text" {disabled} bind:value />
+    {:else if type === "time"}
+      <input {...inputRest} {...attrs} class="control" type="time" {disabled} bind:value />
     {:else if type === "number"}
       <input {...inputRest} {...attrs} class="control" type="number" {disabled} bind:value />
     {:else if type === "color"}

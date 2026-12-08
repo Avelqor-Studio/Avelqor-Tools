@@ -1,4 +1,4 @@
-import { ArrowRightLeft, FileImage, Scaling, Wrench } from "lucide";
+import { ArrowRightLeft, Clock, FileImage, Scaling, Wrench } from "lucide";
 import type { AnyIcon } from "../components/core/icon";
 import { calculator, exifRemove, qr } from "../icons";
 
@@ -21,6 +21,8 @@ export const TOOL_ICONS = {
   // The image format converters: one glyph for the hub and every pair page, on the
   // supplied convert tile.
   "arrow-right-left": ArrowRightLeft,
+  // The time card calculator.
+  clock: Clock,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;
