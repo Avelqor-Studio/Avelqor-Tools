@@ -12,6 +12,7 @@ Avelqor
 APR
 CSV
 Excel
+PDF
 PMT
 PNG
 QR
