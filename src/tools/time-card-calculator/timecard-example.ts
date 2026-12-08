@@ -37,8 +37,9 @@ const OFF: DayInput = { start: null, end: null, breakMinutes: 0 };
 const money: Intl.NumberFormatOptions = { style: "currency", currency: "USD" };
 const hours: Intl.NumberFormatOptions = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
 
-/** "8 h 30 min", as the calculator writes it in English. */
-const hm = (minutes: number) => `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+/** "8 h 30 min" or "8 h", as the calculator writes it in English. */
+const hm = (minutes: number) =>
+  minutes % 60 === 0 ? `${minutes / 60} h` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 
 /** The hour figures of a result, as text and decimal hours. */
 function figures(result: TimeCardResult) {

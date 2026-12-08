@@ -45,7 +45,7 @@ describe("time card page state", () => {
     const values = Object.fromEntries(outcome.items.map((item) => [item.key, item.value]));
     expect(values).toEqual({
       total: "42 h 30 min",
-      regular: "40 h 0 min",
+      regular: "40 h",
       overtime: "2 h 30 min",
       regularPay: "$800.00",
       overtimePay: "$75.00",

@@ -1,6 +1,6 @@
 ---
 title: "Business calculators that run in your browser"
-description: "Calculators for margin, markup, break-even, VAT and time cards, each with the formula and a worked example. They run in your browser, and nothing is sent to us."
+description: "Margin, markup, break-even, VAT and time card calculators, each with the formula and a worked example. They run in your browser. Nothing you type is sent to us."
 h1: "Business calculators"
 updated: 2026-12-08
 ---

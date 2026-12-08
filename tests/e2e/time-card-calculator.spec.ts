@@ -18,7 +18,7 @@ import { expectNoUserDataRequests } from "./helpers/network";
 // out here from the clock times, independent of src/lib: day = end − start − break (end on the
 // next day when it is earlier), overtime = total − threshold, pay = hours × rate (× multiplier).
 const PAGE = "/time-card-calculator/";
-const NOTICE = /not legal advice/;
+const NOTICE = /not legal or financial advice/;
 
 const day = (page: Page, name: string) => page.getByRole("group", { name, exact: true });
 const start = (page: Page, name: string) => day(page, name).getByLabel("Start", { exact: true });
@@ -41,7 +41,7 @@ test("server-renders the worked example in US dollars", async ({ request }) => {
   });
   const html = await (await request.get(PAGE)).text();
   expect(html).toContain('data-result="total">42 h 30 min<');
-  expect(html).toContain('data-result="regular">40 h 0 min<');
+  expect(html).toContain('data-result="regular">40 h<');
   expect(html).toContain('data-result="overtime">2 h 30 min<');
   expect(html).toContain('data-result="overtimePay">$75.00<');
 });
@@ -68,9 +68,9 @@ test("shows the page: sections, worked example, sources, notice and the default 
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   // The worked example's figures, computed at build time: 08:53–17:07 rounds to 09:00–17:00.
-  await expect(page.locator("main")).toContainText("counts as 8 h 0 min instead of 8 h 14 min");
+  await expect(page.locator("main")).toContainText("counts as 8 h instead of 8 h 14 min");
   await expect(page.locator("main")).toContainText(
-    "from 22:00 to 06:30 with a 30-minute break is 8 h 0 min",
+    "from 22:00 to 06:30 with a 30-minute break is 8 h.",
   );
 
   await expect(start(page, "Monday")).toHaveValue("08:00");
@@ -104,13 +104,13 @@ test("adds a weekend day, a night shift and rounding to the totals and the pay",
   // 6.5 h × $30.00 = $195.00; with 40 h × $20.00 = $800.00, $995.00.
   await expect(result(page, "overtimePay")).toHaveText("$195.00");
   await expect(result(page, "totalPay")).toHaveText("$995.00");
-  await expect(row(page, 5)).toContainText("4 h 0 min");
+  await expect(row(page, 5).locator("td").first()).toHaveText("4 h");
 
   // Sunday 22:00 to 06:30 the next morning less 30 min: 8 h. 54 h 30 min in all.
   await start(page, "Sunday").fill("22:00");
   await end(page, "Sunday").fill("06:30");
   await rest(page, "Sunday").fill("30");
-  await expect(row(page, 6)).toContainText("8 h 0 min");
+  await expect(row(page, 6).locator("td").first()).toHaveText("8 h");
   await expect(result(page, "total")).toHaveText("54 h 30 min");
 
   // Monday 07:53–17:07 rounded to the quarter hour: 08:00–17:00, still 8 h 30 min after the
@@ -201,7 +201,9 @@ test("the share link carries and restores every input, and Reset clears it", asy
       h: "40",
       x: "1.5",
     });
-  await expect(result(page, "total")).toHaveText("44 h 45 min");
+  // 12:15 is halfway between 12:12 and 12:18 on 6-minute steps, so it rounds up: Saturday is
+  // 2 h 18 min, 44 h 48 min in all.
+  await expect(result(page, "total")).toHaveText("44 h 48 min");
 
   const other = await page.context().newPage();
   await other.goto(page.url());
@@ -209,7 +211,7 @@ test("the share link carries and restores every input, and Reset clears it", asy
   await expect(start(other, "Saturday")).toHaveValue("10:00");
   await expect(end(other, "Saturday")).toHaveValue("12:15");
   await expect(rounding(other)).toHaveValue("6");
-  await expect(result(other, "total")).toHaveText("44 h 45 min");
+  await expect(result(other, "total")).toHaveText("44 h 48 min");
   await other.close();
 
   // A malformed time is replaced with the default, and the page says so.
@@ -235,6 +237,13 @@ test("makes no request carrying user data", async ({ page }) => {
     await expect(result(page, "totalPay")).toBeVisible();
     await page.getByRole("button", { name: "Copy link" }).click();
   });
+});
+
+test("is listed on the Business hub", async ({ page }) => {
+  await page.goto("/business/");
+  await expect(
+    page.locator("main").getByRole("link", { name: "Time Card Calculator", exact: true }).first(),
+  ).toBeVisible();
 });
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {

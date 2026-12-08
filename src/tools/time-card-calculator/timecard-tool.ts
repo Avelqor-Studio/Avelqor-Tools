@@ -243,13 +243,11 @@ export function toInput(draft: TimeCardDraft, currency: string): TimeCardInput {
 /** The draft key a model issue belongs to: `start.0` is the `start0` field. */
 const fieldKey = (issue: TimeCardIssue): string => issue.key.replace(".", "");
 
-/** "8 h 30 min" for 510 minutes. */
+/** "8 h 30 min" for 510 minutes, "8 h" for 480. */
 function hoursText(minutes: number, locale: Locale, format: TimeCardFormats): string {
-  return t(
-    "tc.hm",
-    { hours: format.number(Math.floor(minutes / 60)), minutes: format.number(minutes % 60) },
-    locale,
-  );
+  const hours = format.number(Math.floor(minutes / 60));
+  if (minutes % 60 === 0) return t("tc.h", { hours }, locale);
+  return t("tc.hm", { hours, minutes: format.number(minutes % 60) }, locale);
 }
 
 /** The inline error for an issue. */
