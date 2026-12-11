@@ -150,7 +150,7 @@ function items(result: OvertimeResult, input: OvertimeInput, locale: Locale, for
       key: "premium",
       label: t("ot.result.premium", {}, locale),
       value: format.money(result.premium),
-      note: t("ot.note.premium", { hours: hours(result.overtimeHours) }, locale),
+      note: t("ot.note.premium", {}, locale),
     },
     {
       key: "regularRate",

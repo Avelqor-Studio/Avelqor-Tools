@@ -1,4 +1,4 @@
-import { CURRENCY_CODES } from "../../lib/finance/currency";
+import { CURRENCY_CODES, toMinor } from "../../lib/finance/currency";
 import { calculateOvertime, type OvertimeResult } from "../../lib/time/overtime";
 import { exampleReader } from "../loan-calculator/example-inputs";
 import type { ToolExample } from "../types";
@@ -44,6 +44,14 @@ export const overtimeExample: ToolExample = {
     });
     if (week.overtimeHours === 0)
       throw new Error("overtime calculator: the example needs overtime");
+    // The page says the regular hours at the rate plus the overtime hours at the overtime rate give
+    // the same total: check it in minor units × hundredths of an hour, exact integers.
+    const { currency } = rule;
+    const products =
+      toMinor(read.number("rate"), currency) * Math.round(week.regularHours * 100) +
+      toMinor(week.overtimeRate, currency) * Math.round(week.overtimeHours * 100);
+    if (products !== toMinor(week.total, currency) * 100)
+      throw new Error("overtime calculator: the example's two products must equal the total");
     return {
       ...figures(week),
       salary: figures(

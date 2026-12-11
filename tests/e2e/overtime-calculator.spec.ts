@@ -51,7 +51,7 @@ test("shows the page: sections, worked examples, sources, notice and the default
   await expect(page.getByRole("heading", { level: 1, name: "Overtime Calculator" })).toBeVisible();
   for (const name of [
     "How to use the calculator",
-    "How overtime pay is worked out",
+    "How overtime pay is calculated",
     "Time and a half",
     "The regular rate",
     "Overtime in states and other countries",
@@ -65,7 +65,7 @@ test("shows the page: sections, worked examples, sources, notice and the default
   }
   // The Department of Labor's example, computed at build time: $405 ÷ 45 = $9.00; 5 × $4.50.
   await expect(page.locator("main")).toContainText(
-    "the regular rate is $9.00, and the 5 overtime hours are due half that rate on top, $22.50.",
+    "the regular rate is $9.00, and the 5 overtime hours each add half that rate, $22.50 on top of the salary.",
   );
   // 50 h at $15.00 plus a $100.00 bonus: $850.00 ÷ 50 = $17.00.
   await expect(page.locator("main")).toContainText("the regular rate is $17.00 instead of $15.00");
@@ -172,13 +172,19 @@ test("the share link carries and restores every input, and Reset clears it", asy
   // 48 × 20 + 60 = 1,020; regular rate 21.25; premium 0.5 × 21.25 × 8 = 85; total 1,105.
   await expect(result(page, "total")).toHaveText("$1,105.00");
 
-  const other2 = await page.context().newPage();
-  await other2.goto(page.url());
-  await waitForIsland(other2);
-  await expect(hours(other2)).toHaveValue("48");
-  await expect(other(other2)).toHaveValue("60");
-  await expect(result(other2, "total")).toHaveText("$1,105.00");
-  await other2.close();
+  const restored = await page.context().newPage();
+  await restored.goto(page.url());
+  await waitForIsland(restored);
+  await expect(hours(restored)).toHaveValue("48");
+  await expect(other(restored)).toHaveValue("60");
+  await expect(result(restored, "total")).toHaveText("$1,105.00");
+  await restored.close();
+
+  // An out-of-range value is brought into range, and the page says so.
+  await page.goto(`${PAGE}#v=1&w=200&c=USD`);
+  await waitForIsland(page);
+  await expect(page.getByText("Some values in the link were not valid.")).toBeVisible();
+  await expect(hours(page)).toHaveValue("168");
 
   // A malformed value is replaced with the default, and the page says so.
   await page.goto(`${PAGE}#v=1&w=many&c=USD`);

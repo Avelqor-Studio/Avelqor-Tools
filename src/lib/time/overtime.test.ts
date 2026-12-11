@@ -115,13 +115,6 @@ describe("calculateOvertime", () => {
       ),
     ).toMatchObject({ straightTime: 268_000_000, premium: 536_000_000, total: 804_000_000 });
   });
-});
-
-describe("validateOvertime", () => {
-  it("accepts the worked example", () => {
-    expect(validateOvertime(input())).toEqual([]);
-  });
-
   it("adds an hourly rate, a salary and other pay together", () => {
     // 10 × 45 + 300 + 50 = 800; regular rate 800 / 45 = 17.777…; premium 0.5 × 800 × 5 / 45
     // = 44.444… → 44.44.
@@ -131,6 +124,37 @@ describe("validateOvertime", () => {
       premium: 44.44,
       total: 844.44,
     });
+  });
+
+  it("stays exact at the largest inputs in a three-decimal currency", () => {
+    // In fils: P = 1,000,000,000 × 168 + 100,000,000,000 × 2 = 368,000,000,000; threshold 0,
+    // multiplier 3: premium 2 × P; regular rate P ÷ 168 = 2,190,476.190476… → 2,190,476.190;
+    // overtime rate 3 × P ÷ 168 = 6,571,428.571428… → 6,571,428.571.
+    expect(
+      calculateOvertime(
+        input({
+          rate: 1_000_000,
+          salary: 100_000_000,
+          otherPay: 100_000_000,
+          hours: 168,
+          threshold: 0,
+          multiplier: 3,
+          currency: "BHD",
+        }),
+      ),
+    ).toMatchObject({
+      straightTime: 368_000_000,
+      premium: 736_000_000,
+      total: 1_104_000_000,
+      regularRate: 2_190_476.19,
+      overtimeRate: 6_571_428.571,
+    });
+  });
+});
+
+describe("validateOvertime", () => {
+  it("accepts the worked example and rejects a negative salary", () => {
+    expect(validateOvertime(input())).toEqual([]);
     expect(validateOvertime(input({ salary: -1 }))).toEqual([{ key: "salary", code: "range" }]);
   });
 

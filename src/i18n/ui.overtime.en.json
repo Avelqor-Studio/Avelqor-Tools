@@ -1,6 +1,6 @@
 {
   "ot.rate": "Hourly rate",
-  "ot.rate.hint": "Your pay for one hour at the normal rate. Leave it empty if you are paid a salary.",
+  "ot.rate.hint": "Optional. Your pay for one hour at the normal rate, before tax. Leave it empty if you are paid only a salary.",
   "ot.salary": "Weekly salary",
   "ot.salary.hint": "Optional. Fixed pay for all the hours you work in the week, if you are paid a salary.",
   "ot.other": "Other pay this week",
@@ -16,12 +16,12 @@
   "ot.result.straight": "Straight-time pay",
   "ot.note.straight": "The hourly rate for every hour worked, plus the salary and other pay.",
   "ot.result.premium": "Overtime premium",
-  "ot.note.premium": "The extra pay for {hours} overtime hours.",
+  "ot.note.premium": "Extra pay on top of the straight-time pay.",
   "ot.result.regularRate": "Regular rate",
-  "ot.note.regularRate": "Straight-time pay divided by {hours} hours worked.",
+  "ot.note.regularRate": "Straight-time pay ÷ hours worked ({hours}).",
   "ot.result.overtimeRate": "Overtime rate",
   "ot.note.overtimeRate": "{multiplier} × the regular rate.",
   "ot.result.overtimeHours": "Overtime hours",
-  "ot.note.overtimeHours": "{hours} regular hours.",
+  "ot.note.overtimeHours": "Hours over the threshold. Regular hours: {hours}.",
   "ot.same": "Same as {regular} hours at {rate} plus {overtime} hours at {overtimeRate}."
 }

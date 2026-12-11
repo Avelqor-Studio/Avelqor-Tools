@@ -55,6 +55,22 @@ describe("overtime page state", () => {
     if (!outcome.ok) throw new Error("expected results");
     const values = Object.fromEntries(outcome.items.map((item) => [item.key, item.value]));
     expect(values).toMatchObject({ regularRate: "$9.00", premium: "$22.50", total: "$427.50" });
+    expect(outcome.message).toBeUndefined();
+  });
+
+  it("gives a total of 0, not an error, when every pay field is empty", () => {
+    const outcome = evaluate({ ...defaults(), rate: null, salary: null, otherPay: null });
+    if (!outcome.ok) throw new Error("expected results");
+    const values = Object.fromEntries(outcome.items.map((item) => [item.key, item.value]));
+    expect(values).toMatchObject({ total: "$0.00", premium: "$0.00", regularRate: "$0.00" });
+    expect(outcome.message).toBeUndefined();
+  });
+
+  it("leaves out the two-product line without overtime hours", () => {
+    const outcome = evaluate({ ...defaults(), hours: 38 });
+    if (!outcome.ok) throw new Error("expected results");
+    expect(outcome.items.find((item) => item.key === "premium")?.value).toBe("$0.00");
+    expect(outcome.message).toBeUndefined();
   });
 
   it("reports each invalid field with its rule's wording, and no results", () => {
