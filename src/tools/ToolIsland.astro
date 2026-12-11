@@ -23,6 +23,7 @@ import InflationCalculator from "./inflation-calculator/InflationCalculator.svel
 import { islandData } from "./inflation-calculator/island-data";
 import JpgToPng from "./jpg-to-png/JpgToPng.svelte";
 import InvestmentCalculator from "./investment-calculator/InvestmentCalculator.svelte";
+import DividendCalculator from "./dividend-calculator/DividendCalculator.svelte";
 import LoanCalculator from "./loan-calculator/LoanCalculator.svelte";
 import MarkupCalculator from "./markup-calculator/MarkupCalculator.svelte";
 import MortgageCalculator from "./mortgage-calculator/MortgageCalculator.svelte";
@@ -131,6 +132,7 @@ const vatData =
 {Astro.props.tool.id === "personal-loan-calculator" && <PersonalLoanCalculator client:warm />}
 {Astro.props.tool.id === "car-loan-calculator" && <CarLoanCalculator client:warm />}
 {Astro.props.tool.id === "investment-calculator" && <InvestmentCalculator client:warm />}
+{Astro.props.tool.id === "dividend-calculator" && <DividendCalculator client:warm />}
 {Astro.props.tool.id === "retirement-calculator" && <RetirementCalculator client:warm />}
 {Astro.props.tool.id === "savings-goal-calculator" && <SavingsGoalCalculator client:warm />}
 {Astro.props.tool.id === "profit-margin-calculator" && (

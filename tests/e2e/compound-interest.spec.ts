@@ -409,9 +409,9 @@ for (const width of [360, 768, 1280] as const) {
         "/investment-calculator/",
         "/savings-goal-calculator/",
         "/retirement-calculator/",
+        "/dividend-calculator/",
         "/ar/loan-calculator/",
         "/mortgage-calculator/",
-        "/personal-loan-calculator/",
       ]);
       await expectToolCards(page, "next-step", ["/investment-calculator/"]);
       expect(problems).toEqual([]);

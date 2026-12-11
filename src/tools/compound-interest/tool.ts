@@ -3,8 +3,8 @@ import { example } from "./example";
 import { NEXT_STEP, SENSITIVE_KEYS, STATE_KEYS } from "./state";
 
 // Slug `/compound-interest-calculator/`; the title lives in the content file. `nextStep`: the investment calculator, with the same values.
-// `related`: the savings family on the same engine, then the loan pages, interest seen from the
-// borrower's side; a live tool needs 3–6 related tools at launch (SITE_LIVE=true).
+// `related`: the savings family on the same engine and the dividend calculator, then the loan
+// pages, interest seen from the borrower's side; a live tool needs 3–6 related tools at launch (SITE_LIVE=true).
 const tool: ToolMeta = {
   id: "compound-interest",
   category: "finance",
@@ -15,9 +15,9 @@ const tool: ToolMeta = {
     "investment-calculator",
     "savings-goal-calculator",
     "retirement-calculator",
+    "dividend-calculator",
     "loan-calculator",
     "mortgage-calculator",
-    "personal-loan-calculator",
   ],
   nextStep: NEXT_STEP,
   // A page in another locale writes the two choices through their UI strings. Here and

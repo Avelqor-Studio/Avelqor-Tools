@@ -190,9 +190,9 @@ describe("relatedLinks", () => {
       ...[nextStepLink(meta, site, summaries, "ar")].flatMap((link) => (link ? [link] : [])),
     ]);
     const english = links.filter((link) => link.hreflang === "en");
-    // Today: the compound interest, loan and ROI pages' cards to seven English-only tools, and the
+    // Today: the compound interest, loan and ROI pages' cards to eight English-only tools, and the
     // profit margin and markup pages' cards to the VAT calculator.
-    expect(new Set(english.map((link) => link.tool.id)).size).toBe(8);
+    expect(new Set(english.map((link) => link.tool.id)).size).toBe(9);
     for (const link of english) {
       expect(link.name, link.tool.id).toMatch(/^[\p{Script=Arabic} ]+$/u);
       expect(link.subtitle, link.tool.id).toBeUndefined();

@@ -128,6 +128,7 @@ test.describe("Tools directory", () => {
       "Personal Loan Calculator",
       "Car Loan Calculator",
       "Investment Calculator",
+      "Dividend Calculator",
       "Retirement Calculator",
       "Savings Goal Calculator",
       "Inflation Calculator",

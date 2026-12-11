@@ -230,7 +230,7 @@
               error={errors.get(spec.key)}
               required={spec.required ?? false}
               inputmode={spec.inputmode}
-              min={0}
+              min={spec.min ?? 0}
               max={spec.max}
               step={spec.step}
               bind:value={

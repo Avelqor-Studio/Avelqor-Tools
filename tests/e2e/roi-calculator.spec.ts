@@ -320,12 +320,13 @@ for (const width of [360, 768, 1280] as const) {
           await label.evaluate((node) => node.scrollWidth - node.clientWidth),
         ).toBeLessThanOrEqual(0);
 
-      // Related: compound interest and break-even in Arabic; investment and inflation on their
-      // English pages, named in Arabic and marked.
+      // Related: compound interest and break-even in Arabic; investment, inflation and dividend on
+      // their English pages, named in Arabic and marked.
       await expectToolCards(page, "related", [
         "/investment-calculator/",
         "/ar/compound-interest-calculator/",
         "/inflation-calculator/",
+        "/dividend-calculator/",
         "/ar/break-even-calculator/",
       ]);
       // No next-step card: the ROI calculator has none.

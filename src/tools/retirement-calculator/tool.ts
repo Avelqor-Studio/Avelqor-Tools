@@ -14,6 +14,7 @@ const tool: ToolMeta = {
     "investment-calculator",
     "compound-interest",
     "savings-goal-calculator",
+    "dividend-calculator",
     "take-home-pay-uk",
   ],
   nextStep: null,

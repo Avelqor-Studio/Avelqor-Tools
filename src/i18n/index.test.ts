@@ -33,6 +33,7 @@ import arClient from "./ui.ar.json";
 import arBreakEven from "./ui.breakeven.ar.json";
 import breakEven from "./ui.breakeven.en.json";
 import deferred from "./ui.deferred.en.json";
+import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import arMargin from "./ui.margin.ar.json";
@@ -65,6 +66,7 @@ const ALL_KEYS = [
   ...Object.keys(takeHomeAu),
   ...Object.keys(timeCard),
   ...Object.keys(overtime),
+  ...Object.keys(dividend),
 ];
 
 /**
@@ -454,6 +456,31 @@ describe("overtime calculator strings", () => {
     expect(current.t("ot.result.total")).toBe(overtime["ot.result.total"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("ot.result.total");
+  });
+});
+
+describe("dividend calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+    };
+    expect(Object.keys(dividend).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./dividend");
+    expect(current.t("dv.result.value")).toBe(dividend["dv.result.value"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("dv.result.value");
   });
 });
 
