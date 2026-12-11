@@ -28,6 +28,7 @@ export const UI_STRING_FILES = [
   "src/i18n/ui.roi.en.json",
   "src/i18n/ui.vat.en.json",
   "src/i18n/ui.timecard.en.json",
+  "src/i18n/ui.overtime.en.json",
   "src/i18n/ui.takehome.en.json",
   "src/i18n/ui.takehome-au.en.json",
 ] as const;

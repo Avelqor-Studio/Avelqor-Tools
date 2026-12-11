@@ -44,6 +44,7 @@ import { islandData as takeHomeIslandData } from "./take-home-pay-uk/island-data
 import TakeHomePayUk from "./take-home-pay-uk/TakeHomePayUk.svelte";
 import TiffToJpg from "./tiff-to-jpg/TiffToJpg.svelte";
 import { islandData as vatIslandData } from "./vat-calculator/island-data";
+import OvertimeCalculator from "./overtime-calculator/OvertimeCalculator.svelte";
 import TimeCardCalculator from "./time-card-calculator/TimeCardCalculator.svelte";
 import VatCalculator from "./vat-calculator/VatCalculator.svelte";
 import WebpToJpg from "./webp-to-jpg/WebpToJpg.svelte";
@@ -155,6 +156,7 @@ const vatData =
   <VatCalculator client:warm data={vatData} />
 )}
 {Astro.props.tool.id === "time-card-calculator" && <TimeCardCalculator client:warm />}
+{Astro.props.tool.id === "overtime-calculator" && <OvertimeCalculator client:warm />}
 {Astro.props.tool.id === "qr-generator" && <QrGenerator client:load />}
 {Astro.props.tool.id === "qr-wifi" && <QrWifi client:load />}
 {Astro.props.tool.id === "qr-vcard" && <QrVcard client:load />}

@@ -12,6 +12,7 @@ import deferredEn from "./ui.deferred.en.json";
 import en from "./ui.en.json";
 import inflationEn from "./ui.inflation.en.json";
 import marginEn from "./ui.margin.en.json";
+import overtimeEn from "./ui.overtime.en.json";
 import roiEn from "./ui.roi.en.json";
 import serverEn from "./ui.server.en.json";
 import takeHomeEn from "./ui.takehome.en.json";
@@ -56,6 +57,8 @@ type CalculatorUiKey = keyof typeof breakEvenEn | keyof typeof roiEn;
 type VatUiKey = keyof typeof vatEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
+/** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
+type OvertimeUiKey = keyof typeof overtimeEn;
 /** The UK take-home pay calculator's strings (ui.takehome.en.json), registered by `./take-home`. */
 type TakeHomeUiKey = keyof typeof takeHomeEn;
 /** The Australian one's own strings (ui.takehome-au.en.json), registered by `./take-home-au`. */
@@ -69,6 +72,7 @@ export type UiKey =
   | CalculatorUiKey
   | VatUiKey
   | TimeCardUiKey
+  | OvertimeUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -230,6 +234,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(roiEn),
     ...Object.keys(vatEn),
     ...Object.keys(timeCardEn),
+    ...Object.keys(overtimeEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];

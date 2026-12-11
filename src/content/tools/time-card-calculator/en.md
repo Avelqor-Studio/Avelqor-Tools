@@ -76,7 +76,7 @@ For each day, the calculator takes the time from Start to End and subtracts the 
 
 The hours up to the overtime threshold are regular hours, and every hour above it is an overtime hour. Pay is worked out on the exact minutes: the regular hours at the hourly rate, plus the overtime hours at the overtime rate. Each amount is rounded half up to the currency's smallest unit (a cent, a yen, a fils), and the gross pay is their sum.
 
-The overtime rate shown is rounded to the currency's smallest unit, but the overtime pay uses the exact rate, so it can differ by a cent from the shown rate times the overtime hours.
+The overtime rate shown is rounded to the currency's smallest unit, but the overtime pay uses the exact rate, so it can differ by a few cents from the shown rate times the overtime hours.
 
 Decimal hours are the minutes divided by 60, shown to two decimal places: {{result.day}} is {{result.dayDecimal}} hours. Each day and the total are rounded on their own, so the days' decimal hours can add up to slightly more or less than the total.
 
@@ -85,6 +85,8 @@ Decimal hours are the minutes divided by 60, shown to two decimal places: {{resu
 Under the US Fair Labor Standards Act, covered nonexempt employees must get overtime pay for hours worked over 40 in a workweek, at a rate not less than one and a half times their regular rate of pay. A workweek is a fixed and regularly recurring period of 168 hours: seven consecutive 24-hour periods. The federal law does not require overtime pay for work on Saturdays, Sundays or holidays unless the hours are overtime.
 
 Some states set their own rules. California, for example, requires overtime pay for work over eight hours in one workday as well as over 40 hours in one workweek. Other countries have their own laws, and a contract can pay more than the law requires. Set the threshold and the overtime rate to the rule that applies to you.
+
+If you are paid a salary, or a bonus on top of your hourly rate, the [overtime calculator](/overtime-calculator/) adds that pay to the regular rate and works out the overtime pay from it.
 
 ## Rounding clock times
 
