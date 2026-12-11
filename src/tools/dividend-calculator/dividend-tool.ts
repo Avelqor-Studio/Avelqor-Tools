@@ -35,7 +35,10 @@ const SOURCES = ["yield", "price"] as const;
 const FREQUENCY_VALUES = Object.keys(FREQUENCIES) as (keyof typeof FREQUENCIES)[];
 const REINVEST = ["yes", "no"] as const;
 
-/** A share price and a dividend per share: amounts, from above 0 for the price; 3 decimals, as the link keeps. */
+/**
+ * A share price and a dividend per share: amounts, from above 0 for the price; 3 decimals, as the
+ * link keeps.
+ */
 const PRICE_RULE: NumberRule = { min: 0, max: 1_000_000_000, decimals: 3 };
 
 /** Amounts and rates take up to 3 decimals, the most any ISO 4217 minor unit has. */

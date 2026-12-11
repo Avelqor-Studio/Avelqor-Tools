@@ -59,19 +59,27 @@ export function validateDividend(input: DividendInput): DividendIssue[] {
     issues.push({ key: "frequency", code: "choice" });
   }
   if (typeof input.reinvest !== "boolean") issues.push({ key: "reinvest", code: "choice" });
-  // `total`: the inputs are valid one by one, but a result of either choice is not a finite number.
-  if (issues.length === 0 && !(allFinite(run(input, true)) && allFinite(run(input, false)))) {
+  // `total`: the inputs are valid one by one, but a result of either choice is out of range.
+  if (issues.length === 0 && !(withinRange(input, true) && withinRange(input, false))) {
     issues.push({ key: "years", code: "total" });
   }
   return issues;
 }
 
 /**
- * Whether every amount of a run, its year rows included, is a finite number. The dividend per share
- * is money while the share price may fall towards 0, so reinvesting at a collapsing price buys ever
- * more shares and can run past the largest number a double holds.
+ * Amounts above this are refused: far past any real portfolio, yet with room for the page to scale
+ * one into minor units (`× 1000`) and subtract two of them without reaching Infinity.
  */
-function allFinite(result: Run): boolean {
+const MAX_RESULT = 1e300;
+
+/**
+ * Whether every amount of a run, its year rows included, and its yield on cost stay within
+ * MAX_RESULT. The dividend per share is money while the share price may fall towards 0, so
+ * reinvesting at a collapsing price buys ever more shares and can run past the largest number a
+ * double holds.
+ */
+function withinRange(input: DividendInput, reinvest: boolean): boolean {
+  const result = run(input, reinvest);
   const amounts = [
     result.value,
     result.holding,
@@ -80,8 +88,9 @@ function allFinite(result: Run): boolean {
     result.tax,
     result.finalYearGross,
     ...result.yearly.flatMap((row) => [row.contributions, row.dividends, row.value]),
+    yieldOnCost(result, totalInvestedOf(input)),
   ];
-  return amounts.every(Number.isFinite);
+  return amounts.every((amount) => Math.abs(amount) <= MAX_RESULT);
 }
 
 interface DividendRow {
@@ -193,12 +202,22 @@ export interface DividendResult {
 }
 
 /** The dividends and the holding's value. Throws a RangeError naming every invalid input. */
+/** The starting amount plus every monthly contribution. */
+function totalInvestedOf(input: DividendInput): number {
+  return input.initialAmount + input.monthlyContribution * input.years * 12;
+}
+
+/** The last year's dividends before tax, in percent of the total invested; 0 with nothing invested. */
+function yieldOnCost(result: Run, totalInvested: number): number {
+  return totalInvested > 0 ? (result.finalYearGross / totalInvested) * 100 : 0;
+}
+
 export function calculateDividend(input: DividendInput): DividendResult {
   const issues = validateDividend(input);
   if (issues.length > 0) throw inputError("Dividend", issues);
   const chosen = run(input, input.reinvest);
   const other = run(input, !input.reinvest);
-  const totalInvested = input.initialAmount + input.monthlyContribution * input.years * 12;
+  const totalInvested = totalInvestedOf(input);
   const withReinvest = input.reinvest ? chosen : other;
   const withCash = input.reinvest ? other : chosen;
   return {
@@ -209,7 +228,7 @@ export function calculateDividend(input: DividendInput): DividendResult {
     totalDividends: chosen.dividends,
     totalTax: chosen.tax,
     finalYearDividends: chosen.finalYearNet,
-    yieldOnCost: totalInvested > 0 ? (chosen.finalYearGross / totalInvested) * 100 : 0,
+    yieldOnCost: yieldOnCost(chosen, totalInvested),
     reinvestDifference: withReinvest.value - withCash.value,
     reinvestedValue: withReinvest.value,
     cashValue: withCash.value,
