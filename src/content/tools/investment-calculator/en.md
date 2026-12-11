@@ -81,7 +81,7 @@ The fee is a percentage of your balance each year, such as a fund's expense rati
 
 Today's money is the balance divided by the rise in prices since today, at your inflation rate. It answers what the money will buy, not how much money you will have.
 
-To see how long savings last once you start living on them, use the [retirement calculator](/retirement-calculator/). To work out how much to invest each month to reach a set amount, use the [savings goal calculator](/savings-goal-calculator/).
+To see how long savings last once you start living on them, use the [retirement calculator](/retirement-calculator/). To work out how much to invest each month to reach a set amount, use the [savings goal calculator](/savings-goal-calculator/). To see the dividends a portfolio could pay, and what reinvesting them adds, use the [dividend calculator](/dividend-calculator/).
 
 ## The formula
 

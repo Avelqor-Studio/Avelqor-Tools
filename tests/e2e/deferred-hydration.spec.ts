@@ -14,6 +14,7 @@ const FINANCE = [
   "/personal-loan-calculator/",
   "/car-loan-calculator/",
   "/investment-calculator/",
+  "/dividend-calculator/",
   "/retirement-calculator/",
   "/savings-goal-calculator/",
   "/inflation-calculator/",

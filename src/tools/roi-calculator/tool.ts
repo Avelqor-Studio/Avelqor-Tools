@@ -3,7 +3,7 @@ import { roiExample } from "./roi-example";
 import { STATE_KEYS } from "./roi-tool";
 
 // The island is the small finance shell with the ROI fields. `related` (3–6 live tools): the
-// investment, compound interest and inflation calculators, and the break-even calculator.
+// investment, compound interest, inflation and dividend calculators, and the break-even calculator.
 const tool: ToolMeta = {
   id: "roi-calculator",
   category: "finance",
@@ -15,6 +15,7 @@ const tool: ToolMeta = {
     "investment-calculator",
     "compound-interest",
     "inflation-calculator",
+    "dividend-calculator",
     "break-even-calculator",
   ],
   nextStep: null,

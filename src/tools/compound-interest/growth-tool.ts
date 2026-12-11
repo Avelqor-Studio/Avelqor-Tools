@@ -28,7 +28,10 @@ export type GrowthFieldSpec =
   | (FieldBase & {
       readonly kind: "number";
       readonly required?: boolean;
-      readonly inputmode: "decimal" | "numeric";
+      /** The phone keypad; none for a value that may be negative (the decimal keypad has no minus). */
+      readonly inputmode?: "decimal" | "numeric";
+      /** 0 when absent: only growth rates go below it. */
+      readonly min?: number;
       readonly max?: number;
       /** `"any"` for amounts and rates, 1 for whole numbers. */
       readonly step: number | "any";

@@ -601,6 +601,36 @@
     }
    }
   },
+  "dividend-calculator": {
+   "category": "finance",
+   "arrangement": "calculate",
+   "bytes": 431,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#1f6b45",
+     "soft": "#a7c2b0",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.47,
+     "strong_on_surface": 6.47,
+     "soft_on_surface": 1.91,
+     "soft_on_tilebg": 1.63,
+     "strong_vs_soft": 3.38
+    },
+    "dark": {
+     "strong": "#7fd6a8",
+     "soft": "#396359",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 10.56,
+     "strong_on_surface": 9.49,
+     "soft_on_surface": 2.44,
+     "soft_on_tilebg": 2.08,
+     "strong_vs_soft": 3.9
+    }
+   }
+  },
   "business": {
    "category": "business",
    "arrangement": "category",

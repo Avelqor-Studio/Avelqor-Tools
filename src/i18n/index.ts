@@ -9,6 +9,7 @@ import {
 } from "./config";
 import breakEvenEn from "./ui.breakeven.en.json";
 import deferredEn from "./ui.deferred.en.json";
+import dividendEn from "./ui.dividend.en.json";
 import en from "./ui.en.json";
 import inflationEn from "./ui.inflation.en.json";
 import marginEn from "./ui.margin.en.json";
@@ -55,6 +56,8 @@ type InflationUiKey = keyof typeof inflationEn;
 type CalculatorUiKey = keyof typeof breakEvenEn | keyof typeof roiEn;
 /** The VAT calculator's strings (ui.vat.en.json), registered by `./vat`. */
 type VatUiKey = keyof typeof vatEn;
+/** The dividend calculator's strings (ui.dividend.en.json), registered by `./dividend`. */
+type DividendUiKey = keyof typeof dividendEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -73,6 +76,7 @@ export type UiKey =
   | VatUiKey
   | TimeCardUiKey
   | OvertimeUiKey
+  | DividendUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -235,6 +239,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(vatEn),
     ...Object.keys(timeCardEn),
     ...Object.keys(overtimeEn),
+    ...Object.keys(dividendEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];

@@ -11,6 +11,7 @@ import type { CategoryId } from "../tools/types";
 import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
 import business from "./svg/business.svg?raw";
 import compoundInterest from "./svg/compound-interest.svg?raw";
+import dividendCalculator from "./svg/dividend-calculator.svg?raw";
 import education from "./svg/education.svg?raw";
 import exifRemove from "./svg/exif-remove.svg?raw";
 import finance from "./svg/finance.svg?raw";
@@ -44,6 +45,7 @@ export const TOOL_TILES = {
   "image-resize": imageResize,
   "inflation-calculator": inflationCalculator,
   "investment-calculator": investmentCalculator,
+  "dividend-calculator": dividendCalculator,
   "loan-calculator": loanCalculator,
   "markup-calculator": markupCalculator,
   "overtime-calculator": overtimeCalculator,

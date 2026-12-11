@@ -13,6 +13,7 @@ import { inStringScope } from "./index";
 import { askedBy, importGraph, SRC } from "./source-keys";
 import breakEven from "./ui.breakeven.en.json";
 import deferred from "./ui.deferred.en.json";
+import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import margin from "./ui.margin.en.json";
@@ -39,6 +40,7 @@ const CLIENT_KEYS = [
   takeHomeAu,
   timeCard,
   overtime,
+  dividend,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 
