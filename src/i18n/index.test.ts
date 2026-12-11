@@ -37,13 +37,13 @@ import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import arMargin from "./ui.margin.ar.json";
 import margin from "./ui.margin.en.json";
+import overtime from "./ui.overtime.en.json";
 import arRoi from "./ui.roi.ar.json";
 import roi from "./ui.roi.en.json";
 import arServer from "./ui.server.ar.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
-import overtime from "./ui.overtime.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
 

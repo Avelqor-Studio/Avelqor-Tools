@@ -16,11 +16,11 @@ import deferred from "./ui.deferred.en.json";
 import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import margin from "./ui.margin.en.json";
+import overtime from "./ui.overtime.en.json";
 import roi from "./ui.roi.en.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
-import overtime from "./ui.overtime.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
 
