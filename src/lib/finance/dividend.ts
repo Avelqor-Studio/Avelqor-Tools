@@ -59,7 +59,29 @@ export function validateDividend(input: DividendInput): DividendIssue[] {
     issues.push({ key: "frequency", code: "choice" });
   }
   if (typeof input.reinvest !== "boolean") issues.push({ key: "reinvest", code: "choice" });
+  // `total`: the inputs are valid one by one, but a result of either choice is not a finite number.
+  if (issues.length === 0 && !(allFinite(run(input, true)) && allFinite(run(input, false)))) {
+    issues.push({ key: "years", code: "total" });
+  }
   return issues;
+}
+
+/**
+ * Whether every amount of a run, its year rows included, is a finite number. The dividend per share
+ * is money while the share price may fall towards 0, so reinvesting at a collapsing price buys ever
+ * more shares and can run past the largest number a double holds.
+ */
+function allFinite(result: Run): boolean {
+  const amounts = [
+    result.value,
+    result.holding,
+    result.cash,
+    result.dividends,
+    result.tax,
+    result.finalYearGross,
+    ...result.yearly.flatMap((row) => [row.contributions, row.dividends, row.value]),
+  ];
+  return amounts.every(Number.isFinite);
 }
 
 interface DividendRow {
@@ -164,6 +186,9 @@ export interface DividendResult {
    * is chosen: what reinvesting adds (negative when the share price falls faster than it pays).
    */
   readonly reinvestDifference: number;
+  /** The final value with the dividends reinvested, and with them kept as cash. */
+  readonly reinvestedValue: number;
+  readonly cashValue: number;
   readonly yearly: readonly DividendRow[];
 }
 
@@ -186,6 +211,8 @@ export function calculateDividend(input: DividendInput): DividendResult {
     finalYearDividends: chosen.finalYearNet,
     yieldOnCost: totalInvested > 0 ? (chosen.finalYearGross / totalInvested) * 100 : 0,
     reinvestDifference: withReinvest.value - withCash.value,
+    reinvestedValue: withReinvest.value,
+    cashValue: withCash.value,
     yearly: chosen.yearly,
   };
 }

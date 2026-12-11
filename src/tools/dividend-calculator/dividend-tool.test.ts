@@ -51,7 +51,7 @@ describe("dividend page state", () => {
     const byPrice = values({ ...defaults(), source: "price", sharePrice: 50, dividendPerShare: 2 });
     expect(byPrice["dividendYield"]).toBe("4%");
     expect(byPrice["finalValue"]).toBe(typed["finalValue"]);
-    // 1.5 on 40 is 3.75 %: more decimals than a typed yield allows are fine here.
+    // 1 on 30 is 3.333… %: more decimals than a typed yield allows are fine here.
     expect(
       values({ ...defaults(), source: "price", sharePrice: 30, dividendPerShare: 1 })[
         "dividendYield"
@@ -67,6 +67,14 @@ describe("dividend page state", () => {
     if (over.ok) throw new Error("expected errors");
     expect(Object.fromEntries(over.errors)).toEqual({
       dividendPerShare: "Enter a dividend no larger than the share price.",
+    });
+  });
+
+  it("reports a result too large to show on the years", () => {
+    const outcome = evaluate({ ...defaults(), priceGrowth: -99 });
+    if (outcome.ok) throw new Error("expected errors");
+    expect(Object.fromEntries(outcome.errors)).toEqual({
+      years: "The result is too large to show. Use fewer years or smaller rates.",
     });
   });
 
@@ -94,7 +102,9 @@ describe("dividend page state", () => {
     const notes = Object.fromEntries(cash.items.map((item) => [item.key, item.note]));
     expect(notes["finalValue"]).toMatch(/^After 10 years: the shares plus \$[\d,.]+ of dividends/);
     expect(notes["totalDividends"]).toMatch(/^Every payment after tax\. Tax taken: \$[\d,.]+\.$/);
-    expect(notes["finalYearDividends"]).toMatch(/a month, after tax\.$/);
+    expect(notes["finalYearDividends"]).toMatch(
+      /^After tax: about \$[\d,.]+ a month on average\.$/,
+    );
   });
 
   it("writes the inputs that differ from the defaults into the link", () => {

@@ -9,7 +9,7 @@
   "dv.dividend": "Annual dividend per share",
   "dv.dividend.hint": "All the payments for one share in a year, before tax.",
   "dv.dividendGrowth": "Yearly dividend growth (%, optional)",
-  "dv.dividendGrowth.hint": "How much the dividend per share rises each year, from the second year on. Enter a negative number for a cut.",
+  "dv.dividendGrowth.hint": "How much the dividend per share rises each year, from the second year on. An example, not a forecast. Enter a negative number for a cut.",
   "dv.priceGrowth": "Yearly share price growth (%, optional)",
   "dv.priceGrowth.hint": "An example, not a forecast: prices go up and down. Enter a negative number for a fall.",
   "dv.frequency": "Dividends are paid",
@@ -26,8 +26,8 @@
   "dv.note.value.reinvest": "After {years}, with the dividends reinvested.",
   "dv.note.value.cash": "After {years}: the shares plus {cash} of dividends taken as cash.",
   "dv.result.income": "Dividends in the last year",
-  "dv.note.income": "About {amount} a month.",
-  "dv.note.income.tax": "About {amount} a month, after tax.",
+  "dv.note.income": "About {amount} a month on average.",
+  "dv.note.income.tax": "After tax: about {amount} a month on average.",
   "dv.result.total": "Total dividends",
   "dv.note.total": "Every payment, reinvested or taken as cash.",
   "dv.note.total.tax": "Every payment after tax. Tax taken: {tax}.",
@@ -39,7 +39,8 @@
   "dv.note.compare": "The value with the dividends reinvested minus the value with them taken as cash.",
   "dv.error.price": "Enter a share price above 0.",
   "dv.error.dividend": "Enter a dividend no larger than the share price.",
+  "dv.error.total": "The result is too large to show. Use fewer years or smaller rates.",
   "dv.col.dividends": "Dividends",
   "dv.col.value": "Value",
-  "dv.table.caption": "Money paid in, dividends and the portfolio value for each year."
+  "dv.table.caption": "Money paid in, dividends after any tax and the portfolio value for each year. Year 1 includes the starting amount."
 }

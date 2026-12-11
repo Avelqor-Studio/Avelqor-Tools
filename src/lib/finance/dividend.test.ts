@@ -163,6 +163,34 @@ describe("validateDividend", () => {
     ]);
   });
 
+  it("reports a result that is not a finite number on the years", () => {
+    // A fixed dividend reinvested while the price falls 99 % a year buys ever more shares, past
+    // the largest double within 10 years; the check covers either choice and any tax.
+    const collapse = { priceGrowth: -99, years: 10, frequency: "quarterly" } as const;
+    for (const overrides of [
+      { reinvest: true },
+      { reinvest: true, dividendTax: 15 },
+      { reinvest: false },
+    ]) {
+      expect(validateDividend(input({ ...collapse, ...overrides }))).toEqual([
+        { key: "years", code: "total" },
+      ]);
+    }
+    expect(() => calculateDividend(input({ ...collapse, reinvest: true }))).toThrow(RangeError);
+    // Shorter, the same fall stays finite in every amount.
+    const short = calculateDividend(
+      input({ ...collapse, years: 3, reinvest: true, dividendTax: 15 }),
+    );
+    const amounts = [
+      short.finalValue,
+      short.totalDividends,
+      short.totalTax,
+      short.reinvestDifference,
+      ...short.yearly.flatMap((row) => [row.contributions, row.dividends, row.value]),
+    ];
+    expect(amounts.every(Number.isFinite)).toBe(true);
+  });
+
   it("throws on invalid input", () => {
     expect(() => calculateDividend(input({ years: 0 }))).toThrow(RangeError);
   });

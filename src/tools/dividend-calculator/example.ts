@@ -51,8 +51,15 @@ const COMPARE = ["cash", "monthly", "flat"] as const;
 
 /** The money figures of a run and its yield on cost, the only numbers the copy refers to. */
 function headline(result: DividendResult) {
-  const { yearly: _yearly, totalTax: _tax, ...figures } = result;
-  return { ...figures, monthlyIncome: result.finalYearDividends / 12 };
+  const { yearly: _yearly, totalTax: _tax, reinvestedValue, cashValue, ...figures } = result;
+  // The difference of the two values as the copy shows them (to the cent), so a reader who
+  // subtracts them gets the same figure.
+  const cents = (value: number) => Math.round(value * 100);
+  return {
+    ...figures,
+    reinvestDifference: (cents(reinvestedValue) - cents(cashValue)) / 100,
+    monthlyIncome: result.finalYearDividends / 12,
+  };
 }
 
 export const example: ToolExample = {

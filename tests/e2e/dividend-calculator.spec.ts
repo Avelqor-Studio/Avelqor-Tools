@@ -76,6 +76,9 @@ function simulate(plan: Plan) {
   return { value: shares * price + cash, cash, lastYear };
 }
 
+/** The difference of two values as the page shows them, to the cent. */
+const shownDifference = (a: number, b: number) => (Math.round(a * 100) - Math.round(b * 100)) / 100;
+
 test("shows the dividend page: sections, computed example, sources, notice", async ({
   page,
   cspViolations,
@@ -84,7 +87,7 @@ test("shows the dividend page: sections, computed example, sources, notice", asy
   await expect(page).toHaveTitle("Dividend Calculator: DRIP, Yield and Income Over Time");
   await expect(page.getByRole("heading", { level: 1, name: "Dividend Calculator" })).toBeVisible();
   for (const name of [
-    "How the calculator works",
+    "How it works",
     "Reinvesting dividends (DRIP) or taking the cash",
     "Dividend yield",
     "The formulas",
@@ -101,7 +104,7 @@ test("shows the dividend page: sections, computed example, sources, notice", asy
   await expect(result(page, "finalYearDividends")).toHaveText(money.format(reinvested.lastYear));
   await expect(result(page, "totalInvested")).toHaveText("$22,000.00");
   await expect(result(page, "reinvestDifference")).toHaveText(
-    money.format(reinvested.value - cash.value),
+    money.format(shownDifference(reinvested.value, cash.value)),
   );
   await expect(result(page, "dividendYield")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /calculate/i })).toHaveCount(0);
@@ -135,6 +138,58 @@ test("works out the yield from a share price and a dividend", async ({ page }) =
   expect(problems).toEqual([]);
 });
 
+test("works by keyboard: fill, switch the dividend source, read the result and download", async ({
+  page,
+}) => {
+  await openTool(page, PAGE, USD);
+  await field(page, "Starting amount").focus();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("20000");
+  await page.keyboard.press("Tab");
+  await expect(field(page, "Monthly contribution")).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("0");
+  // Tab enters the radio group on its checked option; an arrow key moves and checks.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("radio", { name: "A yield (%)" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const byPrice = page.getByRole("radio", { name: "A share price and dividend" });
+  await expect(byPrice).toBeFocused();
+  await expect(byPrice).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(field(page, "Share price")).toBeFocused();
+  await page.keyboard.type("50");
+  await page.keyboard.press("Tab");
+  await expect(field(page, "Annual dividend per share")).toBeFocused();
+  await page.keyboard.type("2");
+  await page.keyboard.press("Tab");
+  // 2 on 50 is 4 %, the default yield, on the new amounts.
+  await expect(result(page, "dividendYield")).toHaveText("4%");
+  await expect(result(page, "finalValue")).toHaveText(
+    money.format(simulate({ ...DEFAULTS, start: 20_000, monthly: 0 }).value),
+  );
+  await expect(page.locator("[data-announcer]")).toContainText("$", { timeout: 5000 });
+
+  await download(page).focus();
+  const file = page.waitForEvent("download");
+  await page.keyboard.press("Enter");
+  expect((await file).suggestedFilename()).toBe("dividend-plan.csv");
+});
+
+test("reports a result too large to show when a reinvested price collapses", async ({ page }) => {
+  await openTool(page, PAGE, USD);
+  await priceGrowth(page).fill("-99");
+  await expect(
+    page.getByText("The result is too large to show. Use fewer years or smaller rates."),
+  ).toBeVisible();
+  await expect(result(page, "finalValue")).toHaveCount(0);
+  // One year stays small enough that both sums agree to the cent.
+  await years(page).fill("1");
+  await expect(result(page, "finalValue")).toHaveText(
+    money.format(simulate({ ...DEFAULTS, priceGrowth: -99, years: 1 }).value),
+  );
+});
+
 test("takes the dividends as cash, with a tax, and a falling share price", async ({ page }) => {
   const problems = await openTool(page, PAGE, USD);
   await page.getByRole("radio", { name: "No, take them as cash" }).check();
@@ -147,7 +202,7 @@ test("takes the dividends as cash, with a tax, and a falling share price", async
     page.getByText(`the shares plus ${money.format(kept.cash)} of dividends taken as cash`),
   ).toBeVisible();
   await expect(result(page, "reinvestDifference")).toHaveText(
-    money.format(simulate({ ...plan, reinvest: true }).value - kept.value),
+    money.format(shownDifference(simulate({ ...plan, reinvest: true }).value, kept.value)),
   );
   expect(problems).toEqual([]);
 });

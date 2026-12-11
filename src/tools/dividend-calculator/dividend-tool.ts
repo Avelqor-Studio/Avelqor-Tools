@@ -4,6 +4,7 @@
 import "../../i18n/dividend";
 import { t, type UiKey } from "../../i18n";
 import { CURRENCY_CODES } from "../../lib/finance";
+import { fromMinor, toMinor } from "../../lib/finance/currency";
 import {
   calculateDividend,
   DIVIDEND_RULES,
@@ -34,8 +35,8 @@ const SOURCES = ["yield", "price"] as const;
 const FREQUENCY_VALUES = Object.keys(FREQUENCIES) as (keyof typeof FREQUENCIES)[];
 const REINVEST = ["yes", "no"] as const;
 
-/** A share price and a dividend per share: amounts, from above 0 for the price. */
-const PRICE_RULE: NumberRule = { min: 0, max: 1_000_000_000 };
+/** A share price and a dividend per share: amounts, from above 0 for the price; 3 decimals, as the link keeps. */
+const PRICE_RULE: NumberRule = { min: 0, max: 1_000_000_000, decimals: 3 };
 
 /** Amounts and rates take up to 3 decimals, the most any ISO 4217 minor unit has. */
 const number = (min: number, max: number, value: number) =>
@@ -217,7 +218,7 @@ const FIELD_SPECS: readonly GrowthFieldSpec[] = [
 
 const WHOLE: IssueWording = { range: "gr.error.whole", decimals: "gr.error.whole" };
 const WORDING: Partial<Record<PageKey, IssueWording>> = {
-  years: WHOLE,
+  years: { ...WHOLE, total: "dv.error.total" },
   sharePrice: { zero: "dv.error.price" },
   dividendPerShare: { exceeds: "dv.error.dividend" },
 };
@@ -234,7 +235,7 @@ const calculateOnce = lastResult(calculateDividend);
 export const config: GrowthToolConfig = {
   codec,
   fields: FIELD_SPECS,
-  evaluate(draft, { locale, format }) {
+  evaluate(draft, { currency, locale, format }) {
     const source = yieldOf(draft);
     const input = toInput(draft, source.value);
     // The yield's own issues come from the fields it is typed or worked out in.
@@ -317,7 +318,13 @@ export const config: GrowthToolConfig = {
       {
         key: "reinvestDifference",
         label: label("dv.result.compare"),
-        value: format.money(result.reinvestDifference),
+        // From the two values as shown, so subtracting them by hand gives the same last digit.
+        value: format.money(
+          fromMinor(
+            toMinor(result.reinvestedValue, currency) - toMinor(result.cashValue, currency),
+            currency,
+          ),
+        ),
         note: label("dv.note.compare"),
       },
     );
