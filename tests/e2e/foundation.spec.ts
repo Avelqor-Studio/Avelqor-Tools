@@ -141,6 +141,7 @@ test.describe("Tools directory", () => {
       "Markup Calculator",
       "Break-Even Calculator",
       "VAT Calculator",
+      "Time Card Calculator",
     ])
       await expect(business.getByRole("link", { name, exact: true })).toBeVisible();
     const qr = page.locator("section#qr");

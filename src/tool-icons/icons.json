@@ -840,6 +840,36 @@
      "strong_vs_soft": 5.11
     }
    }
+  },
+  "time-card-calculator": {
+   "category": "business",
+   "arrangement": "calculate",
+   "bytes": 377,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#2e5496",
+     "soft": "#a7b9d6",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 7.43,
+     "strong_on_surface": 7.43,
+     "soft_on_surface": 1.99,
+     "soft_on_tilebg": 1.64,
+     "strong_vs_soft": 3.73
+    },
+    "dark": {
+     "strong": "#96b5f0",
+     "soft": "#3d475b",
+     "glyph": "#161616",
+     "glyph_on_strong": 8.76,
+     "strong_on_surface": 9.53,
+     "soft_on_surface": 2.12,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.49
+    }
+   }
   }
  }
 }

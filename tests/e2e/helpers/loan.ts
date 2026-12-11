@@ -108,10 +108,14 @@ export async function openTool(page: Page, path: string, hash: string): Promise<
 export const waitForIsland = (page: Page) =>
   page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
 
-/** Sources are https links, the YMYL notice is there, axe passes in both modes, CSP is clean. */
+/**
+ * Sources are https links, the page notice is there (the finance or tax one unless `notice` is
+ * given), axe passes in both modes, CSP is clean.
+ */
 export async function expectTrustworthyPage(
   page: Page,
   cspViolations: readonly CspViolation[],
+  notice: RegExp = /not financial (?:or tax )?advice/,
 ): Promise<void> {
   const sources = page
     .locator("h2", { hasText: "Sources" })
@@ -121,7 +125,7 @@ export async function expectTrustworthyPage(
     .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
   expect(hrefs.length).toBeGreaterThanOrEqual(3);
   for (const href of hrefs) expect(href).toMatch(/^https:\/\//);
-  await expect(page.getByRole("note")).toContainText(/not financial (?:or tax )?advice/);
+  await expect(page.getByRole("note")).toContainText(notice);
   await expect(page.locator("main")).not.toContainText("{{");
 
   await expectNoAxeViolations(page);

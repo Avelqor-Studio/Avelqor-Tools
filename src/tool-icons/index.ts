@@ -31,6 +31,7 @@ import roiCalculator from "./svg/roi-calculator.svg?raw";
 import savingsGoalCalculator from "./svg/savings-goal-calculator.svg?raw";
 import text from "./svg/text.svg?raw";
 import time from "./svg/time.svg?raw";
+import timeCardCalculator from "./svg/time-card-calculator.svg?raw";
 import vatCalculator from "./svg/vat-calculator.svg?raw";
 
 /** Tool tiles by key; `ToolMeta.tile` names one. */
@@ -51,6 +52,7 @@ export const TOOL_TILES = {
   "retirement-calculator": retirementCalculator,
   "roi-calculator": roiCalculator,
   "savings-goal-calculator": savingsGoalCalculator,
+  "time-card-calculator": timeCardCalculator,
   "vat-calculator": vatCalculator,
 } as const satisfies Readonly<Record<string, string>>;
 
