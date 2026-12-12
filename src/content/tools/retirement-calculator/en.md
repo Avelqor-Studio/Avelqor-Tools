@@ -69,7 +69,7 @@ A retirement calculator estimates what you will have saved when you stop working
 
 ## How to use the calculator
 
-1. Enter your Current age, Retirement age and Plan until age: the age your money should last to.
+1. Enter your Current age, Retirement age and Plan until age: the age your money should last to. The [age calculator](/age-calculator/) gives your exact age from your date of birth.
 2. Enter your Current retirement savings (optional): your savings, pension pot or other retirement account today. Enter your Monthly contribution, with any employer contributions included.
 3. Enter the Monthly income wanted in retirement and any Pension or other retirement income (monthly, optional), both in today's money.
 4. Enter the Expected annual return before retirement (%), the Expected annual return in retirement (%) and the Inflation rate (%, optional). These are your assumptions: try more than one.

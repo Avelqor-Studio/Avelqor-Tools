@@ -29,6 +29,7 @@ import {
   tParts,
   useSampleStrings,
 } from "./index";
+import age from "./ui.age.en.json";
 import arClient from "./ui.ar.json";
 import barcode from "./ui.barcode.en.json";
 import arBreakEven from "./ui.breakeven.ar.json";
@@ -69,6 +70,7 @@ const ALL_KEYS = [
   ...Object.keys(overtime),
   ...Object.keys(dividend),
   ...Object.keys(barcode),
+  ...Object.keys(age),
 ];
 
 /**
@@ -1002,5 +1004,32 @@ describe("barcode generator strings", () => {
     expect(current.t("bc.result")).toBe(barcode["bc.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("bc.result");
+  });
+});
+
+describe("age calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+    };
+    expect(Object.keys(age).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./age");
+    expect(current.t("ag.result")).toBe(age["ag.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("ag.result");
   });
 });
