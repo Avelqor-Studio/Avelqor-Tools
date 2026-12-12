@@ -271,6 +271,36 @@
     }
    }
   },
+  "barcode-generator": {
+   "category": "qr",
+   "arrangement": "generate",
+   "bytes": 473,
+   "layers": 3,
+   "elements": 5,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#3b4247",
+     "soft": "#abaeb1",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 10.21,
+     "strong_on_surface": 10.21,
+     "soft_on_surface": 2.23,
+     "soft_on_tilebg": 1.71,
+     "strong_vs_soft": 4.58
+    },
+    "dark": {
+     "strong": "#c3cbd0",
+     "soft": "#525f67",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 11.16,
+     "strong_on_surface": 10.03,
+     "soft_on_surface": 2.51,
+     "soft_on_tilebg": 1.99,
+     "strong_vs_soft": 4.0
+    }
+   }
+  },
   "compound-interest": {
    "category": "finance",
    "arrangement": "calculate",

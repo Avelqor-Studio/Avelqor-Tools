@@ -147,7 +147,12 @@ test.describe("Tools directory", () => {
     ])
       await expect(business.getByRole("link", { name, exact: true })).toBeVisible();
     const qr = page.locator("section#qr");
-    for (const name of ["QR Code Generator", "WiFi QR Code Generator", "Contact QR Code Generator"])
+    for (const name of [
+      "QR Code Generator",
+      "WiFi QR Code Generator",
+      "Contact QR Code Generator",
+      "Barcode Generator",
+    ])
       await expect(qr.getByRole("link", { name, exact: true })).toBeVisible();
   });
 
@@ -402,7 +407,7 @@ test.describe("header navigation, desktop", () => {
     await expect(panel.locator("a.hub-link")).toHaveAttribute("href", "/qr/");
     // The link's text is the category name; the count sits beside it.
     await expect(panel.locator("a.hub-link")).toHaveText("QR codes");
-    await expect(panel.locator(".hub > .hub-text > .count")).toHaveText("3 tools");
+    await expect(panel.locator(".hub > .hub-text > .count")).toHaveText("4 tools");
     const hub = await panel.locator(".hub").boundingBox();
     expect(hub?.height).toBeGreaterThanOrEqual(44);
     // The stretched link covers the row: a click on the count follows it.
@@ -416,7 +421,7 @@ test.describe("header navigation, desktop", () => {
       [(count?.x ?? 0) + 2, (count?.y ?? 0) + 2],
     );
     expect(hit).toBe("/qr/");
-    await expect(panel.locator("a.tool-link")).toHaveCount(3);
+    await expect(panel.locator("a.tool-link")).toHaveCount(4);
     // Compact and anchored: under its own item, never the page's width.
     const item = await summary.boundingBox();
     const box = await panel.boundingBox();
@@ -631,11 +636,11 @@ test.describe("search dialog", () => {
       await page.locator("#site-nav a.tool-link").count(),
     );
     await page.keyboard.type("qr");
-    await expect(dialog.locator("li:not([hidden])")).toHaveCount(3);
+    await expect(dialog.locator("li:not([hidden])")).toHaveCount(4);
     await expect(dialog.getByRole("group", { name: "QR codes" })).toBeVisible();
     await expect(dialog.getByRole("group", { name: "Finance" })).toBeHidden();
     await expect(dialog.locator("mark").first()).toHaveText(/qr/i);
-    await expect(dialog.getByRole("status")).toHaveText("3 tools found.");
+    await expect(dialog.getByRole("status")).toHaveText("4 tools found.");
     await expectNoAxeViolations(page, { legacy: true, targetSize: true });
   });
 

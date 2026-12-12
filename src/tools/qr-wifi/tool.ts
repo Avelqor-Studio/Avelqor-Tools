@@ -11,7 +11,7 @@ const tool: ToolMeta = {
   release: 1,
   slugs: { en: "wifi-qr-code" },
   strings: ["qr"],
-  related: ["qr-generator", "qr-vcard"],
+  related: ["qr-generator", "qr-vcard", "barcode-generator"],
   nextStep: null,
   example: qrExample("wifi"),
   stateKeys: STATE_KEYS,
