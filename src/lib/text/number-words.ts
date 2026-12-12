@@ -88,8 +88,11 @@ const TENS = [
 
 /** Spaces a number may be grouped with: a space, a no-break space, a narrow no-break space. */
 const SPACES = /[ \u00a0\u202f]/gu;
-/** A sign, a currency symbol and the digits, in either order of sign and symbol. */
-const SHAPE = /^([+-]?)\s*([$£€]?)\s*([+-]?)([\d.][\d,. \u00a0\u202f]*)$/u;
+/**
+ * A sign (a hyphen-minus or the minus sign U+2212), a currency symbol and the digits, in either
+ * order of sign and symbol.
+ */
+const SHAPE = /^([+\u2212-]?)\s*([$£€]?)\s*([+\u2212-]?)([\d.][\d,. \u00a0\u202f]*)$/u;
 /** Digits grouped in threes by one kind of separator, or not grouped at all. */
 const GROUPED = /^\d{1,3}(?:(,|[ \u00a0\u202f])\d{3})?(?:\1\d{3})*$/u;
 const PLAIN = /^\d+$/u;
@@ -129,7 +132,7 @@ export function parseNumber(text: string, maxDecimals: number = MAX_DECIMALS): P
   return {
     ok: true,
     value: {
-      negative: (signBefore || signAfter) === "-" && !zero,
+      negative: (signBefore || signAfter) !== "+" && (signBefore || signAfter) !== "" && !zero,
       integer,
       fraction,
       symbol: symbol as CurrencySymbol,

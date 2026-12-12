@@ -28,14 +28,15 @@
   "nw.check.note": "The amount line of a US check: the word DOLLARS is printed after it.",
   "nw.copyWords": "Copy words",
   "nw.wordsCopied": "Words copied.",
-  "nw.copyWordsFailed": "The words could not be copied. Select them and copy them instead.",
+  "nw.copyWordsFailed": "The words could not be copied. Try again, or select the words and copy them.",
   "nw.error.empty": "Enter a number.",
   "nw.error.format": "Enter a number in digits, such as 1,234.56.",
   "nw.error.separator": "Use a point for decimals. Commas and spaces only separate thousands, in groups of 3 digits.",
   "nw.error.tooLarge": "Enter a number with at most {max} digits before the point.",
   "nw.error.tooManyDecimals": "Enter at most {max} digits after the point.",
-  "nw.error.cents": "An amount of money has at most 2 digits after the point. Round it to the cent, or choose Words.",
+  "nw.error.cents": "An amount of money has at most 2 digits after the point. Round it to 2 decimal places, or choose Words.",
   "nw.error.negative": "An amount of money can't be negative here. Choose Words to write a negative number.",
-  "nw.error.symbol": "The number starts with {symbol}, but the currency is {currency}. Choose the matching currency, or leave out the symbol.",
+  "nw.error.symbol": "The number starts with {symbol}, but Currency is set to {currency}. Choose the matching currency, or leave out the symbol.",
+  "nw.error.checkSymbol": "A check amount is written in dollars. Leave out the {symbol}, or choose Amount.",
   "nw.link.invalid": "Fix the number to copy a link."
 }

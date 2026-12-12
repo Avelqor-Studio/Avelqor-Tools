@@ -110,13 +110,22 @@ export function evaluate(draft: WordsDraft, locale: Locale): WordsOutcome {
     const max = numbers(locale).format(
       parsed.error === "tooLarge" ? MAX_INTEGER_DIGITS : MAX_DECIMALS,
     );
-    return { ok: false, error: t(key as UiKey, { max }, locale) };
+    const error = t(key as UiKey, { max }, locale);
+    // "1.500" as money: in much of Europe that groups thousands, so say what to type for them
+    // rather than only asking for the amount to be rounded to a thousandth of it.
+    const wide = parsed.error === "tooManyDecimals" ? parseNumber(draft.number) : null;
+    const thousands = wide?.ok ? hint(wide.value, locale) : null;
+    return { ok: false, error: thousands ? `${error} ${thousands}` : error };
   }
   const value = parsed.value;
   if (money && value.negative) return { ok: false, error: t("nw.error.negative", {}, locale) };
   // A symbol typed in front must match the currency the words name: "£12" never becomes dollars.
-  if (draft.style === "currency" && value.symbol !== "") {
-    if (value.symbol !== CURRENCY_SYMBOLS[draft.currency]) {
+  // A check's amount line is in dollars, so only $ goes with it.
+  if (value.symbol !== "" && draft.style !== "words") {
+    if (draft.style === "check" && value.symbol !== "$") {
+      return { ok: false, error: t("nw.error.checkSymbol", { symbol: value.symbol }, locale) };
+    }
+    if (draft.style === "currency" && value.symbol !== CURRENCY_SYMBOLS[draft.currency]) {
       const currency = t(`nw.currency.${draft.currency}` as UiKey, {}, locale);
       return {
         ok: false,
@@ -125,22 +134,21 @@ export function evaluate(draft: WordsDraft, locale: Locale): WordsOutcome {
     }
   }
   const words = letterCase(writeWords(value, draft), draft.letterCase);
-  return {
-    ok: true,
-    value,
-    view: { words, read: groupedNumber(value), pointHint: hint(value, draft, locale) },
-  };
+  const pointHint = draft.style === "words" ? hint(value, locale) : null;
+  return { ok: true, value, view: { words, read: groupedNumber(value), pointHint } };
 }
 
-/** "1.500" in the Words style: the thousands it may have meant, "1,500". */
-function hint(value: ParsedNumber, draft: WordsDraft, locale: Locale): string | null {
-  if (draft.style !== "words" || value.grouped || value.fraction.length !== 3) return null;
+/**
+ * An ungrouped number with 1 to 3 digits, not 0, then a point and exactly 3 digits ("1.500"):
+ * the thousands it may have meant, "If you meant 1,500, …". Null for any other number.
+ */
+function hint(value: ParsedNumber, locale: Locale): string | null {
+  if (value.grouped || value.fraction.length !== 3) return null;
   if (value.integer === "0" || value.integer.length > 3) return null;
   const thousands = groupedNumber({
     ...value,
     integer: `${value.integer}${value.fraction}`,
     fraction: "",
-    negative: false,
     symbol: "",
   });
   return t("nw.pointHint", { number: thousands }, locale);

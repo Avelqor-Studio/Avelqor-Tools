@@ -19,6 +19,7 @@ const radio = (page: Page, name: string) => page.getByRole("radio", { name, exac
 const words = (page: Page) => page.locator('[data-result="words"]');
 const read = (page: Page) => page.locator('[data-result="read"]');
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const isWebkit = (page: Page) => page.context().browser()?.browserType().name() === "webkit";
 const british = (page: Page) => page.getByRole("checkbox", { name: /British style/ });
 
 /** Replaces the clipboard with a recorder, so Copy words and Copy link can be read back. */
@@ -89,9 +90,13 @@ test("shows the page: sections, computed example, sources, notice, axe, CSP", as
   await expectNoAxeViolations(page);
   // WebKit reports an empty inline style on a native select (the Letter case field), as on the
   // barcode generator; anything else fails.
+  const webkit = isWebkit(page);
   const webkitSelects = cspViolations.filter(
     (v) =>
-      v.effectiveDirective === "style-src-attr" && v.blockedURI === "inline" && v.sample === "",
+      webkit &&
+      v.effectiveDirective === "style-src-attr" &&
+      v.blockedURI === "inline" &&
+      v.sample === "",
   );
   expect(cspViolations.filter((v) => !webkitSelects.includes(v))).toEqual([]);
   expect(problems).toEqual([]);
@@ -163,7 +168,7 @@ test("shows a message under the number and removes the words", async ({ page }) 
 
   await number(page).fill("£12");
   await radio(page, "Amount").check();
-  await expect(page.getByText(/starts with £, but the currency is US dollar/)).toBeVisible();
+  await expect(page.getByText(/starts with £, but Currency is set to US dollar/)).toBeVisible();
   await radio(page, "Words").check();
   await number(page).fill("1.500");
   await expect(words(page)).toHaveText("one point five zero zero");
@@ -175,6 +180,10 @@ test("shows a message under the number and removes the words", async ({ page }) 
   await expect(words(page)).toHaveText("minus twelve point three four five");
   await radio(page, "Amount").check();
   await expect(page.getByText(/An amount of money has at most 2 digits/)).toBeVisible();
+  await number(page).fill("1.500");
+  await expect(
+    page.getByText(/Round it to 2 decimal places, or choose Words\. .*If you meant 1,500/),
+  ).toBeVisible();
   await number(page).fill("-12.34");
   await expect(page.getByText(/An amount of money can't be negative here/)).toBeVisible();
   await number(page).fill("12.34");
@@ -260,10 +269,12 @@ test("makes no request carrying user data while typing and copying", async ({ pa
   });
 });
 
-test("is listed on the Text hub and linked from the other text tools", async ({ page }) => {
+test("is listed on the Text hub and linked from the text tools and the VAT calculator", async ({
+  page,
+}) => {
   await page.goto("/text/");
   await expect(page.getByRole("link", { name: /Number to Words/ }).first()).toBeVisible();
-  for (const path of ["/word-counter/", "/text-compare/"]) {
+  for (const path of ["/word-counter/", "/text-compare/", "/vat-calculator/"]) {
     await page.goto(path);
     await expect(
       page

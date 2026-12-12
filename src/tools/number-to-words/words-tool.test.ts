@@ -79,7 +79,8 @@ describe("evaluate", () => {
       return outcome.ok ? outcome.view.pointHint : "error";
     };
     expect(hint("1.500")).toBe(t("nw.pointHint", { number: "1,500" }));
-    expect(hint("-250.000")).toBe(t("nw.pointHint", { number: "250,000" }));
+    expect(hint("-250.000")).toBe(t("nw.pointHint", { number: "-250,000" }));
+    expect(hint("1.500", "currency")).toBe("error");
     for (const number of ["1.5", "1.5000", "0.500", "1,000.500", "1000.500"]) {
       expect(hint(number), number).toBeNull();
     }
@@ -91,8 +92,16 @@ describe("evaluate", () => {
     expect(error({ number: "1,5" })).toBe(t("nw.error.separator"));
     expect(error({ number: "1".repeat(22) })).toBe(t("nw.error.tooLarge", { max: "21" }));
     expect(error({ number: "0.12345678901" })).toBe(t("nw.error.tooManyDecimals", { max: "10" }));
-    expect(error({ number: "1.005", style: "currency" })).toBe(t("nw.error.cents"));
-    expect(error({ number: "1.005", style: "check" })).toBe(t("nw.error.cents"));
+    expect(error({ number: "1.005", style: "currency" })).toContain(t("nw.error.cents"));
+    expect(error({ number: "1.005", style: "check" })).toBe(
+      `${t("nw.error.cents")} ${t("nw.pointHint", { number: "1,005" })}`,
+    );
+    expect(error({ number: "0.005", style: "currency" })).toBe(t("nw.error.cents"));
+    expect(error({ number: "1.0055", style: "currency" })).toBe(t("nw.error.cents"));
+    expect(error({ number: "€12", style: "check" })).toBe(
+      t("nw.error.checkSymbol", { symbol: "€" }),
+    );
+    expect(words({ number: "\u22125" })).toBe("minus five");
     expect(error({ number: "-5", style: "currency" })).toBe(t("nw.error.negative"));
     expect(error({ number: "-5", style: "check" })).toBe(t("nw.error.negative"));
   });
@@ -173,7 +182,7 @@ describe("example", () => {
     });
     expect(Object.keys(result["scales"] ?? {})).toHaveLength(6);
     expect(result["limits"]).toMatchObject({ digits: "21", decimals: "10" });
-    expect(result["limits"]?.["largest"]).toMatch(/^nine hundred ninety-nine quintillion /u);
+    expect(result["limits"]?.["largest"]).toBe("nine hundred ninety-nine quintillion");
   });
 
   it("names the input it cannot use", () => {

@@ -80,7 +80,8 @@ export const example: ToolExample = {
     out["limits"] = {
       digits: integer.format(MAX_INTEGER_DIGITS),
       decimals: integer.format(MAX_DECIMALS),
-      largest: integerWords("9".repeat(MAX_INTEGER_DIGITS), { and: false }),
+      // "The largest number starts nine hundred ninety-nine quintillion".
+      largest: integerWords(`999${"0".repeat(MAX_INTEGER_DIGITS - 3)}`, { and: false }),
     };
     return out;
   },
