@@ -120,10 +120,10 @@ test.describe("header disclosures", () => {
     await expect(theme).not.toHaveAttribute("open", "");
   });
 
-  test("one header menu open at a time: a category and Theme", async ({ page }) => {
+  test("one header menu open at a time: Tools and Theme", async ({ page }) => {
     await page.goto("/dev/fixtures/home/en-12/");
     await chromeReady(page);
-    const tools = page.locator("header details.category").first();
+    const tools = page.locator("header details.tools-menu");
     const theme = page.locator("header details.theme-menu");
     await tools.locator("summary").click();
     await expect(tools).toHaveAttribute("open", "");

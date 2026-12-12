@@ -265,6 +265,40 @@
       margin-block-start: calc(-1 * var(--space-2));
     }
 
+    /* Fields side by side in a grid marked .field-row: the label, hint, control and error of each
+       field take one row each, shared across the columns through subgrid, so a hint on one field
+       never pushes its control below its neighbour's. The error is always the last child and the
+       control the one before it. */
+    :global(.field-row) > .field {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    :global(.field-row) > .field > .label {
+      grid-row: 1;
+    }
+
+    :global(.field-row) > .field > .hint {
+      grid-row: 2;
+      margin-block-start: var(--space-2);
+    }
+
+    :global(.field-row) > .field > :nth-last-child(2) {
+      grid-row: 3;
+      margin-block-start: var(--space-2);
+    }
+
+    :global(.field-row) > .field > .error {
+      grid-row: 4;
+      margin-block-start: var(--space-2);
+    }
+
+    :global(.field-row) > .field > .error-empty {
+      margin-block-start: 0;
+    }
+
     .error-icon {
       display: inline-flex;
       flex-shrink: 0;

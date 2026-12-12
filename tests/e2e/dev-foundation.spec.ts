@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "./fixtures";
 import { expectNoAxeViolations } from "./helpers/axe";
-import { expectPanelsInViewport } from "./helpers/menu-panels";
+import { expectToolsPanelInViewport } from "./helpers/menu-panels";
 
 // Runs in the `dev-pages` project against `astro dev`: the labelled foundation fixtures
 // (src/pages/dev/_fixtures/). Sample tools and unreviewed sample
@@ -168,8 +168,8 @@ test("dist/ holds none of the fixture routes", () => {
 });
 
 test.describe("header panels, right to left", () => {
-  test("each panel stays inside the viewport at 1120, 1280 and 1440 px", async ({ page }) => {
-    await expectPanelsInViewport(page, "/dev/fixtures/home/ar-12/");
+  test("the Tools panel stays inside the viewport at 768, 1024 and 1280 px", async ({ page }) => {
+    await expectToolsPanelInViewport(page, "/dev/fixtures/home/ar-12/");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
 });

@@ -149,7 +149,7 @@
     <p class="link-issues" role="status">{t("ln.linkIssues", {}, locale)}</p>
   {/if}
 
-  <div class="inputs" oninput={changed} onchange={changed}>
+  <div class="inputs field-row" oninput={changed} onchange={changed}>
     <Field
       type="date"
       label={t("ag.birth", {}, locale)}
