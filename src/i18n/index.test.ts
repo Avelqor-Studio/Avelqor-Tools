@@ -42,6 +42,7 @@ import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import arMargin from "./ui.margin.ar.json";
 import margin from "./ui.margin.en.json";
+import numberWords from "./ui.numberwords.en.json";
 import overtime from "./ui.overtime.en.json";
 import arRoi from "./ui.roi.ar.json";
 import roi from "./ui.roi.en.json";
@@ -79,6 +80,7 @@ const ALL_KEYS = [
   ...Object.keys(daysFromToday),
   ...Object.keys(wordCounter),
   ...Object.keys(textCompare),
+  ...Object.keys(numberWords),
 ];
 
 /**
@@ -1159,5 +1161,37 @@ describe("text compare strings", () => {
     expect(current.t("tx.result")).toBe(textCompare["tx.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("tx.result");
+  });
+});
+
+describe("number to words strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+      ...daysBetween,
+      ...daysFromToday,
+      ...wordCounter,
+      ...textCompare,
+    };
+    expect(Object.keys(numberWords).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./number-to-words");
+    expect(current.t("nw.result")).toBe(numberWords["nw.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("nw.result");
   });
 });

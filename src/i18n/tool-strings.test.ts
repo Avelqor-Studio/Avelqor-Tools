@@ -21,6 +21,7 @@ import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
 import inflation from "./ui.inflation.en.json";
 import margin from "./ui.margin.en.json";
+import numberWords from "./ui.numberwords.en.json";
 import overtime from "./ui.overtime.en.json";
 import roi from "./ui.roi.en.json";
 import server from "./ui.server.en.json";
@@ -53,6 +54,7 @@ const CLIENT_KEYS = [
   daysFromToday,
   wordCounter,
   textCompare,
+  numberWords,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

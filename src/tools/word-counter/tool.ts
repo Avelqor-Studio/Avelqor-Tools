@@ -4,8 +4,8 @@ import { STATE_KEYS } from "./word-tool";
 
 // Words, characters, sentences, paragraphs, reading times and pages in a text, counted as it is
 // typed. English only. No share link: the text never goes into the address. `related`: text
-// compare (the other text tool), the date tools (a due date, the days left to a deadline), then
-// tools for what is published with a text (images, photo data).
+// compare and number to words (the other text tools), the date tools (a due date, the days left
+// to a deadline), then tools for what is published with a text (images, photo data).
 const tool: ToolMeta = {
   id: "word-counter",
   category: "text",
@@ -14,6 +14,7 @@ const tool: ToolMeta = {
   strings: ["wc"],
   related: [
     "text-compare",
+    "number-to-words",
     "days-from-today",
     "days-between-dates",
     "image-resizer",

@@ -26,6 +26,7 @@ import inflationCalculator from "./svg/inflation-calculator.svg?raw";
 import investmentCalculator from "./svg/investment-calculator.svg?raw";
 import loanCalculator from "./svg/loan-calculator.svg?raw";
 import markupCalculator from "./svg/markup-calculator.svg?raw";
+import numberToWords from "./svg/number-to-words.svg?raw";
 import overtimeCalculator from "./svg/overtime-calculator.svg?raw";
 import profitMarginCalculator from "./svg/profit-margin-calculator.svg?raw";
 import qr from "./svg/qr.svg?raw";
@@ -49,6 +50,7 @@ export const TOOL_TILES = {
   "days-from-today": daysFromToday,
   "word-counter": wordCounter,
   "text-compare": textCompare,
+  "number-to-words": numberToWords,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,

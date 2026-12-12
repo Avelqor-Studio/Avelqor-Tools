@@ -7,6 +7,7 @@ import {
   Clock,
   Diff,
   FileImage,
+  LetterText,
   Scaling,
   Timer,
   WholeWord,
@@ -50,6 +51,8 @@ export const TOOL_ICONS = {
   "whole-word": WholeWord,
   // Text compare.
   diff: Diff,
+  // Number to words.
+  "letter-text": LetterText,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;
