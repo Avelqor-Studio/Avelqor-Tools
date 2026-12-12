@@ -46,6 +46,19 @@ describe("countDays", () => {
       days: 3,
       weekdays: 1,
     });
+    // A whole calendar month or year counted with both dates is 1 month or 1 year, whatever
+    // the length of the month before.
+    for (const [first, last, months] of [
+      ["2027-03-01", "2027-03-31", 1],
+      ["2027-05-01", "2027-05-31", 1],
+      ["2028-03-01", "2028-03-31", 1],
+      ["2027-02-01", "2027-02-28", 1],
+      ["2027-03-01", "2028-02-29", 12],
+    ] as const) {
+      const span = countDays(day(first), day(last), true).span;
+      expect(span.years * 12 + span.months, `${first} to ${last}`).toBe(months);
+      expect(span.days, `${first} to ${last}`).toBe(0);
+    }
     // The first and last dates of the range.
     expect(countDays(day("0001-01-01"), day("9999-12-31"), true).days).toBe(3_652_059);
   });
@@ -107,8 +120,17 @@ describe("share link", () => {
     expect(readFragment(codec.encode(draft))).toEqual({ draft, invalid: false });
   });
 
+  it("keeps the valid date when only one is not real", () => {
+    expect(readFragment("#v=1&s=2027-02-30&e=2026-12-25")).toEqual({
+      draft: { start: "2027-01-15", end: "2026-12-25", both: false },
+      invalid: true,
+    });
+    // Longer than a date: the codec itself rejects it.
+    expect(readFragment(`#v=1&s=${"9".repeat(11)}`).invalid).toBe(true);
+  });
+
   it("replaces a date that is not real and flags the link", () => {
-    expect(readFragment("#s=2027-02-30&e=2027-13-01")).toEqual({
+    expect(readFragment("#v=1&s=2027-02-30&e=2027-13-01")).toEqual({
       draft: defaultDraft(),
       invalid: true,
     });

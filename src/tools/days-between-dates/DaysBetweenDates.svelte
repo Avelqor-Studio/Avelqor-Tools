@@ -125,12 +125,14 @@
     });
   });
 
-  // After an edit, the new count is announced once typing pauses.
+  // After an edit, the new count is announced once typing pauses, with the swap note if any.
   $effect(() => {
     const days = view?.days;
+    const swapped = view?.swapped;
     if (!edited || !days) return;
     const timer = setTimeout(() => {
-      announcement = t("ln.announce", { label: t("db.days", {}, locale), value: days }, locale);
+      const count = t("ln.announce", { label: t("db.days", {}, locale), value: days }, locale);
+      announcement = swapped ? `${swapped} ${count}` : count;
     }, 600);
     return () => clearTimeout(timer);
   });

@@ -59,8 +59,10 @@ export interface DaysCount {
 
 /**
  * The days from one date to another. The earlier date is day 0 and is not counted; the later
- * date is. Counting both dates is counting from the day before the earlier date, so every
- * figure (days, weeks, the span and the weekdays) grows by that one day.
+ * date is. Counting both dates counts the earlier date too: the days, weeks and weekdays run from
+ * the day before it, and the span runs to the day after the later date, so a whole calendar
+ * month or year (March 1 to March 31) comes out whole. Counted from the day before, it would be
+ * anchored on that day, and a month from the 28th, 29th or 30th would come out short.
  */
 export function countDays(start: CivilDate, end: CivilDate, both: boolean): DaysCount {
   const swapped = compareDates(end, start) < 0;
@@ -76,7 +78,7 @@ export function countDays(start: CivilDate, end: CivilDate, both: boolean): Days
     days,
     weeks: Math.floor(days / 7),
     weekDays: days % 7,
-    span: spanBetween(first, to),
+    span: both ? spanBetween(from, addDays(to, 1)) : spanBetween(from, to),
     weekdays: weekdaysBetween(first, to),
   };
 }

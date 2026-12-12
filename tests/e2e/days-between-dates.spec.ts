@@ -51,10 +51,10 @@ test("shows the page: sections, computed example, sources, axe, CSP", async ({
   }
   const main = page.locator("main");
   await expect(main).toContainText(
-    "From January 15, 2027 to September 30, 2027 is 258 days, or 0 years, 8 months and 15 days",
+    "From January 15, 2027 to September 30, 2027 is 258 days, or 36 weeks and 6 days, and 184 weekdays",
   );
   await expect(main).toContainText(
-    "258 days becomes 259 days, and the weekdays become 185 weekdays",
+    "258 days becomes 259 days, and 184 weekdays becomes 185 weekdays",
   );
   await expect(main).toContainText(
     "from January 31, 2027 to February 28, 2027 is 0 years, 1 month",
@@ -195,8 +195,16 @@ test("the share link restores the dates, an edit clears it, and Reset clears it"
   await broken.close();
 });
 
-test("works by keyboard: the checkbox, then Reset", async ({ page }) => {
+test("works by keyboard: Today, the checkbox, then Reset", async ({ page }) => {
   await open(page);
+  const today = page.getByRole("button", {
+    name: "Today",
+    description: "Sets the start date to today.",
+  });
+  await today.focus();
+  await page.keyboard.press("Enter");
+  await expect(start(page)).toHaveValue("2026-12-12");
+  await page.getByRole("button", { name: "Reset" }).click();
   await both(page).focus();
   await page.keyboard.press("Space");
   await expect(result(page, "days")).toHaveText("259 days");

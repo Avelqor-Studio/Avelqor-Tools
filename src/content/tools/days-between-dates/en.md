@@ -1,10 +1,10 @@
 ---
 title: "Days Between Dates: Date Calculator With Weeks and Weekdays"
-description: "Date calculator: count the days between two dates, with or without the end date, in weeks and days, in years, months and days, and the weekdays in between."
+description: "Date calculator: count the days between two dates, with or without the start date, in weeks and days, in years, months and days, and the weekdays in between."
 h1: "Days Between Dates Calculator"
 subtitle: "Count the days from one date to another, with or without the start date, in weeks, in years, months and days, and in weekdays."
 primaryKeyword: "days between dates"
-directAnswer: "To count the days between two dates, subtract the earlier date from the later one. The first date is day 0 and is not counted; the last date is. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}, or {{result.main.weeks}}, including {{result.main.weekdays}}. Counting both dates adds 1 day: {{result.main.both}}."
+directAnswer: "To count the days between two dates, subtract the earlier date from the later one. The earlier date is day 0 and is not counted; the later date is. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}, or {{result.main.weeks}}, including {{result.main.weekdays}}. Counting both dates adds 1 day: {{result.main.both}}."
 updated: 2026-12-12
 example:
   start: "2027-01-15"
@@ -34,22 +34,22 @@ workedExample:
       value: "{{result.main.both}}, {{result.main.bothWeekdays}}"
 faq:
   - q: "How do I calculate the number of days between two dates?"
-    a: "Subtract the earlier date from the later one. The first date is day 0, so the count starts the day after it and ends on the later date. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}."
+    a: "Subtract the earlier date from the later one. The earlier date is day 0, so the count starts the day after it and ends on the later date. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}."
   - q: "Should I count both the start date and the end date?"
-    a: "By default the start date is not counted and the end date is. Count both when every day in the range counts, such as a course that runs from a Monday to a Friday: that adds 1 day, so {{result.main.days}} becomes {{result.main.both}}. Rules for deadlines can set their own count; US federal court time limits, for example, leave out the day of the event and include the last day."
+    a: "By default the start date is not counted and the end date is. Count both when every day in the range counts, such as a course that runs from a Monday to a Friday: that adds 1 day, so {{result.main.days}} becomes {{result.main.both}}. Rules for deadlines can set their own count; US federal civil court time limits, for example, leave out the day of the event and include the last day."
   - q: "How many business days are between two dates?"
-    a: "The calculator shows the weekdays, Monday to Friday, counted on the same days as the total: {{result.main.weekdays}} in the example. Public holidays are not taken off, because they differ by country and region; subtract the ones that fall on a weekday yourself. Some rules define a business day differently, so check the rule that applies."
+    a: "The calculator shows the weekdays, Monday to Friday, among the days it counts for the total: {{result.main.weekdays}} in the example. Public holidays are not taken off, because they differ by country and region; subtract the ones that fall on a weekday yourself. Some rules define a business day differently, so check the rule that applies."
   - q: "How many weeks are between two dates?"
     a: "Divide the days by 7: the whole number is the weeks and the remainder is the days left. {{result.main.days}} is {{result.main.weeks}}."
   - q: "Why is a month in the result not always 30 days?"
-    a: "Calendar months have 28 to 31 days, and each month is counted to the same day number as the start date. A month that has no such day ends on its last day: from {{result.monthEnd.start}} to {{result.monthEnd.end}} is {{result.monthEnd.span}}, which is {{result.monthEnd.days}}."
+    a: "A month in the span runs from the start date to the same day number in a later month, so it can be 28, 29, 30 or 31 days long. Where that month is too short, it ends on its last day: from {{result.monthEnd.start}} to {{result.monthEnd.end}} is {{result.monthEnd.span}}, which is {{result.monthEnd.days}}."
   - q: "Does a leap year change the number of days between two dates?"
     a: "Yes, when February 29 falls in the span. From {{result.common.start}} to {{result.common.end}} is {{result.common.days}}, and from {{result.leap.start}} to {{result.leap.end}} is {{result.leap.days}}, because 2028 is a leap year."
   - q: "What happens if the end date is before the start date?"
     a: "The calculator swaps the two dates and says so above the result, so the count is never negative. The days are the same either way. A copied link keeps the dates in the order you entered them."
 ---
 
-This days between dates calculator, also known as a date calculator or day counter, counts the days from one date to another. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}, or {{result.main.span}}, and {{result.main.weekdays}} fall in those days.
+This days between dates calculator, also known as a date calculator or day counter, counts the days from one date to another. From {{result.main.start}} to {{result.main.end}} is {{result.main.days}}, or {{result.main.weeks}}, and {{result.main.weekdays}} fall in those days.
 
 ## How to use the calculator
 
@@ -62,11 +62,11 @@ This days between dates calculator, also known as a date calculator or day count
 
 The start date is day 0: the count begins the day after it and includes the end date. So from a date to the next day is 1 day, and from a date to itself is 0 days. From {{result.main.startDay}} to {{result.main.endDay}} is {{result.main.days}}.
 
-Leap days count when they fall in the span. A year is a leap year when it can be divided evenly by 4, except century years, which must divide evenly by 400: 2000 was a leap year and 1900 was not. From {{result.common.start}} to {{result.common.end}} is {{result.common.days}}; a year later, from {{result.leap.start}} to {{result.leap.end}}, it is {{result.leap.days}}.
+Leap days count when they fall in the span. Every fourth year has a February 29, except century years that cannot be divided evenly by 400: 2000 had one and 1900 did not. From {{result.common.start}} to {{result.common.end}} is {{result.common.days}}; a year later, from {{result.leap.start}} to {{result.leap.end}}, it is {{result.leap.days}}.
 
 ## Counting both dates
 
-Tick Count both dates (+1 day) when the start date counts as well, for example for the days of a course, a trip or a stay where you want every date in the range. It is the same as starting the count a day earlier, so every figure grows by that day: {{result.main.days}} becomes {{result.main.both}}, and the weekdays become {{result.main.bothWeekdays}}.
+Tick Count both dates (+1 day) when the start date counts as well, for example for the days of a course or a trip, where you want every date in the range. It adds the start date to the count: {{result.main.days}} becomes {{result.main.both}}, and {{result.main.weekdays}} becomes {{result.main.bothWeekdays}}. The weekdays go up only when the start date is a Monday to Friday. The years, months and days are then counted to the day after the end date, so a whole calendar month, such as March 1 to March 31, comes out as 1 month.
 
 ## Weeks, months and years between dates
 
@@ -77,25 +77,24 @@ Tick Count both dates (+1 day) when the start date counts as well, for example f
 
 The Weekdays figure counts the Mondays to Fridays among the counted days: {{result.main.weekdays}} in the example. It does not take off public holidays, which differ by country and region: the US has its own list of federal holidays, and the UK has separate bank holidays for England and Wales, Scotland, and Northern Ireland. To count business days, subtract the holidays that fall on a weekday.
 
-Not every rule counts business days as Monday to Friday. For some purposes, a US consumer credit rule counts every day except Sundays and federal holidays. Check the rule that applies to you.
+Not every rule counts business days as Monday to Friday. For some purposes, such as the right to cancel some loans, a US consumer credit rule counts every day except Sundays and federal holidays. Check the rule that applies to you.
 
 ## Deadlines and official time limits
 
-Rules for deadlines can say which days count. US federal court rules, for example, leave out the day of the event that starts the period, count every day including weekends and holidays, and include the last day, which moves to the next working day if it falls on a weekend or a legal holiday. The calculator does not follow any court's or country's rules; for a legal deadline, check the rule itself or ask a professional.
+Rules for deadlines can say which days count. US federal civil court rules, for example, leave out the day of the event that starts the period, count every day including weekends and holidays, and include the last day; if it is a Saturday, Sunday or legal holiday, the period runs to the next day that is not one. The calculator does not follow any court's or country's rules; for a legal deadline, check the rule itself or ask a professional.
 
 ## The method in steps
 
 1. If the end date is before the start date, swap them.
-2. If both dates count, move the start date back 1 day.
-3. Days are the end date minus the start date.
-4. Weeks are those days divided by 7; the remainder is the days left.
-5. Years, months and days: count the whole months from the start date to the end date, a month without a matching day ending on its last day; years are those months divided by 12, and the days are counted from the end of the last whole month.
-6. Weekdays are the Mondays to Fridays from the day after the start date to the end date.
+2. Days are the end date minus the start date; if both dates count, add 1.
+3. Weeks are those days divided by 7; the remainder is the days left.
+4. Years, months and days: count the whole months from the start date to the end date, or to the day after it if both dates count. A month that has no matching day ends on its last day. Years are those months divided by 12, and the days are counted from the end of the last whole month.
+5. Weekdays are the Mondays to Fridays from the day after the start date to the end date, and the start date too if both dates count.
 
 ## Limits
 
 - Whole days only: times of day are not used.
-- The Gregorian calendar for every date, extended backwards for dates before 1582.
+- The Gregorian calendar for every date, extended backwards for dates before 1582. Other calendars, such as the Hijri calendar, are not supported.
 - Dates from year 1 to 9999.
 - Public holidays are not known, so weekdays include them.
 - Results are not legal advice.
