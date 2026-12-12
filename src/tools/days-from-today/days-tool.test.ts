@@ -122,10 +122,10 @@ describe("evaluate", () => {
     // February make 78, so 90 days is March 12, 2027, a Friday.
     expect(view({})).toMatchObject({
       date: "Friday, March 12, 2027",
-      from: "90 days after today, Saturday, December 12, 2026.",
+      from: "90 days after today (Saturday, December 12, 2026).",
     });
     expect(view({ direction: "subtract", days: 30 }).from).toBe(
-      "30 days before today, Saturday, December 12, 2026.",
+      "30 days before today (Saturday, December 12, 2026).",
     );
     expect(view({ start: "  " }).date).toBe("Friday, March 12, 2027");
   });

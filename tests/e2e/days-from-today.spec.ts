@@ -55,7 +55,7 @@ test("shows the page: sections, computed example, sources, axe, CSP", async ({
   const main = page.locator("main");
   await expect(main).toContainText("90 days from January 15, 2027 is Thursday, April 15, 2027.");
   await expect(main).toContainText(
-    "90 weekdays after Friday, January 15, 2027 is Friday, May 21, 2027, which is 126 days",
+    "90 weekdays after Friday, January 15, 2027 is Friday, May 21, 2027, 126 days later on the calendar",
   );
   await expect(main).toContainText(
     "30 days before Friday, January 15, 2027 is Wednesday, December 16, 2026.",
@@ -83,7 +83,7 @@ test("counts 90 days from today, the quick picks, Subtract and weekdays", async 
   // Saturday, December 12, 2026 + 90 days: 19 + 31 + 28 + 12.
   await expect(result(page, "date")).toHaveText("Friday, March 12, 2027");
   await expect(result(page, "from")).toHaveText(
-    "90 days after today, Saturday, December 12, 2026.",
+    "90 days after today (Saturday, December 12, 2026).",
   );
   await expect(result(page, "days")).toHaveText("90 days");
   await expect(result(page, "weeks")).toHaveText("12 weeks and 6 days");
@@ -91,6 +91,8 @@ test("counts 90 days from today, the quick picks, Subtract and weekdays", async 
   await radio(page, "Subtract").check();
   await expect(result(page, "date")).toHaveText("Sunday, September 13, 2026");
   await pick(page, "30 days").click();
+  // A quick pick never puts the number in the address.
+  expect(new URL(page.url()).hash).toBe("");
   // A quick pick also chooses Add.
   await expect(radio(page, "Add")).toBeChecked();
   await expect(days(page)).toHaveValue("30");
@@ -109,7 +111,7 @@ test("counts 90 days from today, the quick picks, Subtract and weekdays", async 
   await days(page).fill("10");
   await expect(result(page, "date")).toHaveText("Friday, December 25, 2026");
   await expect(result(page, "from")).toHaveText(
-    "10 weekdays after today, Saturday, December 12, 2026.",
+    "10 weekdays after today (Saturday, December 12, 2026).",
   );
   await expect(result(page, "days")).toHaveText("13 days");
   await expect(page.locator("[data-announcer]")).toHaveText("Date: Friday, December 25, 2026.");
@@ -128,7 +130,15 @@ test("counts from a date entered, and from today again with the Today button", a
   await page.getByRole("button", { name: "Today", exact: true }).click();
   await expect(start(page)).toHaveValue("");
   await expect(result(page, "from")).toHaveText(
-    "90 weekdays after today, Saturday, December 12, 2026.",
+    "90 weekdays after today (Saturday, December 12, 2026).",
+  );
+});
+
+test("today is the device's local date, even a minute before midnight", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 12, 23, 59));
+  await openTool(page, PAGE, "");
+  await expect(result(page, "from")).toHaveText(
+    "90 days after today (Saturday, December 12, 2026).",
   );
 });
 

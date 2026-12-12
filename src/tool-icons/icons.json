@@ -334,7 +334,7 @@
   "days-from-today": {
    "category": "time",
    "arrangement": "calculate",
-   "bytes": 365,
+   "bytes": 354,
    "layers": 3,
    "elements": 3,
    "mirrorInRtl": false,
