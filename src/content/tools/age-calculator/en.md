@@ -97,7 +97,7 @@ A law can set its own rule for when a person reaches an age, for example with a 
 - When Age on is empty, it uses your device's date. If the device clock is wrong, enter the date yourself.
 - Results are not legal advice.
 
-To see what money from your birth year is worth today in US dollars, euros or pounds, use the [inflation calculator](/inflation-calculator/). To plan from your age, use the [retirement calculator](/retirement-calculator/). Date and time tools are on the [Date and time calculators](/time/) page, and every tool is in [all tools](/tools/).
+To see what money from your birth year is worth today in US dollars, euros or pounds, use the [inflation calculator](/inflation-calculator/). To plan from your age, use the [retirement calculator](/retirement-calculator/). To find the date a number of days before or after today, use the [days from today calculator](/days-from-today/). Date and time tools are on the [Date and time calculators](/time/) page, and every tool is in [all tools](/tools/).
 
 ## Sources
 

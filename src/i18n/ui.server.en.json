@@ -53,6 +53,7 @@
   "toolName.barcode-generator": "Barcode Generator",
   "toolName.age-calculator": "Age Calculator",
   "toolName.days-between-dates": "Days Between Dates Calculator",
+  "toolName.days-from-today": "Days From Today Calculator",
   "nav.label": "Main",
   "nav.toolsMenu": "Tools menu",
   "nav.allTools": "All tools",
