@@ -10,6 +10,7 @@ import {
 import ageEn from "./ui.age.en.json";
 import barcodeEn from "./ui.barcode.en.json";
 import breakEvenEn from "./ui.breakeven.en.json";
+import daysBetweenEn from "./ui.daysbetween.en.json";
 import deferredEn from "./ui.deferred.en.json";
 import dividendEn from "./ui.dividend.en.json";
 import en from "./ui.en.json";
@@ -64,6 +65,8 @@ type DividendUiKey = keyof typeof dividendEn;
 type BarcodeUiKey = keyof typeof barcodeEn;
 /** The age calculator's strings (ui.age.en.json), registered by `./age`. */
 type AgeUiKey = keyof typeof ageEn;
+/** The days between dates calculator's strings (ui.daysbetween.en.json), registered by `./days-between`. */
+type DaysBetweenUiKey = keyof typeof daysBetweenEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -85,6 +88,7 @@ export type UiKey =
   | DividendUiKey
   | BarcodeUiKey
   | AgeUiKey
+  | DaysBetweenUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -250,6 +254,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(dividendEn),
     ...Object.keys(barcodeEn),
     ...Object.keys(ageEn),
+    ...Object.keys(daysBetweenEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];

@@ -1,14 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseIsoDate } from "../../lib/time/date";
-import {
-  type AgeDraft,
-  codec,
-  dateText,
-  defaultDraft,
-  evaluate,
-  readFragment,
-  weekdayText,
-} from "./age-tool";
+import { dateText, weekdayText } from "../../lib/time/format";
+import { type AgeDraft, codec, defaultDraft, evaluate, readFragment } from "./age-tool";
 import { example } from "./example";
 
 const day = (text: string) => {

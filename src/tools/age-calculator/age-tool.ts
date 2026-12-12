@@ -3,24 +3,14 @@
 import "../../i18n/age";
 import { type Locale, t, type UiKey } from "../../i18n";
 import { type Age, ageOn } from "../../lib/time/age";
-import {
-  type CivilDate,
-  compareDates,
-  fromEpochDay,
-  MAX_YEAR,
-  MIN_YEAR,
-  parseIsoDate,
-} from "../../lib/time/date";
+import { type CivilDate, compareDates, parseIsoDate } from "../../lib/time/date";
+import { dateText, weekdayText } from "../../lib/time/format";
 import { defineUrlState, stringField } from "../../lib/url-state";
 
 export const STATE_KEYS = { birth: "b", on: "a" } as const;
 
 /** The date of birth the page opens with; "Age on" opens empty, which means today. */
 const DEFAULT_BIRTH = "1990-05-15";
-
-/** The range a date input accepts, as its `min` and `max` attributes. */
-export const DATE_MIN = `${String(MIN_YEAR).padStart(4, "0")}-01-01`;
-export const DATE_MAX = `${MAX_YEAR}-12-31`;
 
 const FIELDS = {
   birth: stringField({ default: DEFAULT_BIRTH, maxLength: 10 }),
@@ -63,32 +53,6 @@ type Unit = "year" | "month" | "week" | "day";
 function count(unit: Unit, value: number, locale: Locale): string {
   const rule = new Intl.PluralRules(locale).select(value) === "one" ? "one" : "other";
   return t(`ag.${unit}.${rule}` as UiKey, { count: numbers(locale).format(value) }, locale);
-}
-
-/** A calendar date as a UTC instant, so formatting never shifts it to another day. */
-function instant({ year, month, day }: CivilDate): Date {
-  const date = new Date(0);
-  date.setUTCFullYear(year, month - 1, day);
-  return date;
-}
-
-/** A date with the month as a word, so no reader takes 03/04 the wrong way round. */
-export function dateText(date: CivilDate, locale: Locale, weekday = false): string {
-  return new Intl.DateTimeFormat(locale, {
-    timeZone: "UTC",
-    numberingSystem: "latn",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    ...(weekday ? { weekday: "long" } : {}),
-  }).format(instant(date));
-}
-
-/** An ISO weekday (1 Monday … 7 Sunday) as a word; 5 January 1970 was a Monday. */
-export function weekdayText(isoWeekday: number, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long" }).format(
-    instant(fromEpochDay(3 + isoWeekday)),
-  );
 }
 
 export function ageView(age: Age, on: CivilDate, locale: Locale): AgeView {

@@ -13,6 +13,7 @@ import {
   parseIsoDate,
   spanBetween,
   toEpochDay,
+  weekdaysBetween,
 } from "./date";
 
 const d = (text: string): CivilDate => {
@@ -117,6 +118,31 @@ describe("calendar dates", () => {
       expect(days).toBeGreaterThanOrEqual(0);
       expect(addDays(addMonths(start, whole), days)).toEqual(end);
       expect(compareDates(addMonths(start, whole + 1), end)).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("weekdaysBetween", () => {
+  it("counts Monday to Friday after the start date, up to and including the end", () => {
+    // 2027-01-15 is a Friday. To Monday the 18th: Saturday, Sunday, Monday, so 1 weekday.
+    expect(weekdaysBetween(d("2027-01-15"), d("2027-01-18"))).toBe(1);
+    expect(weekdaysBetween(d("2027-01-16"), d("2027-01-18"))).toBe(1); // Saturday to Monday
+    expect(weekdaysBetween(d("2027-01-15"), d("2027-01-15"))).toBe(0);
+    expect(weekdaysBetween(d("2027-01-15"), d("2027-01-22"))).toBe(5); // a whole week
+    // 258 days from 2027-01-15 to 2027-09-30: 36 whole weeks (180 weekdays) and 6 days,
+    // Saturday 25 September to Thursday 30 September, 4 of them weekdays.
+    expect(weekdaysBetween(d("2027-01-15"), d("2027-09-30"))).toBe(184);
+    expect(() => weekdaysBetween(d("2027-01-15"), d("2027-01-14"))).toThrow(RangeError);
+  });
+
+  it("equals a day-by-day count, from every weekday", () => {
+    const next = random(1582);
+    for (let i = 0; i < 2000; i++) {
+      const start = fromEpochDay(Math.floor(next() * 100_000));
+      const days = Math.floor(next() * 400);
+      let count = 0;
+      for (let day = 1; day <= days; day++) if (isoWeekday(addDays(start, day)) <= 5) count += 1;
+      expect(weekdaysBetween(start, addDays(start, days))).toBe(count);
     }
   });
 });

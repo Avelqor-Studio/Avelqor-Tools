@@ -76,6 +76,8 @@ A February 29 birthday falls on February 28 in a common year. Born on {{result.l
 - In weeks: the days divided by 7, with the days left, {{result.main.totalWeeks}}.
 - In days: every day from the date of birth to the Age on date, {{result.main.totalDays}}. The day of birth itself is day 0.
 
+To count the days between any two dates, not only from a date of birth, use the [days between dates calculator](/days-between-dates/).
+
 ## Legal age and official records
 
 A law can set its own rule for when a person reaches an age, for example with a February 29 birthday. The calculator does not follow any country's law. For a legal or official age, ask the authority concerned.

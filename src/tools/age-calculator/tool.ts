@@ -4,8 +4,8 @@ import { example } from "./example";
 
 // An exact age from a date of birth, counted to today or another date. English only. `related`:
 // the retirement calculator (it asks for your age), the inflation calculator (money in the year
-// you were born), the savings goal calculator (saving towards a birthday) and the time card
-// calculator, the other tool about time.
+// you were born), the savings goal calculator (saving towards a birthday) and the time card and
+// days between dates calculators, the other tools about time.
 const tool: ToolMeta = {
   id: "age-calculator",
   category: "time",
@@ -17,6 +17,7 @@ const tool: ToolMeta = {
     "inflation-calculator",
     "savings-goal-calculator",
     "time-card-calculator",
+    "days-between-dates",
   ],
   nextStep: null,
   example,
