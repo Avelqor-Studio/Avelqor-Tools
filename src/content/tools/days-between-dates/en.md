@@ -99,7 +99,7 @@ Rules for deadlines can say which days count. US federal civil court rules, for 
 - Public holidays are not known, so weekdays include them.
 - Results are not legal advice.
 
-For an exact age from a date of birth, with the next birthday, use the [age calculator](/age-calculator/). Date and time tools are on the [Date and time calculators](/time/) page, and every tool is in [all tools](/tools/).
+For an exact age from a date of birth, with the next birthday, use the [age calculator](/age-calculator/). To find the date a number of days before or after a date, use the [days from today calculator](/days-from-today/). Date and time tools are on the [Date and time calculators](/time/) page, and every tool is in [all tools](/tools/).
 
 ## Sources
 

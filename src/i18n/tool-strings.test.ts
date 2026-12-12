@@ -15,6 +15,7 @@ import age from "./ui.age.en.json";
 import barcode from "./ui.barcode.en.json";
 import breakEven from "./ui.breakeven.en.json";
 import daysBetween from "./ui.daysbetween.en.json";
+import daysFromToday from "./ui.daysfromtoday.en.json";
 import deferred from "./ui.deferred.en.json";
 import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
@@ -47,6 +48,7 @@ const CLIENT_KEYS = [
   barcode,
   age,
   daysBetween,
+  daysFromToday,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

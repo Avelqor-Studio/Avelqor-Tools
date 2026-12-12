@@ -3,6 +3,7 @@ import { ageOn } from "./age";
 import {
   addDays,
   addMonths,
+  addWeekdays,
   type CivilDate,
   compareDates,
   daysInMonth,
@@ -143,6 +144,38 @@ describe("weekdaysBetween", () => {
       let count = 0;
       for (let day = 1; day <= days; day++) if (isoWeekday(addDays(start, day)) <= 5) count += 1;
       expect(weekdaysBetween(start, addDays(start, days))).toBe(count);
+    }
+  });
+});
+
+describe("addWeekdays", () => {
+  it("never counts the start date, and lands on a weekday", () => {
+    // 2027-01-15 is a Friday.
+    expect(addWeekdays(d("2027-01-15"), 1)).toEqual(d("2027-01-18")); // Monday
+    expect(addWeekdays(d("2027-01-16"), 1)).toEqual(d("2027-01-18")); // Saturday to Monday
+    expect(addWeekdays(d("2027-01-17"), 1, -1)).toEqual(d("2027-01-15")); // Sunday back to Friday
+    expect(addWeekdays(d("2027-01-15"), 5)).toEqual(d("2027-01-22"));
+    expect(addWeekdays(d("2027-01-15"), 10)).toEqual(d("2027-01-29"));
+    // 90 weekdays: 18 whole weeks, 126 days, to Friday, May 21, 2027.
+    expect(addWeekdays(d("2027-01-15"), 90)).toEqual(d("2027-05-21"));
+    expect(addWeekdays(d("2027-01-16"), 0)).toEqual(d("2027-01-16"));
+  });
+
+  it("equals a day-by-day walk, and weekdaysBetween counts it back", () => {
+    const next = random(2027);
+    for (let i = 0; i < 2000; i++) {
+      const start = fromEpochDay(Math.floor(next() * 100_000) + 1000);
+      const count = Math.floor(next() * 60);
+      for (const direction of [1, -1] as const) {
+        let day = start;
+        for (let left = count; left > 0; ) {
+          day = addDays(day, direction);
+          if (isoWeekday(day) <= 5) left -= 1;
+        }
+        const got = addWeekdays(start, count, direction);
+        expect(got).toEqual(day);
+        if (direction === 1) expect(weekdaysBetween(start, got)).toBe(count);
+      }
     }
   });
 });

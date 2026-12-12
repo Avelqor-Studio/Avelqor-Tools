@@ -3,9 +3,10 @@ import { STATE_KEYS } from "./age-tool";
 import { example } from "./example";
 
 // An exact age from a date of birth, counted to today or another date. English only. `related`:
-// the days between dates calculator (the same count between any two dates), the retirement
-// calculator (it asks for your age), the inflation calculator (money in the year you were born),
-// the savings goal calculator (saving towards a birthday) and the time card calculator.
+// the days between dates calculator (the same count between any two dates), the days from today
+// calculator (a date a number of days away), the retirement calculator (it asks for your age),
+// the inflation calculator (money in the year you were born), the savings goal calculator
+// (saving towards a birthday) and the time card calculator.
 const tool: ToolMeta = {
   id: "age-calculator",
   category: "time",
@@ -14,6 +15,7 @@ const tool: ToolMeta = {
   strings: ["ag", "ln"],
   related: [
     "days-between-dates",
+    "days-from-today",
     "retirement-calculator",
     "inflation-calculator",
     "savings-goal-calculator",

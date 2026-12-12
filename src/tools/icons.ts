@@ -2,6 +2,7 @@ import {
   ArrowRightLeft,
   Barcode,
   Cake,
+  CalendarPlus,
   CalendarRange,
   Clock,
   FileImage,
@@ -41,6 +42,8 @@ export const TOOL_ICONS = {
   cake: Cake,
   // The days between dates calculator.
   "calendar-range": CalendarRange,
+  // The days from today calculator.
+  "calendar-plus": CalendarPlus,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;
