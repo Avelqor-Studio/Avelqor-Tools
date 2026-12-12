@@ -97,6 +97,15 @@ describe("age page state", () => {
     });
     expect(codec.encode({ ...codec.defaults, birth: "2001-09-11" })).toBe("v=1&b=2001-09-11");
     expect(readFragment(`#v=1&b=${"9".repeat(11)}`).invalid).toBe(true);
+    // Not a real date: replaced, and flagged.
+    expect(readFragment("#v=1&b=hello&a=2023-02-29")).toEqual({
+      draft: { birth: "1990-05-15", on: "" },
+      invalid: true,
+    });
+    expect(readFragment("#v=1&b=2000-02-29")).toEqual({
+      draft: { birth: "2000-02-29", on: "" },
+      invalid: false,
+    });
   });
 });
 

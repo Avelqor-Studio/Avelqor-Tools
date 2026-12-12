@@ -140,8 +140,18 @@ export function evaluate(draft: AgeDraft, today: CivilDate | null, locale: Local
   return { ok: true, age, view: ageView(age, on, locale) };
 }
 
-/** The draft in a shared link; `invalid` when the link held a value that is not allowed. */
+/**
+ * The draft in a shared link; `invalid` when the link held a value that is not allowed. The codec
+ * checks a date's length only, so a value that is not a real date is replaced here (the date of
+ * birth with its default, Age on with empty) and counted as a link issue, as a date input would
+ * show it blank.
+ */
 export function readFragment(hash: string): { draft: AgeDraft; invalid: boolean } {
   const { state, issues } = codec.decode(hash);
-  return { draft: { birth: state.birth, on: state.on }, invalid: issues.length > 0 };
+  const birthOk = parseIsoDate(state.birth) !== null;
+  const onOk = state.on === "" || parseIsoDate(state.on) !== null;
+  return {
+    draft: { birth: birthOk ? state.birth : DEFAULT_BIRTH, on: onOk ? state.on : "" },
+    invalid: issues.length > 0 || !birthOk || !onOk,
+  };
 }

@@ -107,6 +107,14 @@
 
   onMount(() => {
     today = localToday();
+    // A tab left open past midnight counts to the new day when it is shown again.
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      const now = localToday();
+      if (today?.day !== now.day || today.month !== now.month || today.year !== now.year)
+        today = now;
+    };
+    document.addEventListener("visibilitychange", onVisible);
     // A fragment without `=` is an in-page anchor (`#faq`), not state.
     const onHash = () => {
       if (window.location.hash.includes("=")) restore(window.location.hash);
@@ -115,6 +123,7 @@
     window.addEventListener("hashchange", onHash);
     return () => {
       window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("visibilitychange", onVisible);
       sync.dispose();
     };
   });

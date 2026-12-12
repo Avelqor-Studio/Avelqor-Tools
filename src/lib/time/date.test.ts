@@ -58,8 +58,11 @@ describe("calendar dates", () => {
     expect(formatIsoDate({ year: 5, month: 3, day: 7 })).toBe("0005-03-07");
   });
 
-  it("counts days and weekdays as JavaScript's Date does in UTC, AD 100 to 9999", () => {
-    const first = Date.UTC(100, 0, 1) / DAY_MS;
+  it("counts days and weekdays as JavaScript's Date does in UTC, years 1 to 9999", () => {
+    // Date.UTC reads years 0 to 99 as 1900 to 1999, so the first day is set with setUTCFullYear.
+    const yearOne = new Date(0);
+    yearOne.setUTCFullYear(1, 0, 1);
+    const first = yearOne.getTime() / DAY_MS;
     const last = Date.UTC(9999, 11, 31) / DAY_MS;
     const wrong: number[] = [];
     for (let day = first; day <= last; day += 13) {

@@ -52,7 +52,7 @@
 - Not allowed: purple gradients, glassmorphism, testimonials, logos, invented numbers, prices.
 
 ## Launch and production state
-- Production shows only tools with release=live and published categories. A category opens only with 3 or more available tools, and "Browse by category" is hidden while fewer than 2 categories are published.
+- Production shows only tools with release=live and published categories. A category opens with its first live tool, and "Browse by category" is hidden while fewer than 2 categories are published.
 - "Coming soon" badges and "Soon" cards in the grid-* mockups are for illustration only (mockup-only) and never go into the code.
 - Hero: the floating icons come from available tools only (`python3 hero.py <live...>`); the remaining slots are plates without a glyph, in the category colors. hero.svg = one tool (the default), hero-many.svg for the full state.
 - Compact mobile card: the description is visually hidden (visually-hidden), not removed, so screen readers still reach it.

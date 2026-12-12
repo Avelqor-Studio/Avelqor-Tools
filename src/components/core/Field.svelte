@@ -298,8 +298,8 @@
     }
 
     /* A time or date control's focus can sit on a part inside it (an hour, minute, day or month
-       segment, the picker button), where Chromium matches neither :focus-visible nor :focus on the input: it gets the
-       same ring whenever focus is within it. */
+       segment, the picker button), where Chromium matches neither :focus-visible nor :focus on
+       the input: it gets the same ring whenever focus is within it. */
     input[type="time"].control:focus-within,
     input[type="date"].control:focus-within {
       outline: var(--focus-ring-width) solid var(--focus);

@@ -274,7 +274,7 @@
   "age-calculator": {
    "category": "time",
    "arrangement": "calculate",
-   "bytes": 354,
+   "bytes": 360,
    "layers": 3,
    "elements": 3,
    "mirrorInRtl": false,
