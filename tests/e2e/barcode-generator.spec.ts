@@ -265,6 +265,16 @@ test("the share link restores every input, and Reset clears it", async ({ page }
   await expect(note(restored)).toHaveText("Check digit 2 added.");
   await restored.close();
 
+  // An edit makes the link stale: the address goes back to the page alone.
+  await height(page).fill("90");
+  await expect.poll(() => new URL(page.url()).hash).toBe("");
+
+  // Invalid inputs make no link.
+  await width(page).fill("0");
+  await page.getByRole("button", { name: "Copy link" }).click();
+  await expect(page.getByText("Fix the errors above to copy a link.")).toBeVisible();
+  expect(new URL(page.url()).hash).toBe("");
+
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(type(page)).toHaveValue("code128");
   await expect(data(page, "Text")).toHaveValue("SKU-1042");
@@ -278,10 +288,17 @@ test("the share link restores every input, and Reset clears it", async ({ page }
   await broken.close();
 });
 
-test("works by keyboard: choose the type, type, toggle the text and download", async ({ page }) => {
+test("works by keyboard: choose the type, type, toggle the text and download", async ({
+  page,
+  browserName,
+}) => {
   await openTool(page, PAGE, "");
   await type(page).focus();
-  await type(page).selectOption("ean13");
+  // An arrow key on a closed select picks the next option in Chromium; WebKit opens its native
+  // list instead, which the page cannot drive, so it picks the option directly.
+  if (browserName === "chromium") await page.keyboard.press("ArrowDown");
+  else await type(page).selectOption("ean13");
+  await expect(type(page)).toHaveValue("ean13");
   await page.keyboard.press("Tab");
   await expect(data(page, "Number")).toBeFocused();
   await page.keyboard.press("ControlOrMeta+a");

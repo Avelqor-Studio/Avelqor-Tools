@@ -82,6 +82,13 @@ export type BarcodeOutcome =
     }
   | { readonly ok: false; readonly errors: ReadonlyMap<keyof BarcodeDraft, string> };
 
+/** A character as the message shows it: one that is blank or unseen by its code point. */
+function shown(character: string): string {
+  const visible = /^[^\p{White_Space}\p{Cc}\p{Cf}]$/u.test(character);
+  const code = character.codePointAt(0) ?? 0;
+  return visible ? character : `U+${code.toString(16).toUpperCase().padStart(4, "0")}`;
+}
+
 function dataMessage(type: BarcodeType, issue: BarcodeIssue, locale: Locale): string {
   switch (issue.code) {
     case "empty":
@@ -93,7 +100,11 @@ function dataMessage(type: BarcodeType, issue: BarcodeIssue, locale: Locale): st
     case "check":
       return t("bc.error.check", { expected: issue.expected, typed: issue.typed }, locale);
     case "character":
-      return t("bc.error.character", { characters: [...issue.characters].join(" ") }, locale);
+      return t(
+        "bc.error.character",
+        { characters: [...issue.characters].map(shown).join(" ") },
+        locale,
+      );
     case "long":
       return t("bc.error.long", { max: issue.max }, locale);
   }

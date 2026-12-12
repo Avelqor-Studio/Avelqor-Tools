@@ -34,6 +34,18 @@ describe("checkDigit", () => {
 });
 
 describe("EAN and UPC tables", () => {
+  // Entries copied from the published tables, so a wrong entry fails here and not only in the
+  // round trip through the test decoder, which reads the same tables.
+  it("matches published entries", () => {
+    expect([L_CODES[0], L_CODES[9], G_CODES[0], R_CODES[0]]).toEqual([
+      "0001101",
+      "0001011",
+      "0100111",
+      "1110010",
+    ]);
+    expect([PARITY[0], PARITY[9]]).toEqual(["LLLLLL", "LGGLGL"]);
+  });
+
   it("has digit symbols of 7 modules with two bars, odd parity in L and even in G", () => {
     for (let digit = 0; digit < 10; digit++) {
       const l = L_CODES[digit] ?? "";
@@ -121,6 +133,11 @@ describe("encodeBarcode: EAN-13, UPC-A, EAN-8", () => {
 });
 
 describe("Code 128", () => {
+  it("matches published entries: values 0 to 2, the three starts and the stop", () => {
+    expect(PATTERNS.slice(0, 3)).toEqual(["212222", "222122", "222221"]);
+    expect(PATTERNS.slice(103)).toEqual(["211412", "211214", "211232", "2331112"]);
+  });
+
   it("has 107 unique symbols: 11 modules, even bars and odd spaces; a 13-module stop", () => {
     expect(PATTERNS).toHaveLength(107);
     expect(new Set(PATTERNS).size).toBe(107);

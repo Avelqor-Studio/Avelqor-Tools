@@ -59,7 +59,7 @@ export function layoutBarcode(barcode: Barcode, size: BarcodeSize): BarcodeLayou
 
   let fontSize = TEXT_MODULES * w;
   if (barcode.type === "code128") {
-    // The text must not run past the quiet zones: shrink it when the bars are narrower.
+    // The text must fit the image width, quiet zones included: shrink it when the bars are narrower.
     const label = barcode.labels[0]?.text ?? "";
     fontSize = Math.min(fontSize, width / Math.max(1, label.length * ADVANCE));
   }

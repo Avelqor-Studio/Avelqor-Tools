@@ -27,5 +27,6 @@
   "bc.error.character": "Code 128 cannot hold these characters: {characters}. Use letters A to Z and a to z, digits, spaces and US keyboard symbols.",
   "bc.error.long": "Enter up to {max} characters.",
   "bc.error.width": "Enter a whole number from 1 to 10.",
+  "bc.link.invalid": "Fix the errors above to copy a link.",
   "bc.error.height": "Enter a whole number from 20 to 500."
 }

@@ -72,6 +72,10 @@ describe("barcode page state", () => {
     expect(errors(draft({ data: "Café €" }))).toEqual({
       data: "Code 128 cannot hold these characters: é €. Use letters A to Z and a to z, digits, spaces and US keyboard symbols.",
     });
+    // A character that does not show is named by its code point.
+    expect(errors(draft({ data: "A B​C\tD" }))["data"]).toMatch(
+      /^Code 128 cannot hold these characters: U\+00A0 U\+200B U\+0009\. /,
+    );
     expect(errors(draft({ data: "x".repeat(81) }))).toEqual({
       data: "Enter up to 80 characters.",
     });

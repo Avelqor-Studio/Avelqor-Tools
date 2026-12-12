@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { Copy, RotateCcw } from "lucide";
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import Button from "../../components/core/Button.svelte";
   import Field from "../../components/core/Field.svelte";
   import { i18nConfig, type Locale, t, type UiKey } from "../../i18n";
@@ -40,6 +40,8 @@
   let draft = $state<BarcodeDraft>(defaultDraft());
   let linkIssues = $state(false);
   let copyStatus = $state("");
+  /** The draft the address describes after Copy link, or null when it holds no data. */
+  let linkedTo: string | null = null;
   let announcement = $state("");
 
   const outcome = $derived(evaluate(draft, locale));
@@ -54,6 +56,7 @@
     const { draft: state, invalid } = readFragment(hash);
     draft = state;
     linkIssues = invalid;
+    linkedTo = JSON.stringify(state);
   }
 
   function changed(): void {
@@ -78,21 +81,25 @@
     linkIssues = false;
     copyStatus = "";
     announcement = "";
+    linkedTo = null;
     sync.update(codec.defaults);
     sync.flush();
   }
 
   async function copyLink(): Promise<void> {
-    // The one place the data is written to the address.
-    if (outcome.ok) {
-      sync.update({
-        type: draft.type,
-        data: draft.data,
-        text: draft.text,
-        width: draft.width ?? WIDTH.default,
-        height: draft.height ?? HEIGHT.default,
-      });
+    // The one place the data is written to the address. Invalid inputs make no link.
+    if (!outcome.ok) {
+      copyStatus = t("bc.link.invalid", {}, locale);
+      return;
     }
+    sync.update({
+      type: draft.type,
+      data: draft.data,
+      text: draft.text,
+      width: draft.width ?? WIDTH.default,
+      height: draft.height ?? HEIGHT.default,
+    });
+    linkedTo = JSON.stringify(draft);
     sync.flush();
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -125,6 +132,18 @@
       window.removeEventListener("hashchange", onHash);
       sync.dispose();
     };
+  });
+
+  // An edit makes a link in the address stale: remove it (Copy link writes it again).
+  $effect(() => {
+    const now = JSON.stringify(draft);
+    untrack(() => {
+      if (linkedTo === null || linkedTo === now) return;
+      linkedTo = null;
+      copyStatus = "";
+      sync.update(codec.defaults);
+      sync.flush();
+    });
   });
 </script>
 
