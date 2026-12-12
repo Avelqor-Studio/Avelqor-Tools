@@ -51,6 +51,7 @@ import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
+import wordCounter from "./ui.wordcounter.en.json";
 
 /**
  * Every UI key: the shared dictionary, the deferred one, the server one, the
@@ -75,6 +76,7 @@ const ALL_KEYS = [
   ...Object.keys(age),
   ...Object.keys(daysBetween),
   ...Object.keys(daysFromToday),
+  ...Object.keys(wordCounter),
 ];
 
 /**
@@ -1092,5 +1094,35 @@ describe("days from today strings", () => {
     expect(current.t("df.result")).toBe(daysFromToday["df.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("df.result");
+  });
+});
+
+describe("word counter strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+      ...daysBetween,
+      ...daysFromToday,
+    };
+    expect(Object.keys(wordCounter).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./word-counter");
+    expect(current.t("wc.result")).toBe(wordCounter["wc.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("wc.result");
   });
 });

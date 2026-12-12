@@ -28,6 +28,7 @@ import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
+import wordCounter from "./ui.wordcounter.en.json";
 
 /** Namespaces of the client dictionary that the server renders on tool pages: no island asks. */
 const CHROME = ["nextStep", "privacy"];
@@ -49,6 +50,7 @@ const CLIENT_KEYS = [
   age,
   daysBetween,
   daysFromToday,
+  wordCounter,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

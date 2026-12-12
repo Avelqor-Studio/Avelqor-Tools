@@ -376,7 +376,7 @@ test.describe("header and language switcher", () => {
 });
 
 // Header v2: one disclosure per live hub, a native popover sheet on phones, sticky.
-const CATEGORIES = ["Finance", "Business", "Image", "QR codes", "Date and time"] as const;
+const CATEGORIES = ["Finance", "Business", "Image", "QR codes", "Text", "Date and time"] as const;
 
 /** The header script starts when the browser is idle (src/scripts/chrome.ts). */
 const chromeReady = (page: Page) =>

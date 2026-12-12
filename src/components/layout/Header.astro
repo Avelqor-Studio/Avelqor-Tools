@@ -497,10 +497,11 @@ const TWO_COLUMNS_FROM = 7;
       }
     }
 
-    /* 768–1023 px: the full logo at its 160 px minimum, the categories and the end controls on one
-       line, with tighter spacing; the trigger shrinks to its icon and shortcut. Holds
-       five hubs at 768 px; a sixth live hub moves the sheet's breakpoint up. */
-    @media (min-width: 48rem) and (max-width: 63.99rem) {
+    /* 768–1119 px: the full logo at its 160 px minimum, the categories and the end controls on one
+       line, with tighter spacing; the trigger shrinks to its icon and shortcut. Holds six hubs
+       at 768 px with 16 px to spare, and the full bar needs about 1,054 px for them; a seventh
+       live hub needs another layout. */
+    @media (min-width: 48rem) and (max-width: 69.99rem) {
       .inner,
       .end {
         gap: var(--space-2);
@@ -512,7 +513,7 @@ const TWO_COLUMNS_FROM = 7;
 
       .nav-trigger,
       .nav-link {
-        padding-inline: 4px;
+        padding-inline: 2px;
       }
 
       .search-trigger {
