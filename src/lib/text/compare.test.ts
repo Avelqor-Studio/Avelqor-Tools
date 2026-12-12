@@ -198,6 +198,13 @@ describe("compareTexts", () => {
     expect(result.blocks[0]).toMatchObject({ oldLines: ["  a  b\t"], newLines: ["a b "] });
     // Spaces between words still count when one side has none.
     expect(done("ab", "a b", options).identical).toBe(false);
+    // Only spaces and tabs fold: a non-breaking space still counts, at the end of a line too.
+    expect(done("abc\u00a0", "abc", options).identical).toBe(false);
+    expect(done("a\u00a0b", "a b", options).identical).toBe(false);
+    expect(wordPieces("a\u00a0b c", "a b d", options).new[0]).toEqual({
+      text: "a",
+      changed: false,
+    });
   });
 
   it("ignores a space change inside a line that also changed a word", () => {

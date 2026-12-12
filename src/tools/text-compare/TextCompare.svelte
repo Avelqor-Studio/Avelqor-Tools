@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { ArrowLeftRight, Copy, Download, Eraser } from "lucide";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import Button from "../../components/core/Button.svelte";
   import Field from "../../components/core/Field.svelte";
   import { i18nConfig, type Locale, t } from "../../i18n";
@@ -61,6 +61,9 @@
   let edited = $state(false);
   let announcement = $state("");
   let root: HTMLDivElement | undefined = $state();
+  let scroller: HTMLDivElement | undefined = $state();
+  /** The inputs `result` was computed from, so Copy and Download can reuse it. */
+  let resultFor: { a: string; b: string; options: CompareOptions } | null = null;
 
   const compared = $derived(result?.status === "done" && !result.identical ? result : null);
   const counts = $derived(result?.status === "done" ? countsView(result, locale) : null);
@@ -82,6 +85,7 @@
     const chosen = { ...options };
     const apply = () => {
       result = run(a, b, chosen);
+      resultFor = { a, b, options: chosen };
       open = new Set();
     };
     if (a.length + b.length < LONG_TEXT) {
@@ -124,21 +128,40 @@
     document.getElementById(`${uid}-original`)?.focus();
   }
 
-  function unfold(block: number): void {
+  async function unfold(block: number): Promise<void> {
     open = new Set([...open, block]);
+    // The button is gone: keep focus in the differences rather than dropping it to the page.
+    await tick();
+    scroller?.focus();
   }
 
-  /** Compared now, so a long text's pending comparison is never copied out of date. */
+  /**
+   * The comparison of the texts as they are now: the shown one when it is up to date, otherwise
+   * compared now, so a long text's pending comparison is never copied out of date. With nothing
+   * to copy, the status says why: a box is empty, the time limit, or no differences.
+   */
   function current(): string | null {
-    return diffText(run(original, changed, options));
+    const fresh =
+      resultFor &&
+      resultFor.a === original &&
+      resultFor.b === changed &&
+      resultFor.options.ignoreCase === options.ignoreCase &&
+      resultFor.options.ignoreSpaces === options.ignoreSpaces
+        ? result
+        : run(original, changed, options);
+    const text = diffText(fresh);
+    if (text === null) {
+      status =
+        fresh?.status === "done"
+          ? t("tx.nothing", {}, locale)
+          : statusText(fresh, { original, changed }, options, locale);
+    }
+    return text;
   }
 
   async function copyDiff(): Promise<void> {
     const text = current();
-    if (text === null) {
-      status = result === null ? message : t("tx.nothing", {}, locale);
-      return;
-    }
+    if (text === null) return;
     try {
       await navigator.clipboard.writeText(text);
       status = t("tx.copied", {}, locale);
@@ -149,10 +172,7 @@
 
   function download(): void {
     const text = current();
-    if (text === null) {
-      status = result === null ? message : t("tx.nothing", {}, locale);
-      return;
-    }
+    if (text === null) return;
     saveBlob(new Blob([text], { type: "text/x-diff;charset=utf-8" }), DIFF_FILE);
     status = t("tx.downloaded", { file: DIFF_FILE }, locale);
   }
@@ -279,9 +299,23 @@
     <p class="note">{t("tx.result.note", {}, locale)}</p>
 
     {#if compared !== null}
-      <div class="scroll">
+      <!-- Focusable, so the differences scroll by keyboard where the browser does not make a
+           scroll box focusable (Safari). -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class="scroll"
+        role="region"
+        aria-label={t("tx.table", {}, locale)}
+        tabindex="0"
+        bind:this={scroller}
+      >
         {#if view === "side"}
           <table class="diff side" data-view="side">
+            <!-- Column widths: the header is visually hidden and a fold row may come first. -->
+            <colgroup>
+              <col class="c-num" /><col class="c-sign" /><col />
+              <col class="c-num" /><col class="c-sign" /><col />
+            </colgroup>
             <thead class="hidden">
               <tr>
                 <th scope="col">{t("tx.col.oldLine", {}, locale)}</th>
@@ -332,6 +366,9 @@
           </table>
         {:else}
           <table class="diff inline" data-view="inline">
+            <colgroup>
+              <col class="c-num" /><col class="c-num" /><col class="c-sign" /><col />
+            </colgroup>
             <thead class="hidden">
               <tr>
                 <th scope="col">{t("tx.col.oldLine", {}, locale)}</th>
@@ -514,7 +551,6 @@
     }
 
     .num {
-      inline-size: 3.5rem;
       color: var(--muted);
       text-align: end;
       font-variant-numeric: tabular-nums;
@@ -522,15 +558,22 @@
     }
 
     .sign {
-      inline-size: 1.5rem;
       padding-inline: 0;
       text-align: center;
       font-weight: var(--font-weight-bold);
       user-select: none;
     }
 
-    @container (max-width: 40rem) {
-      .num {
+    .c-num {
+      inline-size: 3.5rem;
+    }
+
+    .c-sign {
+      inline-size: 1.5rem;
+    }
+
+    @container (max-inline-size: 40rem) {
+      .c-num {
         inline-size: 2.75rem;
       }
     }

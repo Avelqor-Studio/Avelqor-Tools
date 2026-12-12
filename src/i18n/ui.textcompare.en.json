@@ -36,6 +36,7 @@
   "tx.summary": "{removed} removed, {added} added, {unchanged} unchanged.",
   "tx.summary.line.one": "{count} line",
   "tx.summary.line.other": "{count} lines",
+  "tx.table": "Compared lines",
   "tx.col.oldLine": "Original line",
   "tx.col.newLine": "Changed line",
   "tx.col.change": "Change",

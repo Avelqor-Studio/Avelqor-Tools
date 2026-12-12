@@ -144,6 +144,22 @@ test("compares as you type, side by side, with the changed words marked", async 
   expect(problems).toEqual([]);
 });
 
+test("passes axe with differences shown, in both views and both themes", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openTool(page, PAGE, "");
+  const lines = Array.from({ length: 30 }, (_, i) => `Line ${i + 1}`);
+  await original(page).fill(lines.join("\n"));
+  await changed(page).fill(lines.map((line, i) => (i === 14 ? "Line 15 edited" : line)).join("\n"));
+  await expect(result(page, "removed")).toHaveText("1");
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.getByRole("radio", { name: "Side by side" }).check();
+    await expectNoAxeViolations(page);
+    await page.getByRole("radio", { name: "Inline" }).check();
+    await expectNoAxeViolations(page);
+  }
+});
+
 test("ignores case and extra spaces when asked, and says what differed", async ({ page }) => {
   await openTool(page, PAGE, "");
   await original(page).fill("Hello  World\nsecond line");
@@ -176,8 +192,20 @@ test("folds long unchanged stretches and opens one on request", async ({ page })
   // 19 lines before the change keep 3; 20 after keep 3.
   await expect(button(page, "Show 16 unchanged lines")).toBeVisible();
   await expect(button(page, "Show 17 unchanged lines")).toBeVisible();
+  // The first row is a fold spanning every column: the text columns still get the width.
+  const widths = await table(page)
+    .locator("tbody tr:not(.fold)")
+    .first()
+    .locator("td")
+    .evaluateAll((cells) => cells.map((cell) => cell.getBoundingClientRect().width));
+  const text = Math.max(...widths);
+  for (const width of widths.filter((w) => w !== text && w < text / 2)) {
+    expect(width).toBeLessThan(80);
+  }
+  expect(text).toBeGreaterThan(widths[0] ?? 0);
   await button(page, "Show 16 unchanged lines").click();
   await expect(button(page, "Show 16 unchanged lines")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Compared lines" })).toBeFocused();
   await expect(table(page).getByText("Line 1", { exact: true }).first()).toBeVisible();
 });
 
@@ -293,6 +321,10 @@ test("works by keyboard: type both texts, options, view, fold", async ({ page })
   await page.getByRole("radio", { name: "Side by side" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(table(page)).toHaveAttribute("data-view", "inline");
+  await expect(page.getByRole("region", { name: "Compared lines" })).toHaveAttribute(
+    "tabindex",
+    "0",
+  );
 });
 
 test("opens in the inline view on a narrow screen", async ({ page }) => {

@@ -89,7 +89,8 @@ export function splitLines(text: string): string[] {
 
 /** The form two lines are compared in under the options. */
 export function lineKey(line: string, options: CompareOptions): string {
-  let key = options.ignoreSpaces ? line.replace(/[ \t]+/gu, " ").trim() : line;
+  // Only spaces and tabs: trim() would also strip a non-breaking space and other separators.
+  let key = options.ignoreSpaces ? line.replace(/[ \t]+/gu, " ").replace(/^ | $/gu, "") : line;
   if (options.ignoreCase) key = key.toLowerCase();
   return key;
 }
@@ -225,10 +226,11 @@ export function compareTexts(
         changeNew = n;
       }
       if (change.removed) {
-        removed.push(...oldLines.slice(o, o + count));
+        // A loop, not push(...lines): a spread of 100,000+ lines overflows the call stack.
+        for (const line of oldLines.slice(o, o + count)) removed.push(line);
         o += count;
       } else {
-        added.push(...newLines.slice(n, n + count));
+        for (const line of newLines.slice(n, n + count)) added.push(line);
         n += count;
       }
       continue;
