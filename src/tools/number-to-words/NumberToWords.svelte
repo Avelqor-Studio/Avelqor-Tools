@@ -145,20 +145,18 @@
   {/if}
 
   <div class="inputs" oninput={changed} onchange={changed}>
-    <div class="number">
-      <Field
-        type="text"
-        label={t("nw.number", {}, locale)}
-        hint={t("nw.number.hint", {}, locale)}
-        error={outcome.ok ? undefined : outcome.error}
-        required
-        inputmode="decimal"
-        autocomplete="off"
-        spellcheck="false"
-        maxlength={MAX_LENGTH}
-        bind:value={draft.number}
-      />
-    </div>
+    <Field
+      type="text"
+      label={t("nw.number", {}, locale)}
+      hint={t("nw.number.hint", {}, locale)}
+      error={outcome.ok ? undefined : outcome.error}
+      required
+      inputmode="decimal"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength={MAX_LENGTH}
+      bind:value={draft.number}
+    />
     <Field
       type="radio"
       segmented
@@ -213,10 +211,10 @@
         <p class="note">{t("nw.check.note", {}, locale)}</p>
       {/if}
     {:else}
-      <p class="invalid">{t("ln.invalid", {}, locale)}</p>
+      <p class="note">{t("ln.invalid", {}, locale)}</p>
     {/if}
   </section>
-  <p class="hidden" role="status" data-announcer>{announcement}</p>
+  <p class="visually-hidden" role="status" data-announcer>{announcement}</p>
 
   <div class="actions">
     <Button variant="primary" icon={Copy} disabled={!view} onclick={copyWords}
@@ -235,7 +233,6 @@
 
   @layer components {
     .converter {
-      container-type: inline-size;
       display: grid;
       gap: var(--space-6);
     }
@@ -243,18 +240,6 @@
     .inputs {
       display: grid;
       gap: var(--space-4);
-    }
-
-    @container (min-inline-size: 36rem) {
-      .inputs {
-        grid-template-columns: 1fr 1fr;
-        column-gap: var(--space-6);
-        align-items: start;
-      }
-
-      .number {
-        grid-column: 1 / -1;
-      }
     }
 
     .link-issues {
@@ -289,10 +274,6 @@
       color: var(--muted);
     }
 
-    .invalid {
-      color: var(--muted);
-    }
-
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -302,15 +283,6 @@
 
     .copy-status {
       font-size: var(--font-size-sm);
-    }
-
-    .hidden {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
     }
   }
 </style>
