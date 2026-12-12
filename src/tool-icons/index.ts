@@ -13,6 +13,7 @@ import barcodeGenerator from "./svg/barcode-generator.svg?raw";
 import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
 import business from "./svg/business.svg?raw";
 import compoundInterest from "./svg/compound-interest.svg?raw";
+import daysBetweenDates from "./svg/days-between-dates.svg?raw";
 import dividendCalculator from "./svg/dividend-calculator.svg?raw";
 import education from "./svg/education.svg?raw";
 import exifRemove from "./svg/exif-remove.svg?raw";
@@ -41,6 +42,7 @@ import vatCalculator from "./svg/vat-calculator.svg?raw";
 /** Tool tiles by key; `ToolMeta.tile` names one. */
 export const TOOL_TILES = {
   "age-calculator": ageCalculator,
+  "days-between-dates": daysBetweenDates,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,

@@ -1,7 +1,8 @@
 import { ageOn } from "../../lib/time/age";
 import { type CivilDate, parseIsoDate } from "../../lib/time/date";
+import { dateText } from "../../lib/time/format";
 import type { ExampleInputs, ToolExample } from "../types";
-import { ageView, dateText } from "./age-tool";
+import { ageView } from "./age-tool";
 
 // The worked example: the build runs each pair of fixed dates through the same engine and the
 // same wording as the island, so no figure on the page is typed by hand and none depends on the

@@ -12,16 +12,9 @@
   import Field from "../../components/core/Field.svelte";
   import { i18nConfig, type Locale, t } from "../../i18n";
   import type { CivilDate } from "../../lib/time/date";
+  import { DATE_MAX, DATE_MIN } from "../../lib/time/format";
   import { createFragmentSync } from "../../lib/url-state";
-  import {
-    type AgeDraft,
-    codec,
-    DATE_MAX,
-    DATE_MIN,
-    defaultDraft,
-    evaluate,
-    readFragment,
-  } from "./age-tool";
+  import { type AgeDraft, codec, defaultDraft, evaluate, readFragment } from "./age-tool";
 
   interface Props {
     locale?: Locale;

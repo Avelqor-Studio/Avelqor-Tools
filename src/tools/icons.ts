@@ -1,4 +1,14 @@
-import { ArrowRightLeft, Barcode, Cake, Clock, FileImage, Scaling, Timer, Wrench } from "lucide";
+import {
+  ArrowRightLeft,
+  Barcode,
+  Cake,
+  CalendarRange,
+  Clock,
+  FileImage,
+  Scaling,
+  Timer,
+  Wrench,
+} from "lucide";
 import type { AnyIcon } from "../components/core/icon";
 import { calculator, exifRemove, qr } from "../icons";
 
@@ -29,6 +39,8 @@ export const TOOL_ICONS = {
   barcode: Barcode,
   // The age calculator.
   cake: Cake,
+  // The days between dates calculator.
+  "calendar-range": CalendarRange,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;

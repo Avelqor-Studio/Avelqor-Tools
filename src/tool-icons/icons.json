@@ -301,6 +301,36 @@
     }
    }
   },
+  "days-between-dates": {
+   "category": "time",
+   "arrangement": "calculate",
+   "bytes": 348,
+   "layers": 3,
+   "elements": 3,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#0f6b73",
+     "soft": "#a5c2c5",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.23,
+     "strong_on_surface": 6.23,
+     "soft_on_surface": 1.89,
+     "soft_on_tilebg": 1.61,
+     "strong_vs_soft": 3.3
+    },
+    "dark": {
+     "strong": "#6cc8d0",
+     "soft": "#304e50",
+     "glyph": "#161616",
+     "glyph_on_strong": 9.32,
+     "strong_on_surface": 10.13,
+     "soft_on_surface": 2.18,
+     "soft_on_tilebg": 1.54,
+     "strong_vs_soft": 4.64
+    }
+   }
+  },
   "barcode-generator": {
    "category": "qr",
    "arrangement": "generate",

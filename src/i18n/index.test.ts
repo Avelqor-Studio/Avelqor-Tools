@@ -34,6 +34,7 @@ import arClient from "./ui.ar.json";
 import barcode from "./ui.barcode.en.json";
 import arBreakEven from "./ui.breakeven.ar.json";
 import breakEven from "./ui.breakeven.en.json";
+import daysBetween from "./ui.daysbetween.en.json";
 import deferred from "./ui.deferred.en.json";
 import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
@@ -71,6 +72,7 @@ const ALL_KEYS = [
   ...Object.keys(dividend),
   ...Object.keys(barcode),
   ...Object.keys(age),
+  ...Object.keys(daysBetween),
 ];
 
 /**
@@ -1031,5 +1033,33 @@ describe("age calculator strings", () => {
     expect(current.t("ag.result")).toBe(age["ag.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("ag.result");
+  });
+});
+
+describe("days between dates strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+    };
+    expect(Object.keys(daysBetween).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./days-between");
+    expect(current.t("db.result")).toBe(daysBetween["db.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("db.result");
   });
 });

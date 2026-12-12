@@ -111,3 +111,21 @@ export function spanBetween(start: CivilDate, end: CivilDate): DateSpan {
   const days = daysBetween(addMonths(start, months), end);
   return { years: Math.floor(months / 12), months: months % 12, days };
 }
+
+/**
+ * The weekdays (Monday to Friday) among the days `daysBetween` counts: the start date is day 0
+ * and is not counted, every later day up to and including `end` is. `end` must not be earlier.
+ * Public holidays are not known here.
+ */
+export function weekdaysBetween(start: CivilDate, end: CivilDate): number {
+  const days = daysBetween(start, end);
+  if (days < 0) throw new RangeError("end is before start");
+  let count = Math.floor(days / 7) * 5;
+  // The days past the whole weeks, from the day after start.
+  let weekday = isoWeekday(start);
+  for (let i = 0; i < days % 7; i++) {
+    weekday = (weekday % 7) + 1;
+    if (weekday <= 5) count += 1;
+  }
+  return count;
+}
