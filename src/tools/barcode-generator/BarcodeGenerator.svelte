@@ -171,7 +171,7 @@
       inputmode={draft.type === "code128" ? "text" : "numeric"}
       bind:value={draft.data}
     />
-    <div class="size">
+    <div class="size field-row">
       <Field
         type="number"
         label={t("bc.width", {}, locale)}
