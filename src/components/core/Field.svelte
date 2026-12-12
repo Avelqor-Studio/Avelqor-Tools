@@ -62,7 +62,10 @@
   }
 
   type Shape =
-    | (Omit<NoShape, "value"> & { type: "text" | "time" | "color" | "textarea"; value?: string })
+    | (Omit<NoShape, "value"> & {
+        type: "text" | "time" | "date" | "color" | "textarea";
+        value?: string;
+      })
     | (Omit<NoShape, "value"> & { type: "number"; value?: number | null })
     | (Omit<NoShape, "checked"> & { type: "checkbox"; checked?: boolean })
     | (Omit<NoShape, "value" | "options"> & {
@@ -192,6 +195,8 @@
       <input {...inputRest} {...attrs} class="control" type="text" {disabled} bind:value />
     {:else if type === "time"}
       <input {...inputRest} {...attrs} class="control" type="time" {disabled} bind:value />
+    {:else if type === "date"}
+      <input {...inputRest} {...attrs} class="control" type="date" {disabled} bind:value />
     {:else if type === "number"}
       <input {...inputRest} {...attrs} class="control" type="number" {disabled} bind:value />
     {:else if type === "color"}
@@ -292,15 +297,17 @@
       border-color: var(--ink);
     }
 
-    /* A time control's focus can sit on a part inside it (an hour or minute segment, the clock
-       button), where Chromium matches neither :focus-visible nor :focus on the input: it gets the
+    /* A time or date control's focus can sit on a part inside it (an hour, minute, day or month
+       segment, the picker button), where Chromium matches neither :focus-visible nor :focus on the input: it gets the
        same ring whenever focus is within it. */
-    input[type="time"].control:focus-within {
+    input[type="time"].control:focus-within,
+    input[type="date"].control:focus-within {
       outline: var(--focus-ring-width) solid var(--focus);
       outline-offset: var(--focus-ring-offset);
     }
 
-    input[type="time"].control:focus-within:not([aria-invalid="true"]) {
+    input[type="time"].control:focus-within:not([aria-invalid="true"]),
+    input[type="date"].control:focus-within:not([aria-invalid="true"]) {
       border-color: var(--ink);
     }
 

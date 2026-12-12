@@ -13,6 +13,7 @@
         "http://127.0.0.1:8789/investment-calculator/",
         "http://127.0.0.1:8789/dividend-calculator/",
         "http://127.0.0.1:8789/barcode-generator/",
+        "http://127.0.0.1:8789/age-calculator/",
         "http://127.0.0.1:8789/retirement-calculator/",
         "http://127.0.0.1:8789/savings-goal-calculator/",
         "http://127.0.0.1:8789/inflation-calculator/",

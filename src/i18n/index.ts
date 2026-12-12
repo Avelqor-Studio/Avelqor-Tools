@@ -7,6 +7,7 @@ import {
   type Locale,
   NOINDEX_PAGES,
 } from "./config";
+import ageEn from "./ui.age.en.json";
 import barcodeEn from "./ui.barcode.en.json";
 import breakEvenEn from "./ui.breakeven.en.json";
 import deferredEn from "./ui.deferred.en.json";
@@ -61,6 +62,8 @@ type VatUiKey = keyof typeof vatEn;
 type DividendUiKey = keyof typeof dividendEn;
 /** The barcode generator's strings (ui.barcode.en.json), registered by `./barcode`. */
 type BarcodeUiKey = keyof typeof barcodeEn;
+/** The age calculator's strings (ui.age.en.json), registered by `./age`. */
+type AgeUiKey = keyof typeof ageEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -81,6 +84,7 @@ export type UiKey =
   | OvertimeUiKey
   | DividendUiKey
   | BarcodeUiKey
+  | AgeUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -245,6 +249,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(overtimeEn),
     ...Object.keys(dividendEn),
     ...Object.keys(barcodeEn),
+    ...Object.keys(ageEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];
