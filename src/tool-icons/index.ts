@@ -36,6 +36,7 @@ import retirementCalculator from "./svg/retirement-calculator.svg?raw";
 import roiCalculator from "./svg/roi-calculator.svg?raw";
 import savingsGoalCalculator from "./svg/savings-goal-calculator.svg?raw";
 import text from "./svg/text.svg?raw";
+import textCompare from "./svg/text-compare.svg?raw";
 import time from "./svg/time.svg?raw";
 import timeCardCalculator from "./svg/time-card-calculator.svg?raw";
 import vatCalculator from "./svg/vat-calculator.svg?raw";
@@ -47,6 +48,7 @@ export const TOOL_TILES = {
   "days-between-dates": daysBetweenDates,
   "days-from-today": daysFromToday,
   "word-counter": wordCounter,
+  "text-compare": textCompare,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,

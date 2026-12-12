@@ -35,6 +35,7 @@ export const UI_STRING_FILES = [
   "src/i18n/ui.daysbetween.en.json",
   "src/i18n/ui.daysfromtoday.en.json",
   "src/i18n/ui.wordcounter.en.json",
+  "src/i18n/ui.textcompare.en.json",
   "src/i18n/ui.takehome.en.json",
   "src/i18n/ui.takehome-au.en.json",
 ] as const;

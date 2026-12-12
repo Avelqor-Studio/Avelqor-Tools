@@ -49,6 +49,7 @@ import arServer from "./ui.server.ar.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
+import textCompare from "./ui.textcompare.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
 import wordCounter from "./ui.wordcounter.en.json";
@@ -77,6 +78,7 @@ const ALL_KEYS = [
   ...Object.keys(daysBetween),
   ...Object.keys(daysFromToday),
   ...Object.keys(wordCounter),
+  ...Object.keys(textCompare),
 ];
 
 /**
@@ -597,7 +599,9 @@ describe("the scoped UI gate", () => {
   });
   const reviewed = (keep: (key: string) => boolean) =>
     Object.fromEntries(ALL_KEYS.filter(keep).map((key) => [key, "x"]));
-  const isChrome = (key: string) => !inStringScope(key, scope([]).claimed);
+  // Built once: rebuilding it for each key made the gate tests take seconds.
+  const notChrome = scope([]).claimed;
+  const isChrome = (key: string) => !inStringScope(key, notChrome);
 
   it("matches namespaces and key prefixes, whole segments only", () => {
     expect(inStringScope("ci.rate", ["ci"])).toBe(true);
@@ -1124,5 +1128,36 @@ describe("word counter strings", () => {
     expect(current.t("wc.result")).toBe(wordCounter["wc.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("wc.result");
+  });
+});
+
+describe("text compare strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+      ...daysBetween,
+      ...daysFromToday,
+      ...wordCounter,
+    };
+    expect(Object.keys(textCompare).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./text-compare");
+    expect(current.t("tx.result")).toBe(textCompare["tx.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("tx.result");
   });
 });

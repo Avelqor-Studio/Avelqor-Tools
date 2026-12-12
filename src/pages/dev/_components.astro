@@ -78,6 +78,7 @@ const colorGroups: { title: string; test: (name: string) => boolean }[] = [
   { title: "Focus and selection", test: (n) => /^--(focus|selected|on-selected)$/.test(n) },
   { title: "Status", test: (n) => /^--(danger|success|warning)$/.test(n) },
   { title: "Chart series", test: (n) => n.startsWith("--chart-") },
+  { title: "Text compare", test: (n) => n.startsWith("--diff-") },
   // Only on category and tool icons and their plates.
   { title: "Category icons and plates", test: (n) => n.startsWith("--cat-") },
 ];

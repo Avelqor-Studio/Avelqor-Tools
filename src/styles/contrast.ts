@@ -264,6 +264,15 @@ export const PAIRS: Pair[] = [
   ...cross(["--border-input", "--focus", "--selected"], SURFACES, UI),
   // The primary-button fill on the page and on cards.
   ...cross(["--accent", "--accent-hover"], ["--paper", ...CARDS], UI),
+  // Text compare: text on the line fills and word marks, line numbers and signs on the fills.
+  ...cross(
+    ["--ink"],
+    ["--diff-removed-bg", "--diff-removed-mark", "--diff-added-bg", "--diff-added-mark"],
+    TEXT,
+  ),
+  ...cross(["--muted"], ["--diff-removed-bg", "--diff-added-bg"], TEXT),
+  ...cross(["--danger"], ["--diff-removed-bg"], TEXT),
+  ...cross(["--success"], ["--diff-added-bg"], TEXT),
   // Chart bars sit on the results card.
   ...cross(["--chart-neutral", "--chart-result"], CARDS, UI),
   // Category icons on their plate, the page and the card.

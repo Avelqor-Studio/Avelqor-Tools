@@ -5,6 +5,7 @@ import {
   CalendarPlus,
   CalendarRange,
   Clock,
+  Diff,
   FileImage,
   Scaling,
   Timer,
@@ -47,6 +48,8 @@ export const TOOL_ICONS = {
   "calendar-plus": CalendarPlus,
   // The word counter.
   "whole-word": WholeWord,
+  // Text compare.
+  diff: Diff,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;

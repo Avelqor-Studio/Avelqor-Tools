@@ -53,6 +53,15 @@
     --success: #2e7d1f;
     --warning: #8a4b00;
 
+    /* Text compare: removed and added lines (row fills) and the words changed inside them
+       (marks). Never color alone: a sign marks each line, and a changed word is struck through
+       or underlined. Text on them is --ink; line numbers are --muted and signs --danger or
+       --success. */
+    --diff-removed-bg: #fbe9e7;
+    --diff-removed-mark: #f3c1bb;
+    --diff-added-bg: #e7f3e2;
+    --diff-added-mark: #bfdeb1;
+
     /* Category colors: only on category and tool icons (--cat-<id>-icon)
        and their plates (--cat-<id>-bg). Never on chips, filters, borders, text, links, buttons,
        focus or section backgrounds; a name and an icon always come with the color. Components
@@ -196,6 +205,10 @@
       --danger: #ff8a80;
       --success: #9ad37c;
       --warning: #f2b84b;
+      --diff-removed-bg: #3a1613;
+      --diff-removed-mark: #6b2a24;
+      --diff-added-bg: #142e19;
+      --diff-added-mark: #2a5631;
       --cat-finance-icon: #6cbf94;
       --cat-finance-bg: #163227;
       --cat-business-icon: #96b5f0;
@@ -233,6 +246,10 @@
     --danger: #ff8a80;
     --success: #9ad37c;
     --warning: #f2b84b;
+    --diff-removed-bg: #3a1613;
+    --diff-removed-mark: #6b2a24;
+    --diff-added-bg: #142e19;
+    --diff-added-mark: #2a5631;
     --cat-finance-icon: #6cbf94;
     --cat-finance-bg: #163227;
     --cat-business-icon: #96b5f0;
