@@ -18,6 +18,7 @@
         "http://127.0.0.1:8789/days-from-today/",
         "http://127.0.0.1:8789/word-counter/",
         "http://127.0.0.1:8789/text-compare/",
+        "http://127.0.0.1:8789/number-to-words/",
         "http://127.0.0.1:8789/retirement-calculator/",
         "http://127.0.0.1:8789/savings-goal-calculator/",
         "http://127.0.0.1:8789/inflation-calculator/",

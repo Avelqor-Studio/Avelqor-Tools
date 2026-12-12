@@ -17,6 +17,7 @@ import dividendEn from "./ui.dividend.en.json";
 import en from "./ui.en.json";
 import inflationEn from "./ui.inflation.en.json";
 import marginEn from "./ui.margin.en.json";
+import numberWordsEn from "./ui.numberwords.en.json";
 import overtimeEn from "./ui.overtime.en.json";
 import roiEn from "./ui.roi.en.json";
 import serverEn from "./ui.server.en.json";
@@ -76,6 +77,8 @@ type DaysFromTodayUiKey = keyof typeof daysFromTodayEn;
 type WordCounterUiKey = keyof typeof wordCounterEn;
 /** Text compare's strings (ui.textcompare.en.json), registered by `./text-compare`. */
 type TextCompareUiKey = keyof typeof textCompareEn;
+/** The number to words page's strings (ui.numberwords.en.json), registered by `./number-to-words`. */
+type NumberWordsUiKey = keyof typeof numberWordsEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -101,6 +104,7 @@ export type UiKey =
   | DaysFromTodayUiKey
   | WordCounterUiKey
   | TextCompareUiKey
+  | NumberWordsUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -270,6 +274,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(daysFromTodayEn),
     ...Object.keys(wordCounterEn),
     ...Object.keys(textCompareEn),
+    ...Object.keys(numberWordsEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];
