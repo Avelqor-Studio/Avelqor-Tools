@@ -39,7 +39,7 @@ describe("LoanCalculator (server render)", () => {
 });
 
 // The Arabic page: the island gets its reviewed strings and the Saudi currency locale from
-// ToolIsland, and formats in `ar` with Western digits.
+// its page (currencyLocaleProps), and formats in `ar` with Western digits.
 describe("LoanCalculator (server render on an Arabic page)", () => {
   const { body } = render(LoanCalculator, {
     props: { locale: "ar", strings: localeStrings("ar", ["ln"]), currencyLocale: "ar-SA" },

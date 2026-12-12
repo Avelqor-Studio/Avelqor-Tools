@@ -1,4 +1,4 @@
-// Build only: what the take-home pay page passes to its island (ToolIsland.astro), read from the UK
+// Build only: what the take-home pay page passes to its island (Page.astro), read from the UK
 // payroll rules on the server: the tax year, each source with the day it was read, the
 // relief-at-source rate, and the result for the defaults, so the server render shows the worked
 // example's figures before the model loads in the browser.

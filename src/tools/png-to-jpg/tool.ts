@@ -2,7 +2,7 @@ import { converterExample } from "../image-converter/example";
 import type { ToolMeta } from "../types";
 
 // PNG to JPG: a preset of the image converter engine, with its own content.
-// The island is the converter with this preset (src/tools/ToolIsland.astro); its Worker starts on the first
+// The island is the converter with this preset (its Page.astro); its Worker starts on the first
 // file.
 const tool: ToolMeta = {
   id: "png-to-jpg",

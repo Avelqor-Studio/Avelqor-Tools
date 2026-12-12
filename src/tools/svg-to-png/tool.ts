@@ -3,7 +3,7 @@ import type { ToolMeta } from "../types";
 
 // SVG to PNG: a preset of the image converter engine, with its own content;
 // the SVG is drawn on the page at the chosen size. The island is the converter
-// with this preset (src/tools/ToolIsland.astro). Next step: PNG to ICO, for an icon from the new
+// with this preset (its Page.astro). Next step: PNG to ICO, for an icon from the new
 // PNG; files and settings aren't passed on.
 const tool: ToolMeta = {
   id: "svg-to-png",

@@ -162,7 +162,7 @@ export async function expectToolCards(
 }
 
 /**
- * The server HTML opens the island in SAR (ToolIsland's `currencyLocale`), before the
+ * The server HTML opens the island in SAR (`currencyLocaleProps`), before the
  * browser's region is known, whatever region the test browser has.
  */
 export async function expectServerCurrencySar(

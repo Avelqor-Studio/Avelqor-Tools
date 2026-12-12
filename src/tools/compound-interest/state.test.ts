@@ -106,7 +106,7 @@ describe("defaultCurrency", () => {
   });
 
   it("gives the Arabic page SAR through its currency locale, ar-SA", () => {
-    // `ar` alone maximizes to ar-Arab-EG, so the page passes ar-SA (ToolIsland's currencyLocale).
+    // `ar` alone maximizes to ar-Arab-EG, so the page passes ar-SA (currencyLocaleProps).
     expect(defaultCurrency("ar-SA")).toBe("SAR");
     expect(defaultCurrency("ar")).toBe("EGP");
     expect(defaultCurrency("ar-AE")).toBe("AED");

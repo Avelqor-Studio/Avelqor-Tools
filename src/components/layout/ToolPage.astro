@@ -1,9 +1,8 @@
 ---
-// A tool page: ToolLayout with every slot wired. src/pages/[slug].astro passes the
-// copy already filled by resolveToolData(), the Markdown body filled by fillBodyHtml() (values
-// HTML-escaped) and the tool's island as the default slot (src/tools/ToolIsland.astro). The same
-// filled data feeds ToolLayout (and so the JSON-LD), the worked example and the FAQ (decisions
-// 008, 009). AdSlot follows ADS_ENABLED.
+// A tool page: ToolLayout with every slot wired. The tool's route (src/tools/<id>/Page.astro)
+// passes the copy already filled by resolveToolData(), the Markdown body filled by fillBodyHtml()
+// (values HTML-escaped) and the tool's island as the default slot. The same filled data feeds
+// ToolLayout (and so the JSON-LD), the worked example and the FAQ. AdSlot follows ADS_ENABLED.
 import type { ToolData } from "../../lib/content/schemas";
 import type { Locale } from "../../i18n";
 import type { SiteContext } from "../../lib/site";

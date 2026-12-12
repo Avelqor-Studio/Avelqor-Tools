@@ -3,7 +3,7 @@ import type { ToolMeta } from "../types";
 
 // AVIF to JPG: a preset of the image converter engine, with its own content;
 // the browser decodes AVIF where it can. The island is the converter with this preset
-// (src/tools/ToolIsland.astro).
+// (its Page.astro).
 const tool: ToolMeta = {
   id: "avif-to-jpg",
   category: "image",

@@ -1,0 +1,22 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import ImageResizer from "./ImageResizer.svelte";
+
+export const getStaticPaths = () => toolPaths("image-resizer");
+
+type Props = ToolPageProps;
+
+// The presets of the content file's frontmatter.
+const presets = (Astro.props.data.presets ?? []).map(({ label, width, height }) => ({
+  label,
+  width,
+  height,
+}));
+---
+
+<ToolPage {...Astro.props}>
+  <ImageResizer client:load {presets} />
+</ToolPage>

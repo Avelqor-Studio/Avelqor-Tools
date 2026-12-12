@@ -1,4 +1,4 @@
-// Build only: what the Australian take-home pay page passes to its island (ToolIsland.astro), read
+// Build only: what the Australian take-home pay page passes to its island (Page.astro), read
 // from the Australian payroll rules on the server: the income year, each source with the day it
 // was read, the figures the result's notes quote, and the result for the defaults, so the server
 // render shows the worked example's figures before the model loads in the browser.

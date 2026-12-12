@@ -5,7 +5,7 @@
 // exactly its scope's strings (localeStrings), so a key outside the scope would fall back to English
 // on a published page. Every key of a client dictionary belongs to some tool's scope, except the
 // chrome lines that the server renders on tool pages (next step, privacy).
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { registry } from "../tools/registry";
@@ -58,19 +58,13 @@ const CLIENT_KEYS = [
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 
-/** Each tool's island component, from its line in ToolIsland.astro, else its folder's components. */
+/** Each tool's island component, from the import in its Page.astro, else its folder's components. */
 function islandEntries(id: string): string[] {
-  const source = readFileSync(join(SRC, "tools", "ToolIsland.astro"), "utf8");
-  const imports = new Map(
-    [...source.matchAll(/import (\w+) from "\.\/([^"]+\.svelte)";/g)].map(([, name, path]) => [
-      name,
-      path,
-    ]),
-  );
-  const line = new RegExp(`tool\\.id === "${id}" &&[^<]*<(\\w+)`).exec(source);
-  const component = line ? imports.get(line[1] ?? "") : undefined;
-  if (component) return [join(SRC, "tools", component)];
   const dir = join(SRC, "tools", id);
+  const page = join(dir, "Page.astro");
+  const source = existsSync(page) ? readFileSync(page, "utf8") : "";
+  const component = /import \w+ from "\.\/([^"]+\.svelte)";/.exec(source)?.[1];
+  if (component) return [join(dir, component)];
   return readdirSync(dir)
     .filter((name) => name.endsWith(".svelte"))
     .map((name) => join(dir, name));

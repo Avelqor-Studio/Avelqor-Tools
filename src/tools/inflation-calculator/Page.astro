@@ -1,0 +1,21 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { loadCpiDataset } from "../../data/cpi";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import { islandData } from "./island-data";
+import InflationCalculator from "./InflationCalculator.svelte";
+
+export const getStaticPaths = () => toolPaths("inflation-calculator");
+
+type Props = ToolPageProps;
+
+// The CPI series ranges, gaps, credit lines and default-month values, read on the server
+// through the dataset's lazy loader; the browser loads the rest after hydration.
+const data = islandData(await loadCpiDataset());
+---
+
+<ToolPage {...Astro.props}>
+  <InflationCalculator client:warm {data} />
+</ToolPage>

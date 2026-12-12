@@ -84,8 +84,9 @@ Next steps:
   1. ${toolDir}/tool.ts: confirm the slug; set related, nextStep, stateKeys,
      icon (add a new one to TOOL_ICONS in src/tools/icons.ts).
   2. ${toolDir}/logic.ts and logic.test.ts: the real logic, tested with known values.
-  3. ${toolDir}/${name}.svelte: build the island from the core components, then add it to
-     src/tools/ToolIsland.astro (import ${name} and one \`client:load\` line).
+  3. ${toolDir}/${name}.svelte: build the island from the core components. Once the tool is
+     live, add ${toolDir}/Page.astro, its route: copy another tool's (number-to-words) and
+     render ${name} with \`client:load\`. A tool that isn't live has no Page.astro.
   4. ${contentDir}/en.md: write the copy. Until every {{write: …}} placeholder is
      replaced with real copy, \`pnpm lint:content\` and \`pnpm build\` fail (and \`pnpm check\`,
      which validates content too). That failure is intentional: the stub must never ship.

@@ -1,4 +1,4 @@
-// Build only: what the inflation page passes to its island (ToolIsland.astro), from the CPI
+// Build only: what the inflation page passes to its island (Page.astro), from the CPI
 // dataset loaded with loadCpiDataset() on the server. Each series' months, gaps and credit line,
 // and the index values of the default months, so the server render shows the default result and
 // no download is needed for it. The rest of the dataset loads in the browser after hydration.
