@@ -338,6 +338,17 @@ test.describe("Placement and layout", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  test("the Arabic header does not overflow at 768px", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 800 });
+    await page.goto("/ar/");
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(() => {
+      const header = document.querySelector(".site-header .inner") as HTMLElement;
+      return header.scrollWidth - header.clientWidth;
+    });
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
   for (const width of [768, 1023, 1024, 1280, 1440]) {
     test(`the header does not overflow at ${width}px with the Share button`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });

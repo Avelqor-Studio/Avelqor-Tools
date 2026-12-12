@@ -438,10 +438,14 @@ test.describe("header navigation, desktop", () => {
     );
     expect(hit).toBe("/qr/");
     await expect(qr.locator("a.tool-link")).toHaveCount(4);
-    // Every live tool once, in rows of at least 36 px.
-    const links = await panel.locator("a.tool-link").count();
-    const directory = await page.locator("#site-nav details.category a.tool-link").count();
-    expect(links).toBe(directory);
+    // The same links as the phone sheet, every live tool once, in rows of at least 36 px.
+    const hrefs = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")).sort());
+    const inBar = await hrefs("#site-nav .mega a");
+    expect(inBar).toEqual(await hrefs("#site-nav details.category a"));
+    expect(new Set(inBar).size).toBe(inBar.length);
     const row = await panel.locator("a.tool-link").first().boundingBox();
     expect(row?.height).toBeGreaterThanOrEqual(36);
     // Spans the bar's content width, under the bar.
@@ -511,8 +515,11 @@ test.describe("header navigation, desktop", () => {
     const away = () => page.mouse.move(5, (page.viewportSize()?.height ?? 720) - 5);
     await summary.hover();
     await expect(details).toHaveAttribute("open", "");
-    // The pointer crosses from the trigger into the panel without closing it.
-    await panel.locator("a.tool-link").first().hover();
+    // The pointer crosses the gap from the trigger into the panel without closing it.
+    const from = await summary.boundingBox();
+    const to = await panel.locator("a.tool-link").first().boundingBox();
+    await page.mouse.move((from?.x ?? 0) + 10, (from?.y ?? 0) + (from?.height ?? 0) / 2);
+    await page.mouse.move((to?.x ?? 0) + 10, (to?.y ?? 0) + 10, { steps: 10 });
     await page.waitForTimeout(400);
     await expect(details).toHaveAttribute("open", "");
     await away();

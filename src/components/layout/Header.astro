@@ -1,11 +1,12 @@
 ---
 // Site header. Sticky, on the page color with a hairline; its
 // height never changes, so it shifts no layout, and html's scroll-padding keeps anchors and focused
-// elements clear of it (base.css). Start: the logo linking home, then the main navigation: one
-// disclosure per category that has live tools (built from the catalog, so a new hub or tool appears
-// by itself), then All tools, Blog and About (each once its page is published). End: the search
-// trigger (a link to the tools directory without JavaScript), the language switcher and the theme
-// toggle. No sign-in, pricing or trial buttons. The skip link is in BaseLayout, before this.
+// elements clear of it (base.css). Start: the logo linking home, then the main navigation: the
+// Tools menu listing every category that has live tools (built from the catalog, so a new hub or
+// tool appears by itself), then All tools, Blog and About (each once its page is published).
+// End: the search trigger (a link to the tools directory without JavaScript), the language switcher
+// and the theme toggle. No sign-in, pricing or trial buttons. The skip link is in BaseLayout,
+// before this.
 //
 // One navigation element serves both widths:
 // - From 48rem it sits in the bar: one Tools disclosure (details/summary, not role="menu") whose
@@ -256,6 +257,9 @@ const inCategory = categories.some(
 
   @layer components {
     .site-header {
+      /* The bar's triggers and links; the Tools panel hangs just under the trigger's height. */
+      --nav-target: 44px;
+
       position: sticky;
       inset-block-start: 0;
       z-index: var(--z-header);
@@ -304,7 +308,7 @@ const inCategory = categories.some(
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);
-      min-block-size: 44px;
+      min-block-size: var(--nav-target);
       padding-inline: var(--space-2);
       border-radius: var(--r-control);
       color: var(--ink);
@@ -497,8 +501,8 @@ const inCategory = categories.some(
         gap: var(--space-1);
       }
 
-      /* The Tools panel spans the bar's content width, just under the 44 px Tools trigger (centred
-         in the bar), and scrolls inside itself when the window is shorter than the panel. */
+      /* The Tools panel spans the bar's content width, just under the Tools trigger (centred in
+         the bar), and scrolls inside itself when the window is shorter than the panel. */
       .inner {
         position: relative;
       }
@@ -506,7 +510,7 @@ const inCategory = categories.some(
       .mega {
         position: absolute;
         inset-inline: 0;
-        inset-block-start: calc(50% + 22px + var(--space-1));
+        inset-block-start: calc(50% + var(--nav-target) / 2 + var(--space-1));
         z-index: var(--z-menu);
         max-block-size: calc(100dvh - var(--header-h) - var(--space-6));
         padding: var(--space-4) var(--space-4) 0;
