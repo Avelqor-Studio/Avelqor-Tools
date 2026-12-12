@@ -7,13 +7,17 @@
 // trigger (a link to the tools directory without JavaScript), the language switcher and the theme
 // toggle. No sign-in, pricing or trial buttons. The skip link is in BaseLayout, before this.
 //
-// One navigation serves both widths, so its markup is not repeated:
-// - From 70rem it sits in the bar. Each category is a details/summary disclosure (not role="menu")
-//   whose panel drops down under its own item: the hub link with its tool count, then the hub's
-//   tools with their icons. Exclusive by `name`, so one is open at a time.
-// - Below 70rem it is a native popover opened by the Menu button: a full-height sheet under the
-//   bar, the categories as accordions, then the links, the language and the theme. While it is
-//   open the page behind neither scrolls nor takes focus (CSS :has, no script).
+// One navigation element serves both widths:
+// - From 48rem it sits in the bar: one Tools disclosure (details/summary, not role="menu") whose
+//   panel spans the bar and lists every category, its hub link with the tool count and then its
+//   tools, in balanced columns; then the links. However many categories go live, the bar holds
+//   the same three or four items.
+// - Below 48rem it is a native popover opened by the Menu button: a full-height sheet under the
+//   bar, one accordion per category (the hub link, then its tools with their icons), then the
+//   links, the language and the theme. While it is open the page behind neither scrolls nor takes
+//   focus (CSS :has, no script).
+// Each width hides the other's category markup (display: none), so no link is read or focused
+// twice. The disclosures share a `name`, so one is open at a time.
 // Without JavaScript every part still works (native details and popover). src/scripts/header.ts
 // adds hover with an intent delay, Escape with focus return, outside clicks and the search dialog.
 import { chevronDown, chevronForward, menu } from "../../icons";
@@ -58,8 +62,10 @@ const countParts = (count: number) =>
     : tParts("category.count.other", locale).map((part) =>
         "text" in part ? part : { digits: digits.format(count) },
       );
-// A hub with more tools than this lists them in two columns, so its panel stays short.
-const TWO_COLUMNS_FROM = 7;
+const inCategory = categories.some(
+  (category) =>
+    category.hubPath === current || category.tools.some((tool) => tool.path === current),
+);
 ---
 
 <header class="site-header">
@@ -80,11 +86,72 @@ const TWO_COLUMNS_FROM = 7;
 
     <nav id="site-nav" class="site-nav" aria-label={navLabel} popover>
       <ul role="list" class="nav-list">
+        {categories.length > 0 && (
+          <li class="nav-item bar-only">
+            <details
+              class="tools-menu"
+              name="site-nav-category"
+              data-disclosure
+              data-hover
+              data-current={inCategory ? "" : undefined}
+            >
+              <summary class="nav-trigger">
+                <span>{t("nav.tools", {}, locale)}</span>
+                <Icon icon={chevronDown} size={16} class="chevron" />
+              </summary>
+              <div class="mega">
+                <ul role="list" class="groups">
+                  {categories.map((category) => (
+                    <li class="group">
+                      {category.hubPath ? (
+                        <div class="hub">
+                          <CategoryTile category={category.id} size={24} />
+                          <span class="hub-text">
+                            <a
+                              class="hub-link"
+                              href={category.hubPath}
+                              aria-current={category.hubPath === current ? "page" : undefined}
+                            >
+                              <span class="hub-name">{category.name}</span>
+                            </a>
+                            <span class="count">
+                              {countParts(category.tools.length).map((part) =>
+                                "text" in part ? part.text : <bdi>{part.digits}</bdi>,
+                              )}
+                            </span>
+                          </span>
+                        </div>
+                      ) : (
+                        <p class="hub">
+                          <CategoryTile category={category.id} size={24} />
+                          <span class="hub-name">{category.name}</span>
+                        </p>
+                      )}
+                      <ul role="list" class="tools">
+                        {category.tools.map((tool) => (
+                          <li>
+                            <a
+                              class="tool-link"
+                              href={tool.path}
+                              aria-current={tool.path === current ? "page" : undefined}
+                            >
+                              <span>{tool.name}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </li>
+        )}
         {categories.map((category) => {
           const here =
             category.hubPath === current || category.tools.some((tool) => tool.path === current);
           return (
-            <li class="nav-item">
+            <li class="nav-item sheet-only">
               <details
                 class="category"
                 name="site-nav-category"
@@ -117,10 +184,7 @@ const TWO_COLUMNS_FROM = 7;
                       <Icon icon={chevronForward} size={16} class="forward" />
                     </div>
                   )}
-                  <ul
-                    role="list"
-                    class:list={["tools", { two: category.tools.length >= TWO_COLUMNS_FROM }]}
-                  >
+                  <ul role="list" class="tools">
                     {category.tools.map((tool) => (
                       <li>
                         <a
@@ -405,11 +469,12 @@ const TWO_COLUMNS_FROM = 7;
       line-height: 1.25;
     }
 
-    /* Desktop: the navigation sits in the bar; each category drops a compact panel under its
-       item. The popover attribute only acts below 70rem, so its UA box is undone here. */
-    @media (min-width: 70rem) {
+    /* Desktop: the navigation sits in the bar. The popover attribute only acts below 48rem, so its
+       UA box is undone here. */
+    @media (min-width: 48rem) {
       .menu-button,
-      .sheet-controls {
+      .sheet-controls,
+      .sheet-only {
         display: none;
       }
 
@@ -432,96 +497,69 @@ const TWO_COLUMNS_FROM = 7;
         gap: var(--space-1);
       }
 
-      .category {
+      /* The Tools panel spans the bar's content width, just under the 44 px Tools trigger (centred
+         in the bar), and scrolls inside itself when the window is shorter than the panel. */
+      .inner {
         position: relative;
       }
 
-      .panel {
+      .mega {
         position: absolute;
-        inset-block-start: calc(100% + var(--space-1));
-        inset-inline-start: 0;
+        inset-inline: 0;
+        inset-block-start: calc(50% + 22px + var(--space-1));
         z-index: var(--z-menu);
-        display: grid;
-        gap: var(--space-1);
-        inline-size: max-content;
-        min-inline-size: 16rem;
-        max-inline-size: calc(100vw - 2 * var(--gutter));
-        padding: var(--space-2);
+        max-block-size: calc(100dvh - var(--header-h) - var(--space-6));
+        padding: var(--space-4) var(--space-4) 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         border: 1px solid var(--hairline);
         border-radius: var(--r-panel);
         background-color: var(--surface);
         box-shadow: var(--shadow-popover);
       }
 
-      /* Kept inside the viewport: the panel hangs from its item's inline start; where that
-         would overflow the viewport (an item near the inline end, in LTR or RTL), the browser flips
-         it to hang from the item's inline end instead. Anchor positioning, so no layout is
-         read by script. Fixed, so the viewport is the box it must fit in: inside the 54 px sticky
-         header every option would overflow downwards and none would be tried. The header stays
-         put while the page scrolls, and the panel follows its anchor. Browsers without anchor
-         positioning keep the rule above. */
-      @supports (anchor-scope: --a) and (position-try-fallbacks: flip-inline) {
-        .category {
-          position: static;
-          anchor-scope: --category;
-        }
-
-        .category > summary {
-          anchor-name: --category;
-        }
-
-        .panel {
-          position: fixed;
-          position-anchor: --category;
-          inset-block-start: calc(anchor(end) + var(--space-1));
-          inset-inline-start: anchor(start);
-          position-try-fallbacks: flip-inline;
-        }
-      }
-
-      [open] > .panel {
+      [open] > .mega {
         animation: panel-in var(--dur-2) var(--ease-out);
       }
 
-      .hub {
+      /* Balanced columns, up to four; a category is never split across two. */
+      .groups {
+        padding: 0;
+        columns: 4 13rem;
+        column-gap: var(--space-6);
+        list-style: none;
+      }
+
+      .group {
+        display: grid;
+        gap: var(--space-1);
+        padding-block-end: var(--space-4);
+        break-inside: avoid;
+      }
+
+      .group > .hub {
+        margin: 0;
         padding-block: var(--space-2);
         border-block-end: 1px solid var(--hairline);
         border-end-start-radius: 0;
         border-end-end-radius: 0;
       }
 
-      .tools {
+      .group .tools {
         display: grid;
       }
 
-      .tools.two {
-        grid-template-columns: repeat(2, minmax(13rem, 1fr));
-        column-gap: var(--space-1);
+      /* 36 px rows keep 13 tools in a short column; well above the 24 px minimum target. */
+      .group .tool-link {
+        min-block-size: 36px;
       }
     }
 
-    /* The bar, from 70rem: the full logo, the categories and the end controls on one line, with
-       tight spacing; the search trigger keeps its icon and shortcut only. Six hubs leave about
-       100 px to spare at 1120 px; a hub that does not fit raises the 70rem breakpoint (here and in
-       src/scripts/header.ts) rather than shrinking the bar further. */
-    @media (min-width: 70rem) {
+    /* 768–1023 px: tighter spacing, and the search trigger shows its icon and shortcut only. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
       .inner,
       .end {
         gap: var(--space-2);
-      }
-
-      .nav-list {
-        gap: 0;
-      }
-
-      .nav-trigger,
-      .nav-link {
-        padding-inline: 2px;
-      }
-
-      /* The chevron sits closer to its own label than to the next one. */
-      .nav-trigger {
-        gap: 2px;
       }
 
       .search-trigger {
@@ -538,10 +576,11 @@ const TWO_COLUMNS_FROM = 7;
       }
     }
 
-    /* Below 70rem: the Menu button opens the navigation as a full-height sheet under the bar, the
+    /* Phones: the Menu button opens the navigation as a full-height sheet under the bar, the
        categories as accordions (one open at a time). */
-    @media (max-width: 69.99rem) {
-      .wide {
+    @media (max-width: 47.99rem) {
+      .wide,
+      .bar-only {
         display: none;
       }
 
@@ -588,8 +627,8 @@ const TWO_COLUMNS_FROM = 7;
         animation: sheet-in var(--dur-2) var(--ease-out);
       }
 
-      /* On a tablet or small laptop the sheet stays full width over the hidden page, but its rows
-         keep a readable length, so a label and its chevron stay close. */
+      /* On a large phone held sideways the sheet stays full width over the hidden page, but its
+         rows keep a readable length, so a label and its chevron stay close. */
       .nav-list,
       .sheet-controls {
         max-inline-size: 40rem;

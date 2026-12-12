@@ -1,17 +1,17 @@
 // Header behavior, progressive: every control works as a link,
 // a native disclosure or a native popover without this script.
-// - Disclosures ([data-disclosure] details: the category menus, the theme menu): one open at a time;
-//   Escape closes the open one and returns focus to its summary; a click outside closes it. From
-//   70rem a category menu ([data-hover]) also opens on mouse hover after a short intent delay,
-//   closes when the mouse leaves it unless it was clicked open, and closes when focus leaves it.
-//   Below 70rem the same elements are the mobile sheet's accordions, so only Escape applies.
-// - Menu (below 70rem): a native popover; focus goes back to the Menu button when it closes.
+// - Disclosures ([data-disclosure] details: the Tools menu, the category accordions, the theme
+//   menu): one open at a time; Escape closes the open one and returns focus to its summary; a click
+//   outside closes it. From 48rem the Tools menu ([data-hover]) also opens on mouse hover after a
+//   short intent delay, closes when the mouse leaves it unless it was clicked open, and closes when
+//   focus leaves it. Below 48rem the category accordions of the mobile sheet take Escape only.
+// - Menu (below 48rem): a native popover; focus goes back to the Menu button when it closes.
 // - Search: the trigger link opens the search dialog instead of the directory; "/" opens it from
 //   outside a text field, or focuses the page's own search field ([data-search-primary]) when the
 //   page has one. Escape, Close and a backdrop click return focus to the trigger. The results
 //   behavior (./search.ts) loads on first use: the trigger's hover or focus starts it.
 
-const DESKTOP = "(min-width: 70rem)";
+const DESKTOP = "(min-width: 48rem)";
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 250;
 

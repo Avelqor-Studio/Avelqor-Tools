@@ -6,12 +6,12 @@ import { THEME_STORAGE_KEY } from "../../src/config/theme";
 import { expect, test } from "./fixtures";
 import { expectNoAxeViolations } from "./helpers/axe";
 import { liveCatalog } from "./helpers/catalog";
-import { expectPanelsInViewport } from "./helpers/menu-panels";
+import { expectToolsPanelInViewport } from "./helpers/menu-panels";
 
 // The foundation pages on the built site, served
 // by the Pages runtime. Live content only: the EXIF remover is the one live tool on main.
 
-const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 1120;
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768;
 
 test.describe("Home", () => {
   test("has one h1, the search, three facts and the live tool as a card", async ({ page }) => {
@@ -382,7 +382,7 @@ const CATEGORIES = ["Finance", "Business", "Image", "QR codes", "Text", "Date an
 const chromeReady = (page: Page) =>
   expect(page.locator("a[data-search-open]")).toHaveAttribute("role", "button");
 
-/** A category's summary and its details element, in the bar or the sheet. */
+/** A category's summary and its details element in the phone sheet. */
 const category = (page: Page, name: string) => {
   const details = page
     .locator("#site-nav details.category")
@@ -390,28 +390,44 @@ const category = (page: Page, name: string) => {
   return { summary: details.locator("> summary"), details };
 };
 
+/** The bar's Tools menu: its summary, details element and panel. */
+const toolsMenu = (page: Page) => {
+  const details = page.locator("#site-nav details.tools-menu");
+  return { summary: details.locator("> summary"), details, panel: details.locator(".mega") };
+};
+
+/** One category's group in the Tools panel. */
+const group = (page: Page, name: string) =>
+  toolsMenu(page)
+    .panel.locator(".group")
+    .filter({ has: page.locator(".hub-name", { hasText: name }) });
+
 test.describe("header navigation, desktop", () => {
   test.skip(({ isMobile }) => isMobile, "the phone sheet has its own tests");
 
-  test("one disclosure per live hub, each with its hub link and tools", async ({ page }) => {
+  test("one Tools menu lists every live hub with its hub link and tools", async ({ page }) => {
     await page.goto("/licenses/");
     await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
-    await expect(page.locator("#site-nav summary")).toHaveText([...CATEGORIES]);
+    // The bar holds Tools and the links, whatever the number of hubs; the sheet's accordions
+    // are not rendered.
+    await expect(page.locator("#site-nav summary:visible")).toHaveText(["Tools"]);
+    await expect(page.locator("#site-nav details.category").first()).toBeHidden();
     expect(await page.locator("[role=menu], [role=menuitem]").count()).toBe(0);
-    // Closed, a panel's links are neither shown nor reachable.
-    await expect(page.locator("#site-nav .panel").first()).toBeHidden();
-    const { summary, details } = category(page, "QR codes");
+    const { summary, panel } = toolsMenu(page);
+    // Closed, the panel's links are neither shown nor reachable.
+    await expect(panel).toBeHidden();
     await summary.click();
-    const panel = details.locator(".panel");
     await expect(panel).toBeVisible();
-    await expect(panel.locator("a.hub-link")).toHaveAttribute("href", "/qr/");
+    await expect(panel.locator(".hub-name")).toHaveText([...CATEGORIES]);
+    const qr = group(page, "QR codes");
+    await expect(qr.locator("a.hub-link")).toHaveAttribute("href", "/qr/");
     // The link's text is the category name; the count sits beside it.
-    await expect(panel.locator("a.hub-link")).toHaveText("QR codes");
-    await expect(panel.locator(".hub > .hub-text > .count")).toHaveText("4 tools");
-    const hub = await panel.locator(".hub").boundingBox();
+    await expect(qr.locator("a.hub-link")).toHaveText("QR codes");
+    await expect(qr.locator(".hub > .hub-text > .count")).toHaveText("4 tools");
+    const hub = await qr.locator(".hub").boundingBox();
     expect(hub?.height).toBeGreaterThanOrEqual(44);
     // The stretched link covers the row: a click on the count follows it.
-    const count = await panel.locator(".hub .count").boundingBox();
+    const count = await qr.locator(".hub .count").boundingBox();
     const hit = await page.evaluate(
       ([x, y]) =>
         document
@@ -421,23 +437,29 @@ test.describe("header navigation, desktop", () => {
       [(count?.x ?? 0) + 2, (count?.y ?? 0) + 2],
     );
     expect(hit).toBe("/qr/");
-    await expect(panel.locator("a.tool-link")).toHaveCount(4);
-    // Compact and anchored: under its own item, never the page's width.
-    const item = await summary.boundingBox();
+    await expect(qr.locator("a.tool-link")).toHaveCount(4);
+    // Every live tool once, in rows of at least 36 px.
+    const links = await panel.locator("a.tool-link").count();
+    const directory = await page.locator("#site-nav details.category a.tool-link").count();
+    expect(links).toBe(directory);
+    const row = await panel.locator("a.tool-link").first().boundingBox();
+    expect(row?.height).toBeGreaterThanOrEqual(36);
+    // Spans the bar's content width, under the bar.
+    const bar = await page.locator(".site-header .inner").boundingBox();
     const box = await panel.boundingBox();
-    expect(Math.abs((box?.x ?? 0) - (item?.x ?? 0))).toBeLessThan(2);
-    expect(box?.width).toBeLessThan(640);
+    expect(Math.abs((box?.x ?? 0) - (bar?.x ?? 0))).toBeLessThan(2);
+    expect(Math.abs((box?.width ?? 0) - (bar?.width ?? 0))).toBeLessThan(2);
     await expectNoAxeViolations(page, { legacy: true, targetSize: true });
   });
 
-  test("each panel stays inside the viewport at 1120, 1280 and 1440 px", async ({ page }) => {
-    await expectPanelsInViewport(page, "/licenses/");
+  test("the Tools panel stays inside the viewport at 768, 1024 and 1280 px", async ({ page }) => {
+    await expectToolsPanelInViewport(page, "/licenses/");
   });
 
   test("Escape closes the open menu and returns focus to its summary", async ({ page }) => {
     await page.goto("/licenses/");
     await chromeReady(page);
-    const { summary, details } = category(page, "Finance");
+    const { summary, details } = toolsMenu(page);
     await summary.click();
     await expect(details).toHaveAttribute("open", "");
     await details.locator("a.tool-link").first().focus();
@@ -446,18 +468,15 @@ test.describe("header navigation, desktop", () => {
     await expect(summary).toBeFocused();
   });
 
-  test("one open at a time; an outside click closes it", async ({ page }) => {
+  test("an outside click closes it", async ({ page }) => {
     await page.goto("/licenses/");
     await chromeReady(page);
-    const finance = category(page, "Finance");
-    const image = category(page, "Image");
-    await finance.summary.click();
-    await image.summary.click();
-    await expect(image.details).toHaveAttribute("open", "");
-    await expect(finance.details).not.toHaveAttribute("open", "");
+    const { summary, details } = toolsMenu(page);
+    await summary.click();
+    await expect(details).toHaveAttribute("open", "");
     // Outside the menu: the footer (the open panel covers the top of main).
     await page.locator("footer").click({ position: { x: 5, y: 5 } });
-    await expect(image.details).not.toHaveAttribute("open", "");
+    await expect(details).not.toHaveAttribute("open", "");
   });
 
   test("works with the keyboard: Enter opens, Tab walks the links, leaving closes", async ({
@@ -467,19 +486,19 @@ test.describe("header navigation, desktop", () => {
     test.skip(browserName === "webkit", "WebKit skips links on Tab by default");
     await page.goto("/licenses/");
     await chromeReady(page);
-    const finance = category(page, "Finance");
-    await finance.summary.focus();
+    const { summary, details, panel } = toolsMenu(page);
+    await summary.focus();
     await page.keyboard.press("Enter");
-    await expect(finance.details).toHaveAttribute("open", "");
+    await expect(details).toHaveAttribute("open", "");
     await page.keyboard.press("Tab");
-    await expect(finance.details.locator("a.hub-link")).toBeFocused();
-    const tools = await finance.details.locator("a.tool-link").count();
-    for (let i = 0; i < tools; i += 1) await page.keyboard.press("Tab");
-    await expect(finance.details.locator("a.tool-link").last()).toBeFocused();
-    // The next stop is the next category; the menu left behind closes.
+    await expect(group(page, "Finance").locator("a.hub-link")).toBeFocused();
+    const stops = await panel.locator("a").count();
+    for (let i = 1; i < stops; i += 1) await page.keyboard.press("Tab");
+    await expect(panel.locator("a").last()).toBeFocused();
+    // The next stop is the next bar link; the menu left behind closes.
     await page.keyboard.press("Tab");
-    await expect(category(page, "Business").summary).toBeFocused();
-    await expect(finance.details).not.toHaveAttribute("open", "");
+    await expect(page.locator("#site-nav a.nav-link").first()).toBeFocused();
+    await expect(details).not.toHaveAttribute("open", "");
   });
 
   test("opens on hover after a short delay; a click pins it; leaving closes it", async ({
@@ -487,10 +506,14 @@ test.describe("header navigation, desktop", () => {
   }) => {
     await page.goto("/licenses/");
     await chromeReady(page);
-    const { summary, details } = category(page, "Image");
+    const { summary, details, panel } = toolsMenu(page);
     // Away from the header and the panel (which covers the top of main).
     const away = () => page.mouse.move(5, (page.viewportSize()?.height ?? 720) - 5);
     await summary.hover();
+    await expect(details).toHaveAttribute("open", "");
+    // The pointer crosses from the trigger into the panel without closing it.
+    await panel.locator("a.tool-link").first().hover();
+    await page.waitForTimeout(400);
     await expect(details).toHaveAttribute("open", "");
     await away();
     await expect(details).not.toHaveAttribute("open", "");
@@ -503,14 +526,16 @@ test.describe("header navigation, desktop", () => {
     await expect(details).toHaveAttribute("open", "");
   });
 
-  test("marks the current page and its category", async ({ page }) => {
+  test("marks the current page and Tools", async ({ page }) => {
     await page.goto("/exif-remover/");
-    const { details } = category(page, "Image");
+    const { details } = toolsMenu(page);
     await expect(details).toHaveAttribute("data-current", "");
     await expect(details.locator('a[aria-current="page"]')).toHaveAttribute(
       "href",
       "/exif-remover/",
     );
+    await page.goto("/licenses/");
+    await expect(toolsMenu(page).details).not.toHaveAttribute("data-current", "");
   });
 });
 
@@ -633,7 +658,7 @@ test.describe("search dialog", () => {
     const dialog = await openSearch(page);
     await expect(dialog.getByRole("group")).toHaveCount(CATEGORIES.length);
     await expect(dialog.locator("li:not([hidden])")).toHaveCount(
-      await page.locator("#site-nav a.tool-link").count(),
+      await page.locator("#site-nav details.category a.tool-link").count(),
     );
     await page.keyboard.type("qr");
     await expect(dialog.locator("li:not([hidden])")).toHaveCount(4);
