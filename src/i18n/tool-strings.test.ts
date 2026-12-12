@@ -26,6 +26,7 @@ import roi from "./ui.roi.en.json";
 import server from "./ui.server.en.json";
 import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
+import textCompare from "./ui.textcompare.en.json";
 import timeCard from "./ui.timecard.en.json";
 import vat from "./ui.vat.en.json";
 import wordCounter from "./ui.wordcounter.en.json";
@@ -51,6 +52,7 @@ const CLIENT_KEYS = [
   daysBetween,
   daysFromToday,
   wordCounter,
+  textCompare,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

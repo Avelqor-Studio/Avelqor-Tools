@@ -242,5 +242,17 @@ const graph = toolPageGraph({
     .prose :global(th) {
       font-weight: var(--font-weight-bold);
     }
+
+    /* Preformatted samples (text compare's texts and differences) keep their line breaks and
+       wrap long lines, so they never scroll sideways at 360 px. */
+    .prose > :global(pre) {
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-control);
+      background-color: var(--surface);
+      font-size: var(--font-size-sm);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   }
 </style>
