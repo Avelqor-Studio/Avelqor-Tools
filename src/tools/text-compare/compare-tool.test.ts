@@ -55,6 +55,15 @@ describe("statusText", () => {
     );
   });
 
+  it("asks for the missing text while one box is empty", () => {
+    expect(statusText(null, texts("a", ""), PLAIN, "en")).toBe(
+      "Type or paste the changed text to compare.",
+    );
+    expect(statusText(null, texts("", "a"), PLAIN, "en")).toBe(
+      "Type or paste the original text to compare.",
+    );
+  });
+
   it("counts the lines removed, added and unchanged", () => {
     const result = done("a\nb\nc", "a\nx\ny\nc");
     expect(statusText(result, texts("a\nb\nc", "a\nx\ny\nc"), PLAIN, "en")).toBe(
@@ -83,7 +92,7 @@ describe("statusText", () => {
 
   it("asks for smaller parts after the time limit", () => {
     expect(statusText({ status: "timeout" }, texts("a", "b"), PLAIN, "en")).toBe(
-      "These texts are too long and too different to compare in time. Compare them in smaller parts.",
+      "These texts are too long and too different to compare quickly. Compare them in smaller parts.",
     );
   });
 });

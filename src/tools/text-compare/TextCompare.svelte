@@ -69,8 +69,10 @@
   const side = $derived(compared !== null && view === "side" ? sideRows(compared, open) : []);
   const inline = $derived(compared !== null && view === "inline" ? inlineRows(compared, open) : []);
 
+  // Nothing is compared while a box is empty: every line of the other text would show as
+  // removed or added, and a long text pasted first would render all of its lines.
   function run(a: string, b: string, chosen: CompareOptions): Comparison | TimedOut | null {
-    if (a === "" && b === "") return null;
+    if (a === "" || b === "") return null;
     return compareTexts(a, b, chosen);
   }
 
@@ -134,7 +136,7 @@
   async function copyDiff(): Promise<void> {
     const text = current();
     if (text === null) {
-      status = t("tx.nothing", {}, locale);
+      status = result === null ? message : t("tx.nothing", {}, locale);
       return;
     }
     try {
@@ -148,7 +150,7 @@
   function download(): void {
     const text = current();
     if (text === null) {
-      status = t("tx.nothing", {}, locale);
+      status = result === null ? message : t("tx.nothing", {}, locale);
       return;
     }
     saveBlob(new Blob([text], { type: "text/x-diff;charset=utf-8" }), DIFF_FILE);

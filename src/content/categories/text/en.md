@@ -1,6 +1,6 @@
 ---
 title: "Text tools that run in your browser"
-description: "Text tools to count words, characters and reading time, and to compare two texts line by line. They run in your browser. Nothing you type is sent to us."
+description: "Count words and characters, estimate reading time and compare two texts line by line. They run in your browser. Nothing you type is sent to us."
 h1: "Text tools"
 updated: 2026-12-12
 ---

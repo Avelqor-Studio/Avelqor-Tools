@@ -166,7 +166,7 @@ export function countsView(
 }
 
 /**
- * The sentence above the differences: what to do while a text is empty, that the texts are
+ * The sentence above the differences: what to do while a box is empty, that the texts are
  * identical (and what the options hid), the time limit, or how many lines changed.
  */
 export function statusText(
@@ -175,7 +175,11 @@ export function statusText(
   options: CompareOptions,
   locale: Locale,
 ): string {
-  if (result === null) return t("tx.empty", {}, locale);
+  if (result === null) {
+    if (texts.original !== "" && texts.changed === "") return t("tx.needChanged", {}, locale);
+    if (texts.original === "" && texts.changed !== "") return t("tx.needOriginal", {}, locale);
+    return t("tx.empty", {}, locale);
+  }
   if (result.status === "timeout") return t("tx.timeout", {}, locale);
   if (!result.identical) {
     return t(

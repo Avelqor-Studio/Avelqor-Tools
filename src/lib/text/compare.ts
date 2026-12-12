@@ -76,6 +76,8 @@ const LINE_BREAK = /\r\n|\r|\n/u;
 /** Words (letters, marks, digits, underscores), runs of whitespace, or one other character. */
 const TOKEN = /[\p{L}\p{M}\p{N}_]+|\s+|[^\p{L}\p{M}\p{N}_\s]/gu;
 const SPACES = /^\s+$/u;
+/** What Ignore extra spaces folds: spaces and tabs only, as in the line keys. */
+const FOLDED = /^[ \t]+$/u;
 
 /** The lines of a text: none for an empty text, and a final line break adds no empty line. */
 export function splitLines(text: string): string[] {
@@ -103,7 +105,7 @@ export function sameLines(original: string, changed: string, options: CompareOpt
 }
 
 function wordsEqual(left: string, right: string, options: CompareOptions): boolean {
-  if (options.ignoreSpaces && SPACES.test(left) && SPACES.test(right)) return true;
+  if (options.ignoreSpaces && FOLDED.test(left) && FOLDED.test(right)) return true;
   return options.ignoreCase ? left.toLowerCase() === right.toLowerCase() : left === right;
 }
 

@@ -205,10 +205,17 @@ test("swaps the texts, says when they are identical, and clears them", async ({ 
 test("copies and downloads the differences as a unified diff", async ({ page }) => {
   await recordClipboard(page);
   await openTool(page, PAGE, "");
-  await button(page, "Copy differences").click();
-  await expect(page.getByText("There are no differences to copy or save.")).toBeVisible();
-
+  const status = page.locator(".actions .status");
   await original(page).fill(OLD);
+  // Nothing is compared while a box is empty, so there is nothing to copy yet.
+  await expect(result(page, "message")).toHaveText("Type or paste the changed text to compare.");
+  await expect(table(page)).toHaveCount(0);
+  await button(page, "Copy differences").click();
+  await expect(status).toHaveText("Type or paste the changed text to compare.");
+  await changed(page).fill(OLD);
+  await button(page, "Copy differences").click();
+  await expect(status).toHaveText("There are no differences to copy or save.");
+
   await changed(page).fill(NEW);
   const expected = [
     "--- original.txt",

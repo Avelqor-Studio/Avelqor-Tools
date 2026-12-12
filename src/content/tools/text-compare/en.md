@@ -4,7 +4,7 @@ description: "Text compare and diff checker: paste two texts to see the lines re
 h1: "Text Compare"
 subtitle: "Compare two texts line by line and see the lines removed and added, with the changed words marked, as you type."
 primaryKeyword: "text compare"
-directAnswer: "A text compare tool shows what changed between two versions of a text. Paste the original in one box and the changed text in the other: each line that differs is marked as removed or added, and the changed words inside it are marked too. In the example, {{result.summary.removed}} lines are removed, {{result.summary.added}} added and {{result.summary.unchanged}} unchanged, because a changed line counts as one removed and one added."
+directAnswer: "A text compare tool shows what changed between two versions of a text. Paste the original in one box and the changed text in the other: each line that differs is marked as removed or added, and the changed words inside it are marked too. In the example, {{result.summary.removed}} lines are removed, {{result.summary.added}} added and {{result.summary.unchanged}} unchanged; a changed line counts as one removed and one added."
 updated: 2026-12-12
 example:
   original: |-
@@ -38,15 +38,15 @@ workedExample:
       value: "In line {{result.words.line}}, {{result.words.removed}} removed and {{result.words.added}} added"
 faq:
   - q: "How do I compare two texts for differences?"
-    a: "Paste the original text in the first box and the changed text in the second. The differences appear as you type: each line that differs is marked as removed or added, removed words are struck through and added words are underlined. The summary counts the lines removed, added and unchanged, and says when the texts are identical."
+    a: "Paste the original text in the first box of the text compare tool and the changed text in the second. The differences appear as you type: each line that differs is marked as removed or added, removed words are struck through and added words are underlined. The summary counts the lines removed, added and unchanged, and says when the texts are identical."
   - q: "Why does a changed line show as one line removed and one added?"
     a: "Whole lines are compared first, then the words inside each changed line. So a line where one word changed counts as the old line removed and the new line added, with the changed words marked: in the example, {{result.words.removed}} is removed and {{result.words.added}} added in line {{result.words.line}}. A paragraph moved to another place shows the same way, removed where it was and added where it is now."
   - q: "How do I compare two Word documents or PDFs?"
-    a: "Copy the text of each document and paste it into the two boxes. Only the text is compared: formatting, images, comments and tracked changes are not. Text copied from a PDF usually has a line break at the end of every line, so compare PDF text with PDF text; compared with the same text from a word processor, every line would show as changed."
+    a: "Copy the text of each document and paste it into the two boxes. Only the text is compared: formatting, images, comments and tracked changes are not. Text copied from a PDF usually has a line break at the end of every line, so compare PDF text with PDF text; compared with the same text from a word processor, most lines would show as changed."
   - q: "Can I ignore differences in capital letters or spaces?"
-    a: "Yes. Ignore case treats \"Invoice\" and \"invoice\" as the same. Ignore extra spaces ignores spaces and tabs at the start and end of each line and counts a run of them inside a line as one space; a space between two words still counts, so \"data base\" and \"database\" differ. Line endings never count as a difference."
+    a: "Yes. Ignore case treats “Invoice” and “invoice” as the same. Ignore extra spaces ignores spaces and tabs at the start and end of each line and counts a run of them inside a line as one space; a space between two words still counts, so “data base” and “database” differ. Line endings never count as a difference."
   - q: "What is a unified diff, and how do I save the differences?"
-    a: "A unified diff is the format the diff -u command prints: a header naming the two texts, then each change with up to 3 unchanged lines around it. Removed lines start with -, added lines with + and unchanged lines with a space. Copy differences puts it on the clipboard, and Download differences saves it as a .diff file made on your device."
+    a: "A unified diff is the format the diff -u command prints: a header naming the two texts, then each change with up to 3 unchanged lines around it. Removed lines start with -, added lines with + and unchanged lines with a space. Copy differences puts it on the clipboard, and Download differences saves it as text-compare.diff, made on your device."
   - q: "Can I use this diff checker for code, CSV or JSON?"
     a: "Yes, as plain text: any text is compared line by line. The tool knows nothing about the syntax, so JSON keys or CSV columns in a different order show as changes even when the data means the same. Ignore extra spaces hides changes in indentation, so leave it off when indentation matters."
   - q: "Can I compare confidential documents here?"
@@ -57,7 +57,7 @@ Use this text compare tool to see what changed between two versions of a text, s
 
 ## How to use the text compare tool
 
-1. Paste or type the original text in Original text and the new version in Changed text. The differences update as you type; with very long texts they update once you stop typing or pasting.
+1. Paste or type the original text in Original text and the new version in Changed text. Nothing is compared until both boxes hold text. The differences update as you type; with very long texts they update a moment after you stop typing.
 2. Choose Side by side to see the two texts next to each other, or Inline to see removed lines above the lines that replaced them. On a narrow screen the page opens in Inline.
 3. Turn on Ignore case or Ignore extra spaces to hide differences that don't matter to you. Both are off at first, as in the worked example.
 4. Read the summary, then the differences. Long stretches of unchanged lines are folded to 3 lines either side of a change; select Show unchanged lines to open one.
@@ -89,7 +89,7 @@ Copy differences gives this for the example:
 
 ## How the texts are compared
 
-The two texts are compared line by line first, with Myers' difference algorithm (1986), through the open-source jsdiff library. It finds the fewest lines to remove and add to turn the original into the changed text. Then the words inside each changed line are compared the same way, so the marks show exactly which words changed.
+The two texts are compared line by line first, with Myers' difference algorithm (1986), through the open-source jsdiff library. It finds the fewest lines to remove and add to turn the original into the changed text. Then the words inside each changed line are compared the same way, so the marks show which words changed.
 
 The first removed line of a change is paired with the first added line, the second with the second, and so on; a line left without a partner is wholly removed or added. A changed line counts as one line removed and one added. A paragraph moved to another place shows as removed where it was and added where it is now.
 
@@ -97,7 +97,7 @@ A line ends at a line break, however the text stores it, so text from Windows an
 
 ## Ignore case and ignore extra spaces
 
-- **Ignore case** treats capital and small letters as the same, so "Invoice" and "invoice" match.
+- **Ignore case** treats uppercase and lowercase letters as the same, so "Invoice" and "invoice" match.
 - **Ignore extra spaces** ignores spaces and tabs at the start and end of each line, and counts any run of spaces or tabs inside a line as one space. A space between two words still counts: "data base" and "database" differ. It also hides changes in indentation.
 
 When an option hides the only differences, the page says so, for example "The texts are identical apart from case."
@@ -110,11 +110,11 @@ Any plain text compares line by line: code, CSV files, configuration files, and 
 
 Copy differences and Download differences give the differences in unified diff format, as printed by `diff -u`. The first two lines name the texts, `--- original.txt` and `+++ changed.txt`. Each change follows in a section that starts with an `@@` line giving the line numbers it covers in each text. Removed lines start with `-`, added lines with `+`, and unchanged lines with a space. Up to 3 unchanged lines surround each change, the default of `diff -u`, and changes closer together share a section.
 
-Unlike `diff -u`, the header carries no dates, and both texts are treated as ending with a line break. The file can be read by tools that accept unified diffs, such as `patch` or `git apply`.
+Unlike `diff -u`, the header carries no dates, and both texts are treated as ending with a line break. Tools that read unified diffs, such as `patch`, can read the file.
 
 ## Words, characters and lines
 
-Under each box are its words, characters and lines. Words and characters are counted with the same rules as the [word counter](/word-counter/): a word is a run of characters between spaces that holds a letter or digit, and a character is what a reader sees as one. Lines are counted as the comparison counts them.
+Under each box are its words, characters and lines. Words and characters are counted with the same rules as the [word counter](/word-counter/): a word is a run of characters between spaces, tabs or line breaks that holds at least one letter or digit, and a character is what a reader sees as one. Lines are counted as the comparison counts them.
 
 ## Limits
 
@@ -122,8 +122,8 @@ Under each box are its words, characters and lines. Words and characters are cou
 - A changed line counts as one line removed and one added.
 - A paragraph without line breaks is one line, so one changed word marks the whole paragraph as changed; the word marks show where.
 - Only plain text is compared: formatting, images, comments and tracked changes are not.
-- Text copied from a PDF has a line break at every line, so compared with the same text from a word processor, every line shows as changed.
-- Some differences can't be seen: a non-breaking space against a space, an invisible zero-width character, or curly against straight quotes. Ignore extra spaces treats only spaces and tabs as spaces.
+- Text copied from a PDF usually has a line break at the end of every line, so compared with the same text from a word processor, most lines show as changed.
+- Some differences are hard to see even when marked: a non-breaking space against a space, an invisible zero-width character, or curly against straight quotes. Ignore extra spaces treats only spaces and tabs as spaces.
 - Words are marked inside a line by runs of letters and digits, so in languages written without spaces between words, such as Chinese, Japanese and Thai, a changed character marks the whole run.
 - Two very long texts that differ almost everywhere may take too long to compare; the page then asks you to compare smaller parts.
 - It is not a plagiarism or similarity checker: it gives no percentage and compares only the two texts.
@@ -136,4 +136,4 @@ Under each box are its words, characters and lines. Words and characters are cou
 
 ## Your text stays on your device
 
-Both texts are compared in your browser. They are never uploaded, saved or put in the page address, so reloading the page empties both boxes. Copy differences and Download differences contain your text, made on your device. Text tools are on the [Text tools](/text/) page, and every tool is in [all tools](/tools/).
+Both texts are compared in your browser. They are never uploaded, saved or put in the page address, so reloading the page empties both boxes. Copy differences and Download differences contain your text, and the .diff file is made on your device. Text tools are on the [Text tools](/text/) page, and every tool is in [all tools](/tools/).
