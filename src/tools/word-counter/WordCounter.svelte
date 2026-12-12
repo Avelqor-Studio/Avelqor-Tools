@@ -35,8 +35,8 @@
   const PENDING = "–";
   /**
    * Texts longer than this are counted once typing pauses rather than on every keystroke: one
-   * count of 20,000 characters with accents takes about 2.5 ms on a desktop, so about 10 ms on a
-   * phone four times slower, within a frame.
+   * count of 20,000 characters with accents takes about 2.5 ms on a desktop (measured in Node),
+   * so an estimated 10 ms on a phone four times slower, within a frame.
    */
   const LONG_TEXT = 20_000;
   const EMPTY: TextCounts = {

@@ -588,6 +588,13 @@ const TWO_COLUMNS_FROM = 7;
         animation: sheet-in var(--dur-2) var(--ease-out);
       }
 
+      /* On a tablet or small laptop the sheet stays full width over the hidden page, but its rows
+         keep a readable length, so a label and its chevron stay close. */
+      .nav-list,
+      .sheet-controls {
+        max-inline-size: 40rem;
+      }
+
       .nav-list > li + li {
         border-block-start: 1px solid var(--hairline);
       }
