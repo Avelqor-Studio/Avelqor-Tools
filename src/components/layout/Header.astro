@@ -8,10 +8,10 @@
 // toggle. No sign-in, pricing or trial buttons. The skip link is in BaseLayout, before this.
 //
 // One navigation serves both widths, so its markup is not repeated:
-// - From 48rem it sits in the bar. Each category is a details/summary disclosure (not role="menu")
+// - From 70rem it sits in the bar. Each category is a details/summary disclosure (not role="menu")
 //   whose panel drops down under its own item: the hub link with its tool count, then the hub's
 //   tools with their icons. Exclusive by `name`, so one is open at a time.
-// - Below 48rem it is a native popover opened by the Menu button: a full-height sheet under the
+// - Below 70rem it is a native popover opened by the Menu button: a full-height sheet under the
 //   bar, the categories as accordions, then the links, the language and the theme. While it is
 //   open the page behind neither scrolls nor takes focus (CSS :has, no script).
 // Without JavaScript every part still works (native details and popover). src/scripts/header.ts
@@ -218,7 +218,10 @@ const TWO_COLUMNS_FROM = 7;
       margin-inline: auto;
     }
 
+    /* Never squeezed: the logo keeps its size, so a full bar overflows visibly instead of the
+       logo running under the navigation. */
     .home {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       min-block-size: 44px;
@@ -403,8 +406,8 @@ const TWO_COLUMNS_FROM = 7;
     }
 
     /* Desktop: the navigation sits in the bar; each category drops a compact panel under its
-       item. The popover attribute only acts below 48rem, so its UA box is undone here. */
-    @media (min-width: 48rem) {
+       item. The popover attribute only acts below 70rem, so its UA box is undone here. */
+    @media (min-width: 70rem) {
       .menu-button,
       .sheet-controls {
         display: none;
@@ -497,10 +500,11 @@ const TWO_COLUMNS_FROM = 7;
       }
     }
 
-    /* 768–1023 px: the full logo at its 160 px minimum, the categories and the end controls on one
-       line, with tighter spacing; the trigger shrinks to its icon and shortcut. Holds
-       five hubs at 768 px; a sixth live hub moves the sheet's breakpoint up. */
-    @media (min-width: 48rem) and (max-width: 63.99rem) {
+    /* The bar, from 70rem: the full logo, the categories and the end controls on one line, with
+       tight spacing; the search trigger keeps its icon and shortcut only. Six hubs leave about
+       100 px to spare at 1120 px; a hub that does not fit raises the 70rem breakpoint (here and in
+       src/scripts/header.ts) rather than shrinking the bar further. */
+    @media (min-width: 70rem) {
       .inner,
       .end {
         gap: var(--space-2);
@@ -512,7 +516,12 @@ const TWO_COLUMNS_FROM = 7;
 
       .nav-trigger,
       .nav-link {
-        padding-inline: 4px;
+        padding-inline: 2px;
+      }
+
+      /* The chevron sits closer to its own label than to the next one. */
+      .nav-trigger {
+        gap: 2px;
       }
 
       .search-trigger {
@@ -529,9 +538,9 @@ const TWO_COLUMNS_FROM = 7;
       }
     }
 
-    /* Mobile: the Menu button opens the navigation as a full-height sheet under the bar, the
+    /* Below 70rem: the Menu button opens the navigation as a full-height sheet under the bar, the
        categories as accordions (one open at a time). */
-    @media (max-width: 47.99rem) {
+    @media (max-width: 69.99rem) {
       .wide {
         display: none;
       }
@@ -577,6 +586,13 @@ const TWO_COLUMNS_FROM = 7;
         align-content: start;
         gap: var(--space-6);
         animation: sheet-in var(--dur-2) var(--ease-out);
+      }
+
+      /* On a tablet or small laptop the sheet stays full width over the hidden page, but its rows
+         keep a readable length, so a label and its chevron stay close. */
+      .nav-list,
+      .sheet-controls {
+        max-inline-size: 40rem;
       }
 
       .nav-list > li + li {

@@ -39,12 +39,14 @@ import text from "./svg/text.svg?raw";
 import time from "./svg/time.svg?raw";
 import timeCardCalculator from "./svg/time-card-calculator.svg?raw";
 import vatCalculator from "./svg/vat-calculator.svg?raw";
+import wordCounter from "./svg/word-counter.svg?raw";
 
 /** Tool tiles by key; `ToolMeta.tile` names one. */
 export const TOOL_TILES = {
   "age-calculator": ageCalculator,
   "days-between-dates": daysBetweenDates,
   "days-from-today": daysFromToday,
+  "word-counter": wordCounter,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,

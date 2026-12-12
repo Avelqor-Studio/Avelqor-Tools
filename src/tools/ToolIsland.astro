@@ -15,6 +15,7 @@ import AvifToPng from "./avif-to-png/AvifToPng.svelte";
 import AgeCalculator from "./age-calculator/AgeCalculator.svelte";
 import DaysBetweenDates from "./days-between-dates/DaysBetweenDates.svelte";
 import DaysFromToday from "./days-from-today/DaysFromToday.svelte";
+import WordCounter from "./word-counter/WordCounter.svelte";
 import BarcodeGenerator from "./barcode-generator/BarcodeGenerator.svelte";
 import BreakEvenCalculator from "./break-even-calculator/BreakEvenCalculator.svelte";
 import CarLoanCalculator from "./car-loan-calculator/CarLoanCalculator.svelte";
@@ -170,6 +171,7 @@ const vatData =
 {Astro.props.tool.id === "age-calculator" && <AgeCalculator client:load />}
 {Astro.props.tool.id === "days-between-dates" && <DaysBetweenDates client:load />}
 {Astro.props.tool.id === "days-from-today" && <DaysFromToday client:load />}
+{Astro.props.tool.id === "word-counter" && <WordCounter client:load />}
 {Astro.props.tool.id === "exif-remover" && (
   <ExifRemover client:load heicHref={livePath("heic-to-jpg")} />
 )}

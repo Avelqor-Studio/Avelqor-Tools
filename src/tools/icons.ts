@@ -8,6 +8,7 @@ import {
   FileImage,
   Scaling,
   Timer,
+  WholeWord,
   Wrench,
 } from "lucide";
 import type { AnyIcon } from "../components/core/icon";
@@ -44,6 +45,8 @@ export const TOOL_ICONS = {
   "calendar-range": CalendarRange,
   // The days from today calculator.
   "calendar-plus": CalendarPlus,
+  // The word counter.
+  "whole-word": WholeWord,
 } as const satisfies Readonly<Record<string, AnyIcon>>;
 
 export type ToolIconName = keyof typeof TOOL_ICONS;
