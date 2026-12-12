@@ -129,3 +129,22 @@ export function weekdaysBetween(start: CivilDate, end: CivilDate): number {
   }
   return count;
 }
+
+/**
+ * The date `count` weekdays (Monday to Friday) after `date`, or before it when `direction` is -1.
+ * The start date is never counted, so from a Saturday, 1 weekday later is the Monday. Public
+ * holidays are not known here.
+ */
+export function addWeekdays(date: CivilDate, count: number, direction: 1 | -1 = 1): CivilDate {
+  if (count <= 0) return date;
+  // Whole weeks of 5 weekdays first; the last 1 to 5 are stepped day by day, so the result is
+  // always a weekday, even from a weekend.
+  const weeks = Math.floor((count - 1) / 5);
+  let rest = count - weeks * 5;
+  let day = toEpochDay(date) + direction * weeks * 7;
+  while (rest > 0) {
+    day += direction;
+    if (isoWeekday(fromEpochDay(day)) <= 5) rest -= 1;
+  }
+  return fromEpochDay(day);
+}
