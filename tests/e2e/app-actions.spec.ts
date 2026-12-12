@@ -324,16 +324,40 @@ test.describe("Install app, iPhone", () => {
 });
 
 test.describe("Placement and layout", () => {
-  for (const width of [768, 1024, 1280]) {
-    test(`the header does not overflow at ${width}px with the Share button`, async ({ page }) => {
+  // Below 70rem (1120 px) the categories are in the Menu sheet; from 70rem they sit in the bar,
+  // which must hold every live hub without squeezing the logo below its 160 px minimum.
+  for (const width of [768, 1119]) {
+    test(`the header shows the Menu button and does not overflow at ${width}px`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
-      await expect(page.getByRole("button", { name: "Share this page" })).toBeVisible();
+      await expect(page.locator(".site-header .menu-button")).toBeVisible();
+      await expect(page.locator(".site-header .nav-list")).toBeHidden();
       const overflow = await page.evaluate(() => {
         const header = document.querySelector(".site-header .inner") as HTMLElement;
         return header.scrollWidth - header.clientWidth;
       });
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const width of [1120, 1280, 1440]) {
+    test(`the header does not overflow at ${width}px with the Share button`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.getByRole("button", { name: "Share this page" })).toBeVisible();
+      const { overflow, logo } = await page.evaluate(() => {
+        const header = document.querySelector(".site-header .inner") as HTMLElement;
+        const home = header.querySelector(".home") as HTMLElement;
+        return {
+          overflow: header.scrollWidth - header.clientWidth,
+          logo: home.getBoundingClientRect().width,
+        };
+      });
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect(logo).toBeGreaterThanOrEqual(160);
       const noPageScroll = await page.evaluate(
         () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
       );

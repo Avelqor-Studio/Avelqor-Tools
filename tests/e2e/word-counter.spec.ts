@@ -120,6 +120,8 @@ test("counts as you type, and a long paste once it lands", async ({ page }) => {
   // 8 × 60 ÷ 238 = 2.0 s; ÷ 183 = 2.6 s.
   await expect(result(page, "reading")).toHaveText("2 seconds");
   await expect(result(page, "aloud")).toHaveText("3 seconds");
+  // Announced once typing pauses.
+  await expect(page.locator("[data-announcer]")).toHaveText("Words: 8");
 
   // 60,000 words of 5 characters each, spaces included: counted once the paste lands.
   await text(page).fill("word ".repeat(60_000));
@@ -138,6 +140,24 @@ test("counts as you type, and a long paste once it lands", async ({ page }) => {
   await expect(text(page)).toBeFocused();
   await expect(result(page, "words")).toHaveText("0");
   expect(problems).toEqual([]);
+});
+
+test("text pasted before the island loads is counted once it does", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await held;
+    await route.continue();
+  });
+  await page.goto(PAGE, { waitUntil: "commit" });
+  await expect(text(page)).toBeAttached();
+  await text(page).fill(SHORT);
+  release();
+  await page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
+  await expect(text(page)).toHaveValue(SHORT);
+  await expect(result(page, "words")).toHaveText("8");
 });
 
 test("an invalid speed shows its error and a dash, and keeps every count", async ({ page }) => {
@@ -230,11 +250,14 @@ test("keeps the text out of the address, storage and every request", async ({ pa
   await expect(text(page)).toHaveValue("");
 });
 
-test("works by keyboard: type, reach the buttons, Clear text", async ({ page }) => {
+test("works by keyboard: type, Tab to the speeds, Clear text", async ({ page }) => {
   await openTool(page, PAGE, "");
   await text(page).focus();
   await page.keyboard.type("One two three.");
   await expect(result(page, "words")).toHaveText("3");
+  // The results hold nothing to focus, so Tab goes from the text to the first speed.
+  await page.keyboard.press("Tab");
+  await expect(reading(page)).toBeFocused();
   const clear = button(page, "Clear text");
   await clear.focus();
   await page.keyboard.press("Enter");

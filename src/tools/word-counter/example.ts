@@ -49,6 +49,11 @@ export const example: ToolExample = {
     if (paragraphs.length > PARAGRAPHS.length) {
       throw new Error(`example input "text" must have at most ${PARAGRAPHS.length} paragraphs`);
     }
+    // The quote splits on blank lines and the count takes every line with text: a line break
+    // inside a paragraph would make the page quote and count different paragraphs.
+    if (paragraphs.length !== sample.paragraphs) {
+      throw new Error(`example input "text" must separate its paragraphs with blank lines only`);
+    }
     const table: Record<string, unknown> = {};
     pageTable(inputs).forEach((words, row) => {
       const view = wordView({ ...sample, words }, speeds, "en");
@@ -68,8 +73,9 @@ export const example: ToolExample = {
       thousand: {
         reading: thousand.readingTime,
         aloud: thousand.aloudTime,
-        single: thousand.pagesSingle,
-        double: thousand.pagesDouble,
+        // "About 2 pages": a whole number reads better in a sentence than the table's "2.0".
+        single: thousand.pagesSingle.replace(/\.0$/, ""),
+        double: thousand.pagesDouble.replace(/\.0$/, ""),
       },
       speech: { minutes: SPEECH_MINUTES, words: SPEECH_MINUTES * ALOUD_WPM },
       text: Object.fromEntries(paragraphs.map((part, i) => [PARAGRAPHS[i], part])),

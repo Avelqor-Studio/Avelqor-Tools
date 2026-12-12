@@ -3,7 +3,7 @@
   reading speeds, and the counts, reading times and pages (word-tool.ts); Copy results, Download
   results and Clear text. The text is never written to the address or to storage, and never
   sent: a reload empties it. Long texts are counted once typing pauses, so each keystroke stays
-  fast.
+  fast, and the word count is announced to screen readers once typing pauses.
 -->
 <script lang="ts">
   import { Copy, Download, Eraser } from "lucide";
@@ -33,8 +33,12 @@
   const uid = $props.id();
   /** Shown for a reading time while its speed is not allowed. */
   const PENDING = "–";
-  /** Texts longer than this are counted once typing pauses rather than on every keystroke. */
-  const LONG_TEXT = 50_000;
+  /**
+   * Texts longer than this are counted once typing pauses rather than on every keystroke: one
+   * count of 20,000 characters with accents takes about 2.5 ms on a desktop, so about 10 ms on a
+   * phone four times slower, within a frame.
+   */
+  const LONG_TEXT = 20_000;
   const EMPTY: TextCounts = {
     words: 0,
     characters: 0,
@@ -47,6 +51,8 @@
   let speeds = $state<Speeds>(defaultSpeeds());
   let counts = $state<TextCounts>(EMPTY);
   let status = $state("");
+  let edited = $state(false);
+  let announcement = $state("");
 
   const view = $derived(wordView(counts, speeds, locale));
   const readingError = $derived(speedError(speeds.reading, locale));
@@ -54,7 +60,6 @@
 
   $effect(() => {
     const value = text;
-    status = "";
     if (value.length < LONG_TEXT) {
       counts = countText(value);
       return;
@@ -65,9 +70,25 @@
     return () => clearTimeout(timer);
   });
 
+  // After an edit, the word count is announced once, when typing pauses.
+  $effect(() => {
+    const words = view.words;
+    if (!edited) return;
+    const timer = setTimeout(() => {
+      announcement = t("wc.line", { label: t("wc.words", {}, locale), value: words }, locale);
+    }, 1000);
+    return () => clearTimeout(timer);
+  });
+
+  /** Any edit makes a copied or saved result out of date. */
+  function changed(): void {
+    status = "";
+    edited = true;
+  }
+
   function clear(): void {
     text = "";
-    status = "";
+    changed();
     document.getElementById(`${uid}-text`)?.focus();
   }
 
@@ -92,7 +113,7 @@
   }
 </script>
 
-<div class="counter">
+<div class="counter" oninput={changed}>
   <Field
     type="textarea"
     id={`${uid}-text`}
@@ -147,8 +168,8 @@
     <p class="note">{t("wc.pages.note", {}, locale)}</p>
   </section>
 
-  <div class="speeds" role="group" aria-labelledby={`${uid}-speeds`}>
-    <h3 id={`${uid}-speeds`}>{t("wc.speeds", {}, locale)}</h3>
+  <fieldset class="speeds">
+    <legend>{t("wc.speeds", {}, locale)}</legend>
     <Field
       type="number"
       label={t("wc.reading", {}, locale)}
@@ -173,7 +194,8 @@
       step="1"
       bind:value={speeds.aloud}
     />
-  </div>
+  </fieldset>
+  <p class="hidden" role="status" data-announcer>{announcement}</p>
 
   <div class="actions">
     <Button variant="secondary" icon={Copy} onclick={copyResults}>{t("wc.copy", {}, locale)}</Button
@@ -198,7 +220,6 @@
 
     .counter :global(textarea) {
       min-block-size: 12rem;
-      resize: vertical;
     }
 
     .results {
@@ -264,10 +285,17 @@
     .speeds {
       display: grid;
       gap: var(--space-4);
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
     }
 
-    .speeds h3 {
+    .speeds > legend {
+      margin-block-end: var(--space-2);
+      padding: 0;
       font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
     }
 
     @container (min-inline-size: 36rem) {
@@ -275,10 +303,6 @@
         grid-template-columns: 1fr 1fr;
         column-gap: var(--space-6);
         align-items: start;
-      }
-
-      .speeds h3 {
-        grid-column: 1 / -1;
       }
     }
 
@@ -291,6 +315,15 @@
 
     .status {
       font-size: var(--font-size-sm);
+    }
+
+    .hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 </style>

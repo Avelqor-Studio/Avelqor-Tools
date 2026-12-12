@@ -1,6 +1,6 @@
 {
   "wc.text": "Your text",
-  "wc.text.hint": "Type or paste your text. It stays on your device: it is not saved or sent anywhere.",
+  "wc.text.hint": "Type or paste your text. It is counted on your device and not saved. Nothing you type is sent to us.",
   "wc.speeds": "Reading speeds",
   "wc.reading": "Reading speed (words per minute)",
   "wc.reading.hint": "238 is the average for adults reading English non-fiction silently.",

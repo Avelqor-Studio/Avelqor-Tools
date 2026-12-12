@@ -11,7 +11,7 @@ import { expectPanelsInViewport } from "./helpers/menu-panels";
 // The foundation pages on the built site, served
 // by the Pages runtime. Live content only: the EXIF remover is the one live tool on main.
 
-const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768;
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 1120;
 
 test.describe("Home", () => {
   test("has one h1, the search, three facts and the live tool as a card", async ({ page }) => {
@@ -430,7 +430,7 @@ test.describe("header navigation, desktop", () => {
     await expectNoAxeViolations(page, { legacy: true, targetSize: true });
   });
 
-  test("each panel stays inside the viewport at 768, 1024 and 1280 px", async ({ page }) => {
+  test("each panel stays inside the viewport at 1120, 1280 and 1440 px", async ({ page }) => {
     await expectPanelsInViewport(page, "/licenses/");
   });
 

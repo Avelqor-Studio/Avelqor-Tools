@@ -204,8 +204,8 @@ describe("the worked example", () => {
     expect(result["thousand"]).toEqual({
       reading: "4 minutes 12 seconds",
       aloud: "5 minutes 28 seconds",
-      single: "2.0",
-      double: "4.0",
+      single: "2",
+      double: "4",
     });
     // 5 minutes × 183 words a minute.
     expect(result["speech"]).toEqual({ minutes: 5, words: 915 });
@@ -218,6 +218,7 @@ describe("the worked example", () => {
   it("names a missing or wrong input", () => {
     expect(() => example.compute({ ...inputs, text: " " })).toThrow(/"text"/);
     expect(() => example.compute({ ...inputs, text: "a\n\nb\n\nc\n\nd" })).toThrow(/paragraphs/);
+    expect(() => example.compute({ ...inputs, text: "a\nb\n\nc" })).toThrow(/blank lines/);
     expect(() => example.compute({ ...inputs, pageTable: [250, 0] })).toThrow(/"pageTable"/);
     expect(() => example.compute({ ...inputs, pageTable: [1, 2, 3, 4, 5, 6, 7, 8, 9] })).toThrow(
       /"pageTable"/,

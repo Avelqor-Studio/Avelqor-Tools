@@ -4,7 +4,8 @@ import { expect } from "@playwright/test";
 // The header's category panels stay inside the viewport (Header.astro): each opens under
 // its item, and one that would overflow the inline end flips to hang from the item's inline end.
 
-const WIDTHS = [768, 1024, 1280] as const;
+// The bar shows from 70rem (1120 px); below it the categories are in the Menu sheet.
+const WIDTHS = [1120, 1280, 1440] as const;
 
 /** Each desktop category panel's box, opened one at a time: [left, right, viewport width]. */
 async function panelBoxes(page: Page): Promise<[string, number, number, number][]> {
