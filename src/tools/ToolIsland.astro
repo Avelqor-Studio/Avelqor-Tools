@@ -12,6 +12,7 @@ import { loadTaxRates } from "../data/tax-rates";
 import { i18nConfig, type Locale, localeStrings, localizedPath } from "../i18n";
 import AvifToJpg from "./avif-to-jpg/AvifToJpg.svelte";
 import AvifToPng from "./avif-to-png/AvifToPng.svelte";
+import BarcodeGenerator from "./barcode-generator/BarcodeGenerator.svelte";
 import BreakEvenCalculator from "./break-even-calculator/BreakEvenCalculator.svelte";
 import CarLoanCalculator from "./car-loan-calculator/CarLoanCalculator.svelte";
 import CompoundInterest from "./compound-interest/CompoundInterest.svelte";
@@ -162,6 +163,7 @@ const vatData =
 {Astro.props.tool.id === "qr-generator" && <QrGenerator client:load />}
 {Astro.props.tool.id === "qr-wifi" && <QrWifi client:load />}
 {Astro.props.tool.id === "qr-vcard" && <QrVcard client:load />}
+{Astro.props.tool.id === "barcode-generator" && <BarcodeGenerator client:load />}
 {Astro.props.tool.id === "exif-remover" && (
   <ExifRemover client:load heicHref={livePath("heic-to-jpg")} />
 )}

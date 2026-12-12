@@ -30,6 +30,7 @@ import {
   useSampleStrings,
 } from "./index";
 import arClient from "./ui.ar.json";
+import barcode from "./ui.barcode.en.json";
 import arBreakEven from "./ui.breakeven.ar.json";
 import breakEven from "./ui.breakeven.en.json";
 import deferred from "./ui.deferred.en.json";
@@ -67,6 +68,7 @@ const ALL_KEYS = [
   ...Object.keys(timeCard),
   ...Object.keys(overtime),
   ...Object.keys(dividend),
+  ...Object.keys(barcode),
 ];
 
 /**
@@ -974,5 +976,31 @@ describe("formatters", () => {
         expect(toolFormatters(locale).currency(code).format(1234.5)).toBe(
           raw(locale, code).format(1234.5),
         );
+  });
+});
+
+describe("barcode generator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+    };
+    expect(Object.keys(barcode).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./barcode");
+    expect(current.t("bc.result")).toBe(barcode["bc.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("bc.result");
   });
 });

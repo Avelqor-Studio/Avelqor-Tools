@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import { registry } from "../tools/registry";
 import { inStringScope } from "./index";
 import { askedBy, importGraph, SRC } from "./source-keys";
+import barcode from "./ui.barcode.en.json";
 import breakEven from "./ui.breakeven.en.json";
 import deferred from "./ui.deferred.en.json";
 import dividend from "./ui.dividend.en.json";
@@ -41,6 +42,7 @@ const CLIENT_KEYS = [
   timeCard,
   overtime,
   dividend,
+  barcode,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

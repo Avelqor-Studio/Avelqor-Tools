@@ -56,6 +56,8 @@ A static code stores your content in the pattern itself. There is no redirect, n
 - **WiFi network.** Joins a network without typing the password. There is a [WiFi QR code](/wifi-qr-code/) page with extra guidance.
 - **Contact card.** Saves a name, phone, email and address to the phone's contacts. See the [contact QR code](/contact-qr-code/) page.
 
+For a barcode on a product or a stock label, use the [barcode generator](/barcode-generator/).
+
 ## Make a code that scans
 
 - Keep a dark code on a light background. The tool warns you when the colors are too close or the code is lighter than its background.

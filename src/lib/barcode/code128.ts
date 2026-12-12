@@ -33,7 +33,7 @@ const CODE_B = 100;
 /** The longest text the page encodes: past this a label gets too wide to print or scan well. */
 export const MAX_TEXT = 80;
 /** Modules of white on each side. */
-export const QUIET_ZONE = 10;
+const QUIET_ZONE = 10;
 
 const isPrintable = (code: number) => code >= 32 && code <= 126;
 const isDigit = (text: string, i: number) => {
