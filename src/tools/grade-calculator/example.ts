@@ -104,7 +104,7 @@ export const example: ToolExample = {
 
     const course = evaluateCourse(draft, "en");
     if (!course.ok) {
-      const reason = course.error ?? [...course.rows.values()].join(" ");
+      const reason = course.error ?? [...course.rows.values()].map((row) => row.message).join(" ");
       throw new Error(`example rows are not ones the page can compute: ${reason}`);
     }
     const rows = Object.fromEntries(

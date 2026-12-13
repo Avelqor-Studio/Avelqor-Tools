@@ -151,7 +151,8 @@ export function readFragment(hash: string): { draft: GradeDraft; invalid: boolea
   const filled = ROW_INDEXES.filter((i) =>
     ["name", "grade", "weight"].some((field) => value(`${field}${i}`) !== ""),
   );
-  const rows = count > 0 ? count : Math.max(1, (filled.at(-1) ?? 0) + 1);
+  const needed = (filled.at(-1) ?? 0) + 1;
+  const rows = Math.max(count, needed, 1);
   return {
     draft: {
       mode: state["mode"] as Mode,
@@ -165,7 +166,8 @@ export function readFragment(hash: string): { draft: GradeDraft; invalid: boolea
       finalWeight: value("finalWeight"),
       target: value("target"),
     },
-    invalid: issues.length > 0 || count === 0,
+    // A count below the last row with data would hide that data: open every row, and say so.
+    invalid: issues.length > 0 || count === 0 || count < needed,
   };
 }
 
@@ -208,12 +210,18 @@ export interface CourseView {
   readonly graded: number;
 }
 
+/** A row's message and the input it is about, which alone is marked invalid. */
+interface RowError {
+  readonly field: "grade" | "weight";
+  readonly message: string;
+}
+
 export type CourseOutcome =
   | { readonly ok: true; readonly view: CourseView }
   | {
       readonly ok: false;
-      /** Messages by row index. */
-      readonly rows: ReadonlyMap<number, string>;
+      /** Messages by row index, with the input they are about. */
+      readonly rows: ReadonlyMap<number, RowError>;
       /** A message for the whole list, when no row is to blame. */
       readonly error: string | null;
     };
@@ -223,7 +231,7 @@ const message = (key: string, locale: Locale, values: Record<string, string> = {
 
 /** The course grade from the rows, or the messages that say what to fix. */
 export function evaluateCourse(draft: GradeDraft, locale: Locale): CourseOutcome {
-  const errors = new Map<number, string>();
+  const errors = new Map<number, RowError>();
   const limits = {
     max: formatPercent(MAX_GRADE, locale),
     maxWeight: formatNumber(MAX_WEIGHT, locale),
@@ -232,9 +240,15 @@ export function evaluateCourse(draft: GradeDraft, locale: Locale): CourseOutcome
     const grade = parseGrade(row.grade);
     const weight = parseWeight(row.weight);
     if (grade.kind === "error") {
-      errors.set(i, message(`gc.error.grade.${grade.error}`, locale, limits));
+      errors.set(i, {
+        field: "grade",
+        message: message(`gc.error.grade.${grade.error}`, locale, limits),
+      });
     } else if (weight.kind === "error") {
-      errors.set(i, message(`gc.error.weight.${weight.error}`, locale, limits));
+      errors.set(i, {
+        field: "weight",
+        message: message(`gc.error.weight.${weight.error}`, locale, limits),
+      });
     }
     return {
       grade: grade.kind === "ok" ? grade.value : null,
@@ -246,14 +260,18 @@ export function evaluateCourse(draft: GradeDraft, locale: Locale): CourseOutcome
   const result = weightedGrade(rows);
   if (!result.ok) {
     if (result.error === "missingWeight") {
-      const missing = message("gc.error.missingWeight", locale);
+      const missing = {
+        field: "weight",
+        message: message("gc.error.missingWeight", locale),
+      } as const;
       return { ok: false, rows: new Map(result.rows.map((i) => [i, missing])), error: null };
     }
     return { ok: false, rows: errors, error: message(`gc.error.${result.error}`, locale) };
   }
   const value = round(result.percent);
   const band = letterFor(value, draft.scale);
-  const pending = result.pendingWeight.n > 0n;
+  // Weights still to come mean something only when the graded work is weighted.
+  const pending = result.method === "weighted" && result.pendingWeight.n > 0n;
   return {
     ok: true,
     view: {
@@ -265,10 +283,7 @@ export function evaluateCourse(draft: GradeDraft, locale: Locale): CourseOutcome
       counted: formatNumber(round(result.counted), locale),
       earned: result.earned ? formatNumber(round(result.earned), locale) : "",
       pendingWeight: pending ? formatNumber(round(result.pendingWeight), locale) : "",
-      pendingShare:
-        pending && result.method === "weighted"
-          ? round(shareOf(result.pendingWeight, result.counted))
-          : null,
+      pendingShare: pending ? round(shareOf(result.pendingWeight, result.counted)) : null,
       graded: result.graded,
     },
   };

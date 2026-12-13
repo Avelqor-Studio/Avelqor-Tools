@@ -36,7 +36,8 @@ export const add = (a: Ratio, b: Ratio): Ratio => ratio(a.n * b.d + b.n * a.d, a
 const subtract = (a: Ratio, b: Ratio): Ratio => ratio(a.n * b.d - b.n * a.d, a.d * b.d);
 export const multiply = (a: Ratio, b: Ratio): Ratio => ratio(a.n * b.n, a.d * b.d);
 const divide = (a: Ratio, b: Ratio): Ratio => ratio(a.n * b.d, a.d * b.n);
-const compare = (a: Ratio, b: Ratio): number => {
+/** −1, 0 or 1 as `a` is below, equal to or above `b`. */
+export const compare = (a: Ratio, b: Ratio): number => {
   const diff = a.n * b.d - b.n * a.d;
   return diff < 0n ? -1 : diff > 0n ? 1 : 0;
 };

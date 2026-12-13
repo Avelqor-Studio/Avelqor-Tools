@@ -46,7 +46,7 @@ const SECTIONS = [
   "How to use the grade calculator",
   "How a weighted grade is calculated",
   "Percentages or points",
-  "What you need on your final exam",
+  "Final grade: the score you need on your final exam",
   "Letter grades and grade points",
   "Extra credit, zeros and missing work",
   "Rounding",
@@ -129,6 +129,8 @@ test("works out the course grade as you edit, add and remove rows", async ({ pag
   await expect(result(page, "points")).toHaveText("3.7");
 
   await button(page, "Remove item 1").click();
+  // Focus moves to the next row's grade, now item 1.
+  await expect(cell(page, "Grade", 1)).toBeFocused();
   // Without homework: (1,800 + 1,950 + 2,800 + 10,000) ÷ 180 = 91.94.
   await expect(result(page, "grade")).toHaveText("91.94%");
   await expect(cell(page, "Name", 1)).toHaveValue("Quizzes");
@@ -150,14 +152,14 @@ test("adds up points without weights, or averages the grades equally", async ({ 
   await expect(page.getByText(/so this is total points: 59 of 110 points/)).toBeVisible();
   await cell(page, "Grade", 2).fill("50");
   await expect(result(page, "grade")).toHaveText("70%");
-  await expect(page.getByText(/the 2 grades count equally/)).toBeVisible();
+  await expect(page.getByText(/every grade counts the same/)).toBeVisible();
 });
 
 test("shows a message on the row or the list and removes the result", async ({ page }) => {
   await openTool(page, PAGE, "");
   const cases: ReadonlyArray<readonly [string, string]> = [
     ["B+", "Enter the grade as a percent, such as 92, or as points, such as 45/50."],
-    ["5/0", "Points possible can't be 0. Enter it as 45/50, points earned over points possible."],
+    ["5/0", "Points possible can't be 0. Enter points earned over points possible, such as 45/50."],
     ["250", "Enter a grade of at most 200%."],
   ];
   for (const [value, message] of cases) {
@@ -175,6 +177,7 @@ test("shows a message on the row or the list and removes the result", async ({ p
     ),
   ).toBeVisible();
   await expect(cell(page, "Weight", 2)).toHaveAttribute("aria-invalid", "true");
+  await expect(cell(page, "Grade", 2)).not.toHaveAttribute("aria-invalid", "true");
   await cell(page, "Weight", 2).fill("20");
   await expect(result(page, "grade")).toHaveText("86.92%");
 });
@@ -183,6 +186,7 @@ test("finds the score needed on the final, from the course grade or typed", asyn
   await openTool(page, PAGE, "");
   await button(page, "Use for the final exam").click();
   await expect(radio(page, "Final exam")).toBeChecked();
+  await expect(field(page, "Current grade (%)")).toBeFocused();
   await expect(field(page, "Current grade (%)")).toHaveValue("86.92");
   await expect(field(page, "Final exam weight (%)")).toHaveValue("35");
   await expect(result(page, "needed")).toHaveText("95.72%");
@@ -195,7 +199,7 @@ test("finds the score needed on the final, from the course grade or typed", asyn
     /^D\s*10\.01%$/,
   ]);
   await field(page, "Letter scale").selectOption("plusMinus");
-  await expect(letters.locator('tr[data-letter="A"] td')).toHaveText("104.3%: above 100%");
+  await expect(letters.locator('tr[data-letter="A"] td')).toHaveText("104.3% (extra credit only)");
 
   await field(page, "Grade you want (%)").fill("100");
   await expect(result(page, "needed")).toHaveText("124.3%");

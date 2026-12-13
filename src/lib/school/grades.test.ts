@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  compare,
   gradeWithFinal,
   letterCutoffs,
   letterFor,
@@ -210,7 +211,7 @@ describe("the final exam", () => {
       expect(asNumber(needed)).toBeCloseTo(float, 6);
       const up = roundRatio(needed, 2, "up");
       const reached = gradeWithFinal(current, weight, r(Math.round(up * 100), 100));
-      expect(asNumber(reached) >= asNumber(target) - 1e-12, `run ${run}`).toBe(true);
+      expect(compare(reached, target), `run ${run}`).toBeGreaterThanOrEqual(0);
     }
   });
 

@@ -100,6 +100,8 @@
     if (!course?.ok) return;
     draft = finalFromCourse(draft, course.view);
     changed();
+    // The button leaves with the mode it belongs to: keep focus on the field it filled in.
+    queueMicrotask(() => document.getElementById(`${uid}-current`)?.focus());
   }
 
   function reset(): void {
@@ -176,8 +178,7 @@
     return () => clearTimeout(timer);
   });
 
-  const rowError = (index: number): string | undefined =>
-    course && !course.ok ? course.rows.get(index) : undefined;
+  const rowError = (index: number) => (course && !course.ok ? course.rows.get(index) : undefined);
   const finalError = (field: "current" | "finalWeight" | "target"): string | undefined =>
     final && !final.ok ? final.errors.get(field) : undefined;
 </script>
@@ -232,9 +233,8 @@
                 class="control"
                 id={`${uid}-grade-${key}`}
                 type="text"
-                inputmode="decimal"
                 aria-label={label("gc.row.grade", { number })}
-                aria-invalid={error ? "true" : undefined}
+                aria-invalid={error?.field === "grade" ? "true" : undefined}
                 aria-describedby={error ? errorId : undefined}
                 autocomplete="off"
                 spellcheck="false"
@@ -246,7 +246,7 @@
                 type="text"
                 inputmode="decimal"
                 aria-label={label("gc.row.weight", { number })}
-                aria-invalid={error ? "true" : undefined}
+                aria-invalid={error?.field === "weight" ? "true" : undefined}
                 aria-describedby={error ? errorId : undefined}
                 autocomplete="off"
                 spellcheck="false"
@@ -260,7 +260,7 @@
                 disabled={draft.rows.length <= 1}
                 onclick={() => removeRow(index)}
               />
-              <p class="row-error" id={errorId} aria-live="polite">{error ?? ""}</p>
+              <p class="row-error" id={errorId} aria-live="polite">{error?.message ?? ""}</p>
             </div>
           {/each}
         </div>
@@ -277,6 +277,7 @@
       <div class="final">
         <Field
           type="text"
+          id={`${uid}-current`}
           label={label("gc.current")}
           hint={label("gc.current.hint")}
           error={finalError("current")}
@@ -331,7 +332,7 @@
         </div>
       </dl>
       {#if view.method === "equal"}
-        <p class="note">{label("gc.course.equal", { count: String(view.graded) })}</p>
+        <p class="note">{label("gc.course.equal")}</p>
       {:else if view.method === "points"}
         <p class="note">
           {label("gc.course.totalPoints", { earned: view.earned, possible: view.counted })}

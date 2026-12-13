@@ -29,7 +29,11 @@ function course(changes: Partial<GradeDraft>): CourseView {
 function courseErrors(changes: Partial<GradeDraft>) {
   const outcome = evaluateCourse(draft(changes), "en");
   if (outcome.ok) throw new Error(`expected an error, got ${outcome.view.percent}`);
-  return { rows: Object.fromEntries(outcome.rows), error: outcome.error };
+  return {
+    rows: Object.fromEntries([...outcome.rows].map(([i, row]) => [i, row.message])),
+    fields: Object.fromEntries([...outcome.rows].map(([i, row]) => [i, row.field])),
+    error: outcome.error,
+  };
 }
 
 function final(changes: Partial<GradeDraft>): FinalView {
@@ -87,6 +91,12 @@ describe("the course grade", () => {
       graded: 3,
       pendingShare: null,
     });
+    // Without weights, a weight on work still to come means nothing, so it is not shown.
+    expect(course({ rows: rows(["80", ""], ["", "20"]) })).toMatchObject({
+      method: "equal",
+      pendingWeight: "",
+      pendingShare: null,
+    });
     expect(course({ rows: rows(["9/10", ""], ["50/100", ""]) })).toMatchObject({
       percent: "53.64%",
       method: "points",
@@ -103,20 +113,24 @@ describe("the course grade", () => {
     expect(courseErrors({ rows: rows(["abc", "20"], ["5/0", "20"], ["201", "20"]) })).toEqual({
       rows: {
         0: "Enter the grade as a percent, such as 92, or as points, such as 45/50.",
-        1: "Points possible can't be 0. Enter it as 45/50, points earned over points possible.",
+        1: "Points possible can't be 0. Enter points earned over points possible, such as 45/50.",
         2: "Enter a grade of at most 200%.",
       },
+      fields: { 0: "grade", 1: "grade", 2: "grade" },
       error: null,
     });
-    expect(courseErrors({ rows: rows(["80", "x"], ["80", "1001"]) }).rows).toEqual({
+    const weights = courseErrors({ rows: rows(["80", "x"], ["80", "1001"]) });
+    expect(weights.rows).toEqual({
       0: "Enter the weight as a number, such as 20.",
       1: "Enter a weight of at most 1,000.",
     });
+    expect(weights.fields).toEqual({ 0: "weight", 1: "weight" });
     expect(courseErrors({ rows: rows(["80", "50"], ["90", ""]) }).rows).toEqual({
       1: "Enter a weight for this item, or clear every weight to average the grades equally.",
     });
     expect(courseErrors({ rows: rows(["", "50"]) })).toEqual({
       rows: {},
+      fields: {},
       error: "Enter at least one grade.",
     });
     expect(courseErrors({ rows: rows(["80", "0"]) }).error).toBe(
@@ -226,6 +240,10 @@ describe("share links", () => {
     const noCount = readFragment("#v=1&g2=70");
     expect(noCount.invalid).toBe(true);
     expect(noCount.draft.rows).toHaveLength(3);
+    // A count below the last row with data opens every row, and is flagged.
+    const short = readFragment("#v=1&r=1&g0=80&g2=70");
+    expect(short.invalid).toBe(true);
+    expect(short.draft.rows.map((row) => row.grade)).toEqual(["80", "", "70"]);
     expect(readFragment("#v=1&r=25").draft.rows).toHaveLength(20);
     expect(readFragment(`#v=1&r=1&n0=${"x".repeat(41)}`).invalid).toBe(true);
   });
