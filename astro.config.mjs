@@ -5,6 +5,7 @@ import { headersIntegration } from "./scripts/headers.ts";
 import { islandScriptsIntegration } from "./scripts/island-scripts.ts";
 import { licensesIntegration } from "./scripts/licenses.ts";
 import { linkCheckIntegration } from "./scripts/link-check.ts";
+import { toolPagesIntegration } from "./scripts/tool-pages.ts";
 
 /**
  * Dev-only pages: the design preview, the font test fixture, the ToolLayout and HubLayout
@@ -164,8 +165,10 @@ export default defineConfig({
   // islandScriptsIntegration: moves Astro's island prescripts into <head>; before
   // headersIntegration, which writes dist/_headers with each page's enforced CSP.
   // linkCheckIntegration: fails the build on a link to a page that is not built.
+  // toolPagesIntegration: one route per tool page, so each loads only its own island's styles.
   integrations: [
     svelte(),
+    toolPagesIntegration(),
     devPages,
     warmDirective,
     licensesIntegration(),

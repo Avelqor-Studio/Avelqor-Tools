@@ -4,7 +4,7 @@ import type { ToolMeta } from "../types";
 
 // Slug `/wifi-qr-code/`. A preset on the generator's
 // island: no engine of its own, own content. The island is QrGenerator with
-// `preset="wifi"` (src/tools/ToolIsland.astro).
+// `preset="wifi"` (its .svelte wrapper).
 const tool: ToolMeta = {
   id: "qr-wifi",
   category: "qr",

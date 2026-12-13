@@ -1,0 +1,18 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import { converterLinks } from "../island-props";
+import WebpToPng from "./WebpToPng.svelte";
+
+export const getStaticPaths = () => toolPaths("webp-to-png");
+
+type Props = ToolPageProps;
+
+const { locale } = Astro.props;
+---
+
+<ToolPage {...Astro.props}>
+  <WebpToPng client:load links={converterLinks(locale)} />
+</ToolPage>

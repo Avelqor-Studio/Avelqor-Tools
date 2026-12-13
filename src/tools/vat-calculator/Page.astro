@@ -1,0 +1,20 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { loadTaxRates } from "../../data/tax-rates";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import { islandData } from "./island-data";
+import VatCalculator from "./VatCalculator.svelte";
+
+export const getStaticPaths = () => toolPaths("vat-calculator");
+
+type Props = ToolPageProps;
+
+// The default country's rows and their source, read from the tax rates dataset.
+const data = islandData(await loadTaxRates());
+---
+
+<ToolPage {...Astro.props}>
+  <VatCalculator client:warm {data} />
+</ToolPage>

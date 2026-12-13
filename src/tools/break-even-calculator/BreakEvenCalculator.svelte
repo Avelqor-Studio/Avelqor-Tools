@@ -12,7 +12,7 @@
     locale?: Locale;
     /** The page locale's strings of this tool (`localeStrings`), on pages in another locale. */
     strings?: UiStrings;
-    /** Whose region picks the first currency on a page in another locale (ToolIsland.astro). */
+    /** Whose region picks the first currency on a page in another locale (island-props.ts). */
     currencyLocale?: string;
   }
 

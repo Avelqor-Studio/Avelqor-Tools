@@ -4,7 +4,7 @@
 // injected by astro.config.mjs under `astro dev` only. Each island renders on the Arabic page shell
 // (lang="ar" dir="rtl") with the sample site context and labelled sample strings: the chrome's from
 // ui.ar.sample.json, the island's generated (island-samples.ts). The island gets its strings the way
-// a published Arabic page passes them (localeStrings, ToolIsland.astro). Never built.
+// a published Arabic page passes them (localeProps, src/tools/island-props.ts). Never built.
 // tests/e2e/dev-rtl-finance.spec.ts runs the RTL audit here.
 import BaseLayout from "../../components/layout/BaseLayout.astro";
 import { localeStrings, useSampleStrings } from "../../i18n";

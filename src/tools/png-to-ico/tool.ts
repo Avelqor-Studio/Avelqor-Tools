@@ -3,7 +3,7 @@ import type { ToolMeta } from "../types";
 
 // PNG to ICO: a preset of the image converter engine, with its own content;
 // its Worker is the ICO Worker, the only converter Worker with pica. The island is
-// the converter with this preset (src/tools/ToolIsland.astro).
+// the converter with this preset (its .svelte wrapper).
 const tool: ToolMeta = {
   id: "png-to-ico",
   category: "image",

@@ -1,0 +1,15 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import PersonalLoanCalculator from "./PersonalLoanCalculator.svelte";
+
+export const getStaticPaths = () => toolPaths("personal-loan-calculator");
+
+type Props = ToolPageProps;
+---
+
+<ToolPage {...Astro.props}>
+  <PersonalLoanCalculator client:warm />
+</ToolPage>

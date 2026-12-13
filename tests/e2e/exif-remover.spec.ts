@@ -177,7 +177,7 @@ test("the data table and limits fit a 360 px screen without sideways scrolling",
   await expect(page.getByRole("heading", { level: 2, name: "Limits" })).toBeVisible();
 });
 
-// The HEIC refusal links HEIC to JPG only while that page is live (ToolIsland passes the registry's
+// The HEIC refusal links HEIC to JPG only while that page is live (the page passes the registry's
 // path); in R1 it isn't, so the refusal is plain text.
 test("links the resizer as next step, without claiming settings, and the converters", async ({
   page,

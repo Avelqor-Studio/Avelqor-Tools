@@ -1,4 +1,4 @@
-// Build only: what the VAT page passes to its island (ToolIsland.astro), from the tax rates dataset
+// Build only: what the VAT page passes to its island (Page.astro), from the tax rates dataset
 // loaded with loadTaxRates() on the server: the default country's VAT rows and their source, so the
 // server render shows the default result and the UK's rates with no download. The rest of the
 // dataset loads in the browser after hydration.

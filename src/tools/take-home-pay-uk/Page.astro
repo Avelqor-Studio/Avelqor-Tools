@@ -1,0 +1,19 @@
+---
+// This tool's pages, from toolPaths(): a route of their own (scripts/tool-pages.ts), so they load
+// only this island's styles.
+import ToolPage from "../../components/layout/ToolPage.astro";
+import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import { islandData } from "./island-data";
+import TakeHomePayUk from "./TakeHomePayUk.svelte";
+
+export const getStaticPaths = () => toolPaths("take-home-pay-uk");
+
+type Props = ToolPageProps;
+
+// The tax year, sources and default result, read from the UK rules.
+const data = islandData();
+---
+
+<ToolPage {...Astro.props}>
+  <TakeHomePayUk client:warm {data} />
+</ToolPage>
