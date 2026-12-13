@@ -331,7 +331,11 @@ test.describe("the header's Tools panel with the School group", () => {
       .locator("#site-nav .mega .group")
       .filter({ has: page.locator(".hub-name", { hasText: "School" }) });
     await expect(school.locator("a.hub-link")).toHaveAttribute("href", "/school/");
-    await expect(school.locator("a.tool-link")).toHaveText(["GPA Calculator", "Grade Calculator"]);
+    await expect(school.locator("a.tool-link")).toHaveText([
+      "Average Calculator",
+      "GPA Calculator",
+      "Grade Calculator",
+    ]);
   });
 });
 

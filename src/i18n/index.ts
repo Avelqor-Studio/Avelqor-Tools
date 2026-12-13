@@ -8,6 +8,7 @@ import {
   NOINDEX_PAGES,
 } from "./config";
 import ageEn from "./ui.age.en.json";
+import averageEn from "./ui.average.en.json";
 import barcodeEn from "./ui.barcode.en.json";
 import breakEvenEn from "./ui.breakeven.en.json";
 import daysBetweenEn from "./ui.daysbetween.en.json";
@@ -85,6 +86,8 @@ type NumberWordsUiKey = keyof typeof numberWordsEn;
 type GradeUiKey = keyof typeof gradeEn;
 /** The GPA calculator's strings (ui.gpa.en.json), registered by `./gpa-calculator`. */
 type GpaUiKey = keyof typeof gpaEn;
+/** The average calculator's strings (ui.average.en.json), registered by `./average-calculator`. */
+type AverageUiKey = keyof typeof averageEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -113,6 +116,7 @@ export type UiKey =
   | NumberWordsUiKey
   | GradeUiKey
   | GpaUiKey
+  | AverageUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -285,6 +289,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(numberWordsEn),
     ...Object.keys(gradeEn),
     ...Object.keys(gpaEn),
+    ...Object.keys(averageEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];

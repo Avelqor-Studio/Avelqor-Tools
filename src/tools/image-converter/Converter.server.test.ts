@@ -50,9 +50,9 @@ describe("Converter (server render)", () => {
     const [hint, error] =
       /<fieldset[^>]*aria-describedby="([^" ]+) ([^"]+)"/.exec(body)?.slice(1) ?? [];
     expect(body).toMatch(
-      new RegExp(`id="${hint}"[^>]*>Smaller sizes are resized from the largest\.<`),
+      new RegExp(`id="${hint}"[^>]*>Smaller sizes are resized from the largest.<`),
     );
-    expect(body).toMatch(new RegExp(`id="${error}"[^>]*role="status"[^>]*>\s*</p>`));
+    expect(body).toMatch(new RegExp(`id="${error}"[^>]*role="status"[^>]*>s*</p>`));
   });
 
   it("SVG to PNG: the size choice, scale 1× by default", () => {

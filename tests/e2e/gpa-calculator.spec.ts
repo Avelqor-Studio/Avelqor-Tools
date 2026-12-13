@@ -318,12 +318,16 @@ test("is on the School hub and linked from the grade calculator", async ({ page 
 test.describe("the header's Tools panel with the School group", () => {
   test.skip(({ isMobile }) => isMobile, "the phone sheet has its own tests");
 
-  test("lists both school tools and stays inside the viewport", async ({ page }) => {
+  test("lists the school tools and stays inside the viewport", async ({ page }) => {
     await expectToolsPanelInViewport(page, PAGE);
     const school = page
       .locator("#site-nav .mega .group")
       .filter({ has: page.locator(".hub-name", { hasText: "School" }) });
-    await expect(school.locator("a.tool-link")).toHaveText(["GPA Calculator", "Grade Calculator"]);
+    await expect(school.locator("a.tool-link")).toHaveText([
+      "Average Calculator",
+      "GPA Calculator",
+      "Grade Calculator",
+    ]);
   });
 });
 

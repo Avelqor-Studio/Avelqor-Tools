@@ -3,9 +3,10 @@ import { example } from "./example";
 import { STATE_KEYS } from "./grade-tool";
 
 // A course grade from weighted graded work, and the score needed on a final exam, with the letter
-// and 4.0-scale grade points on a chosen letter scale. English only. `related`: the GPA calculator
-// (the other school tool), then tools a student uses with it: the word counter (essays), the date
-// tools (the days left to an exam or a due date) and text compare (drafts).
+// and 4.0-scale grade points on a chosen letter scale. English only. `related`: the GPA and
+// average calculators (the other school tools), then tools a student uses with it: the word
+// counter (essays), the date tools (the days left to an exam or a due date) and text compare
+// (drafts).
 const tool: ToolMeta = {
   id: "grade-calculator",
   category: "school",
@@ -14,6 +15,7 @@ const tool: ToolMeta = {
   strings: ["gc", "ln"],
   related: [
     "gpa-calculator",
+    "average-calculator",
     "word-counter",
     "days-from-today",
     "days-between-dates",

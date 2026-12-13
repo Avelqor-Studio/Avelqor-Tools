@@ -31,6 +31,7 @@ import {
 } from "./index";
 import age from "./ui.age.en.json";
 import arClient from "./ui.ar.json";
+import average from "./ui.average.en.json";
 import barcode from "./ui.barcode.en.json";
 import arBreakEven from "./ui.breakeven.ar.json";
 import breakEven from "./ui.breakeven.en.json";
@@ -85,6 +86,7 @@ const ALL_KEYS = [
   ...Object.keys(numberWords),
   ...Object.keys(grade),
   ...Object.keys(gpa),
+  ...Object.keys(average),
 ];
 
 /**
@@ -1264,5 +1266,40 @@ describe("GPA calculator strings", () => {
     expect(current.t("gpa.result")).toBe(gpa["gpa.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("gpa.result");
+  });
+});
+
+describe("average calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+      ...daysBetween,
+      ...daysFromToday,
+      ...wordCounter,
+      ...textCompare,
+      ...numberWords,
+      ...grade,
+      ...gpa,
+    };
+    expect(Object.keys(average).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./average-calculator");
+    expect(current.t("av.result")).toBe(average["av.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("av.result");
   });
 });
