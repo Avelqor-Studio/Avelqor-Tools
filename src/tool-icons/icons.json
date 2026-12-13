@@ -574,7 +574,7 @@
   "grade-calculator": {
    "category": "education",
    "arrangement": "calculate",
-   "bytes": 386,
+   "bytes": 379,
    "layers": 3,
    "elements": 4,
    "mirrorInRtl": false,

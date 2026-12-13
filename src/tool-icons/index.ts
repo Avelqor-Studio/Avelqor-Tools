@@ -19,6 +19,7 @@ import dividendCalculator from "./svg/dividend-calculator.svg?raw";
 import education from "./svg/education.svg?raw";
 import exifRemove from "./svg/exif-remove.svg?raw";
 import finance from "./svg/finance.svg?raw";
+import gradeCalculator from "./svg/grade-calculator.svg?raw";
 import image from "./svg/image.svg?raw";
 import imageConvert from "./svg/image-convert.svg?raw";
 import imageResize from "./svg/image-resize.svg?raw";
@@ -51,6 +52,7 @@ export const TOOL_TILES = {
   "word-counter": wordCounter,
   "text-compare": textCompare,
   "number-to-words": numberToWords,
+  "grade-calculator": gradeCalculator,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,
