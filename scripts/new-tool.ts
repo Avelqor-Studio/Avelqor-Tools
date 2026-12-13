@@ -86,7 +86,8 @@ Next steps:
   2. ${toolDir}/logic.ts and logic.test.ts: the real logic, tested with known values.
   3. ${toolDir}/${name}.svelte: build the island from the core components. Once the tool is
      live, add ${toolDir}/Page.astro, its route: copy another tool's (number-to-words) and
-     render ${name} with \`client:load\`. A tool that isn't live has no Page.astro.
+     render ${name} with \`client:warm\` for finance and business, else \`client:load\`.
+     Restart \`pnpm dev\` after adding it. A tool that isn't live has no Page.astro.
   4. ${contentDir}/en.md: write the copy. Until every {{write: …}} placeholder is
      replaced with real copy, \`pnpm lint:content\` and \`pnpm build\` fail (and \`pnpm check\`,
      which validates content too). That failure is intentional: the stub must never ship.

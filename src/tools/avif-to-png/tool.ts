@@ -3,7 +3,7 @@ import type { ToolMeta } from "../types";
 
 // AVIF to PNG: a preset of the image converter engine, with its own content;
 // the browser decodes AVIF where it can. The island is the converter with this preset
-// (its Page.astro).
+// (its .svelte wrapper).
 const tool: ToolMeta = {
   id: "avif-to-png",
   category: "image",

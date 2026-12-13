@@ -3,7 +3,7 @@ import type { ToolMeta } from "../types";
 
 // TIFF to JPG: a preset of the image converter engine, with its own content;
 // UTIF decodes each page in the Worker, loaded on the first TIFF. The island is the converter
-// with this preset (its Page.astro).
+// with this preset (its .svelte wrapper).
 const tool: ToolMeta = {
   id: "tiff-to-jpg",
   category: "image",

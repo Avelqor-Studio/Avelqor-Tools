@@ -1,11 +1,11 @@
 // Tool, hub and text pages of one locale. Hubs and text pages are built by src/pages/[slug].astro
 // (English, /<slug>/) and src/pages/ar/[slug].astro (Arabic, /ar/<slug>/); each live tool's pages
 // by its own route, src/tools/<id>/Page.astro, so a tool page loads only its own island's styles.
-// The `_` prefix keeps this file out of the router. siteRoutes() lists every live tool and every hub with a live tool that has a slug in the
-// locale, and fails the build when two of them claim one slug. A slug in a locale means reviewed
-// content exists there, so a locale without reviewed pages builds nothing. Each tool's
-// copy and body are filled once, here, from one run of its logic; the filled copy
-// also names the tool on the other pages that link to it.
+// The `_` prefix keeps this file out of the router. siteRoutes() lists every live tool and every
+// hub with a live tool that has a slug in the locale, and fails the build when two of them claim
+// one slug. A slug in a locale means reviewed content exists there, so a locale without reviewed
+// pages builds nothing. Each tool's copy and body are filled once, here, from one run of its logic;
+// the filled copy also names the tool on the other pages that link to it.
 import { getCollection, getEntry } from "astro:content";
 import type { ToolSummaries } from "../components/layout/tool-links";
 import { assertReviewedUi, i18nConfig, type Locale, localeHomes, localizedPath } from "../i18n";

@@ -4,7 +4,7 @@ import type { ToolMeta } from "../types";
 
 // Slug `/contact-qr-code/`; the tool id stays `qr-vcard`
 // (ids are stable). A preset on the generator's island: no engine of its own,
-// own content. The island is QrGenerator with `preset="vcard"` (its Page.astro).
+// own content. The island is QrGenerator with `preset="vcard"` (its .svelte wrapper).
 const tool: ToolMeta = {
   id: "qr-vcard",
   category: "qr",

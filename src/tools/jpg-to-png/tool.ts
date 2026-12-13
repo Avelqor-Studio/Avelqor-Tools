@@ -2,8 +2,8 @@ import { converterExample } from "../image-converter/example";
 import type { ToolMeta } from "../types";
 
 // JPG to PNG: a preset of the image converter engine, with its own content.
-// The island is the converter with this preset (its Page.astro); its Worker starts on the first
-// file.
+// The island is the converter with this preset (its .svelte wrapper); its Worker starts on the
+// first file.
 const tool: ToolMeta = {
   id: "jpg-to-png",
   category: "image",
