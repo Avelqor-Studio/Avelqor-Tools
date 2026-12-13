@@ -39,6 +39,7 @@ import daysFromToday from "./ui.daysfromtoday.en.json";
 import deferred from "./ui.deferred.en.json";
 import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
+import gpa from "./ui.gpa.en.json";
 import grade from "./ui.grade.en.json";
 import inflation from "./ui.inflation.en.json";
 import arMargin from "./ui.margin.ar.json";
@@ -83,6 +84,7 @@ const ALL_KEYS = [
   ...Object.keys(textCompare),
   ...Object.keys(numberWords),
   ...Object.keys(grade),
+  ...Object.keys(gpa),
 ];
 
 /**
@@ -1228,5 +1230,39 @@ describe("grade calculator strings", () => {
     expect(current.t("gc.result")).toBe(grade["gc.result"]);
     // English only: no reviewed Arabic string.
     expect(current.missingUiKeys("ar")).toContain("gc.result");
+  });
+});
+
+describe("GPA calculator strings", () => {
+  it("are in no other dictionary, and resolve once the island registered them", async () => {
+    const others = {
+      ...en,
+      ...deferred,
+      ...server,
+      ...margin,
+      ...inflation,
+      ...breakEven,
+      ...roi,
+      ...vat,
+      ...takeHome,
+      ...takeHomeAu,
+      ...timeCard,
+      ...overtime,
+      ...dividend,
+      ...barcode,
+      ...age,
+      ...daysBetween,
+      ...daysFromToday,
+      ...wordCounter,
+      ...textCompare,
+      ...numberWords,
+      ...grade,
+    };
+    expect(Object.keys(gpa).some((key) => key in others)).toBe(false);
+    const current = await import("./index");
+    await import("./gpa-calculator");
+    expect(current.t("gpa.result")).toBe(gpa["gpa.result"]);
+    // English only: no reviewed Arabic string.
+    expect(current.missingUiKeys("ar")).toContain("gpa.result");
   });
 });

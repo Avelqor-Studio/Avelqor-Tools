@@ -19,6 +19,7 @@ import daysFromToday from "./ui.daysfromtoday.en.json";
 import deferred from "./ui.deferred.en.json";
 import dividend from "./ui.dividend.en.json";
 import en from "./ui.en.json";
+import gpa from "./ui.gpa.en.json";
 import grade from "./ui.grade.en.json";
 import inflation from "./ui.inflation.en.json";
 import margin from "./ui.margin.en.json";
@@ -57,6 +58,7 @@ const CLIENT_KEYS = [
   textCompare,
   numberWords,
   grade,
+  gpa,
 ].flatMap((d) => Object.keys(d));
 const ALL_KEYS = [...CLIENT_KEYS, ...Object.keys(server)];
 

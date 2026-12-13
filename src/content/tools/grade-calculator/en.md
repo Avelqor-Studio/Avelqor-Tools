@@ -85,7 +85,7 @@ The products add up to {{result.course.productSum}}, and the graded weights to {
 - Weights can be percents of the course or points: 20, 20 and 25 give the same grade as 4, 4 and 5.
 - If the weights don't add up to 100, the result is the grade on the work graded so far. It changes once the rest is graded.
 - If no row has a weight, every score counts the same, unless every score is in points (see the next section).
-- A weighted grade is not a weighted GPA. A weighted GPA adds extra points for honors and AP classes across all your courses; this page works out the grade for one course.
+- A weighted grade is not a weighted GPA. A weighted GPA adds extra points for honors and AP classes across all your courses; use the [GPA calculator](/gpa-calculator/) for that. This page works out the grade for one course.
 
 ## Percentages or points
 
@@ -162,7 +162,7 @@ Grade points measure one course on the 4.0 scale. Schools set their own cutoffs:
 - Two US letter scales only. UK, Australian, Indian and other grading systems are not supported, and neither are pass/fail or standards-based grades.
 - No dropped lowest score. Leave out the score your teacher drops.
 - A category with many scores takes one row: enter the category's average with the category's weight, or split its weight across the scores.
-- One course at a time: this page doesn't combine courses into a GPA.
+- One course at a time. To combine courses into a GPA, use the [GPA calculator](/gpa-calculator/).
 - At most 20 rows.
 - The calculator does the arithmetic for the scale and weights you choose. Your school's records decide your grade.
 

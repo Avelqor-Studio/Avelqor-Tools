@@ -601,6 +601,36 @@
     }
    }
   },
+  "gpa-calculator": {
+   "category": "education",
+   "arrangement": "calculate",
+   "bytes": 401,
+   "layers": 3,
+   "elements": 4,
+   "mirrorInRtl": false,
+   "contrast": {
+    "light": {
+     "strong": "#a14a0f",
+     "soft": "#ddb6a2",
+     "glyph": "#ffffff",
+     "glyph_on_strong": 6.0,
+     "strong_on_surface": 6.0,
+     "soft_on_surface": 1.86,
+     "soft_on_tilebg": 1.59,
+     "strong_vs_soft": 3.22
+    },
+    "dark": {
+     "strong": "#f0a36a",
+     "soft": "#645345",
+     "glyph": "#0a161c",
+     "glyph_on_strong": 8.87,
+     "strong_on_surface": 7.97,
+     "soft_on_surface": 2.25,
+     "soft_on_tilebg": 2.05,
+     "strong_vs_soft": 3.54
+    }
+   }
+  },
   "qr-wifi": {
    "category": "qr",
    "arrangement": "generate",

@@ -15,6 +15,7 @@ import daysFromTodayEn from "./ui.daysfromtoday.en.json";
 import deferredEn from "./ui.deferred.en.json";
 import dividendEn from "./ui.dividend.en.json";
 import en from "./ui.en.json";
+import gpaEn from "./ui.gpa.en.json";
 import gradeEn from "./ui.grade.en.json";
 import inflationEn from "./ui.inflation.en.json";
 import marginEn from "./ui.margin.en.json";
@@ -82,6 +83,8 @@ type TextCompareUiKey = keyof typeof textCompareEn;
 type NumberWordsUiKey = keyof typeof numberWordsEn;
 /** The grade calculator's strings (ui.grade.en.json), registered by `./grade-calculator`. */
 type GradeUiKey = keyof typeof gradeEn;
+/** The GPA calculator's strings (ui.gpa.en.json), registered by `./gpa-calculator`. */
+type GpaUiKey = keyof typeof gpaEn;
 /** The time card calculator's strings (ui.timecard.en.json), registered by `./timecard`. */
 type TimeCardUiKey = keyof typeof timeCardEn;
 /** The overtime calculator's strings (ui.overtime.en.json), registered by `./overtime`. */
@@ -109,6 +112,7 @@ export type UiKey =
   | TextCompareUiKey
   | NumberWordsUiKey
   | GradeUiKey
+  | GpaUiKey
   | TakeHomeUiKey
   | TakeHomeAuUiKey;
 type Dictionary = Readonly<Record<UiKey, string>>;
@@ -280,6 +284,7 @@ function uiKeys(dictionaries: Dictionaries): UiKey[] {
     ...Object.keys(textCompareEn),
     ...Object.keys(numberWordsEn),
     ...Object.keys(gradeEn),
+    ...Object.keys(gpaEn),
     ...Object.keys(takeHomeEn),
     ...Object.keys(takeHomeAuEn),
   ] as UiKey[];
