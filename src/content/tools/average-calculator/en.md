@@ -19,7 +19,7 @@ example:
 workedExample:
   inputs:
     - label: "Numbers"
-      value: "{{result.list.text}}"
+      value: "{{result.list.typed}}"
     - label: "Decimal places"
       value: "{{result.list.decimals}}"
   results:
@@ -33,24 +33,24 @@ workedExample:
       value: "{{result.list.max}} − {{result.list.min}} = {{result.list.range}}"
 faq:
   - q: "How do I calculate the average of a list of numbers?"
-    a: "Add the numbers and divide the sum by how many numbers there are. For {{result.list.text}}, the sum is {{result.list.sum}} and there are {{result.list.count}} numbers, so the average is {{result.list.sum}} ÷ {{result.list.count}} = {{result.list.mean}}. The average calculator does this as you type."
+    a: "Add the numbers and divide the sum by how many numbers there are. For {{result.list.text}}, the sum is {{result.list.sum}} and there are {{result.list.count}} numbers, so the average, or mean, is {{result.list.sum}} ÷ {{result.list.count}} = {{result.list.mean}}. The average calculator does this as you type."
   - q: "Is the average the same as the mean?"
-    a: "In everyday use, yes: \"average\" means the arithmetic mean, the sum divided by the count. The median and the mode are also measures of the center of a set of numbers, so a statistics question that asks for an average may mean any of the three. This calculator shows all three."
+    a: "In everyday use, yes: \"average\" means the arithmetic mean, the sum divided by the count. The median and the mode are also measures of the center of a set of numbers, so when a question asks for an average, check which one it means. This calculator shows all three."
   - q: "How do I find the median of an even number of values?"
-    a: "Sort the numbers and take the mean of the two in the middle. In the example the two middle numbers are {{result.list.middleA}} and {{result.list.middleB}}, so the median is ({{result.list.middleA}} + {{result.list.middleB}}) ÷ 2 = {{result.list.median}}. The median of an even count need not be one of your numbers."
+    a: "Sort the numbers and take the mean of the two in the middle. In the example the two middle numbers are {{result.list.middleA}} and {{result.list.middleB}}, so the median is ({{result.list.middleA}} + {{result.list.middleB}}) ÷ 2 = {{result.list.median}}. The median of an even count doesn't have to be one of your numbers."
   - q: "What if no number repeats, or two numbers tie for the mode?"
-    a: "When no number appears more than once, the list has no mode, as in {{result.noMode.text}}. When two or more numbers tie for most often, each of them is a mode: {{result.twoModes.text}} has two modes, {{result.twoModes.modes}}. Some textbooks say a list in which every number appears equally often has no mode; this calculator lists every tied number."
+    a: "When no number appears more than once, the list has no mode, as in {{result.noMode.text}}. When two or more numbers tie for most often, each of them is a mode: the list {{result.twoModes.typed}} has two modes, {{result.twoModes.modes}}. This calculator lists every tied number, even when every number appears equally often."
   - q: "When should I use the median instead of the mean?"
     a: "When a few numbers are far from the rest. One extreme value pulls the mean toward it but barely moves the median. Change the {{result.list.max}} in the example to {{result.outlier.max}}, and the mean goes from {{result.list.mean}} to {{result.outlier.mean}}, while the median stays {{result.outlier.median}}."
   - q: "How do I find the range of a set of numbers?"
     a: "Subtract the smallest number from the largest. In the example, {{result.list.max}} − {{result.list.min}} = {{result.list.range}}. Because it uses only the two extremes, one unusual value changes the range a lot."
   - q: "How do I calculate a weighted average?"
-    a: "Multiply each value by its weight, add the results and divide by the sum of the weights. For gas bought at three prices, the prices times the gallons add up to {{result.weighted.products}} over {{result.weighted.totalWeight}} gallons: {{result.weighted.products}} ÷ {{result.weighted.totalWeight}} = {{result.weighted.average}} a gallon. The plain mean of the three prices is {{result.weighted.mean}}."
+    a: "Multiply each value by its weight, add the results and divide by the sum of the weights. For gas bought at three prices, each price times its gallons adds up to {{result.weighted.products}} for {{result.weighted.totalWeight}} gallons, so the weighted average is {{result.weighted.products}} ÷ {{result.weighted.totalWeight}} = {{result.weighted.average}} a gallon. The plain mean of the three prices is {{result.weighted.mean}}."
   - q: "Why does the count show more numbers than I typed?"
-    a: "Commas separate numbers, so 1,000 is read as two numbers, 1 and 0, and a decimal comma such as 3,5 as 3 and 5. Type 1000 or 3.5 instead. The calculator shows a note when a comma sits between two digits."
+    a: "Commas separate numbers, so 1,500 is read as two numbers, 1 and 500, and a decimal comma such as 3,5 as 3 and 5. Type 1500 or 3.5 instead. The calculator shows a note when a comma sits between two digits."
 ---
 
-Use this average calculator to find the mean, median, mode and range of a list of numbers. Type numbers separated by commas, spaces or new lines, or paste a column from a spreadsheet. As a mean calculator, it shows the sum and the count it divides by; as a mean, median, mode calculator, it gives all three at once, with your numbers sorted. For a weighted average, choose Weighted average and enter each value with its weight.
+Use this average calculator to find the mean, median, mode and range of a list of numbers. Type numbers separated by commas, spaces or new lines, or paste a column from a spreadsheet. It works as a mean calculator, showing the sum and the count it divides by, and as a mean, median, mode calculator, giving all three at once with your numbers sorted. For a weighted average, choose Weighted average and enter each value with its weight.
 
 ## How to use the average calculator
 
@@ -81,9 +81,9 @@ The example sorted is {{result.list.sorted}}. It has {{result.list.count}} numbe
 
 The mode is the number that appears most often. In the example, {{result.list.mode}} appears {{result.list.modeCount}} times and every other number once, so the mode is {{result.list.mode}}.
 
-- When two or more numbers tie for most often, each is a mode: {{result.twoModes.text}} has the modes {{result.twoModes.modes}}.
+- When two or more numbers tie for most often, each is a mode: the list {{result.twoModes.typed}} has the modes {{result.twoModes.modes}}.
 - When no number appears more than once, there is no mode, as in {{result.noMode.text}}.
-- When every number appears equally often, more than once, textbooks disagree: some say there is no mode. This calculator lists every tied number.
+- When every number appears equally often, more than once, this calculator lists each of them as a mode.
 
 ## Range, minimum and maximum
 
@@ -91,7 +91,7 @@ The range is the largest number minus the smallest: {{result.list.max}} − {{re
 
 ## Mean or median: which average to use
 
-The mean uses every number, so one extreme value moves it. The median depends only on the middle of the sorted list. Change the {{result.list.max}} in the example to {{result.outlier.max}}: the sum becomes {{result.outlier.sum}}, the mean {{result.outlier.sum}} ÷ {{result.outlier.count}} = {{result.outlier.mean}}, and the median stays {{result.outlier.median}}. When a few numbers are far from the rest, as with incomes or house prices, the median describes the typical value better.
+The mean uses every number, so one extreme value moves it. The median depends only on the middle of the sorted list. Change the {{result.list.max}} in the example to {{result.outlier.max}}: the sum becomes {{result.outlier.sum}}, the mean {{result.outlier.sum}} ÷ {{result.outlier.count}} = {{result.outlier.mean}}, and the median stays {{result.outlier.median}}. When a few numbers are far from the rest, the median is closer to the typical value.
 
 ## How to calculate a weighted average
 
@@ -112,7 +112,7 @@ The weighted average is {{result.weighted.products}} ÷ {{result.weighted.totalW
 - With equal weights, the weighted average is the plain mean.
 - The weights don't need to add up to 1 or 100: only their sizes relative to each other matter.
 - A weight of 0 counts nothing.
-- For a frequency table, enter each number as a value and how often it appears as its weight. The example list entered that way gives {{result.freq.average}} over a total weight of {{result.freq.totalWeight}}, the same as its mean.
+- For a frequency table, enter each number as a value and how often it appears as its weight. Entered that way, the example list has a weighted average of {{result.freq.average}} with a total weight of {{result.freq.totalWeight}}, the same as its mean.
 - For a course grade from scores and their weights, use the [grade calculator](/grade-calculator/); for a GPA from letter grades and credits, the [GPA calculator](/gpa-calculator/).
 
 ## Entering or pasting your numbers
@@ -126,7 +126,7 @@ The weighted average is {{result.weighted.products}} ÷ {{result.weighted.totalW
 ## Limits
 
 - One list of up to 10,000 characters, or up to 20 values with weights.
-- Numbers up to 12 digits before the point and 6 after it. No currency or percent signs, fractions or scientific notation such as 1e3; a weight may end with a percent sign.
+- Numbers up to 12 digits before the point and 6 after it. Values take no currency or percent signs, fractions or scientific notation such as 1e3. A weight may end with a percent sign, such as 20%.
 - Mean, median, mode and range only: no standard deviation, variance, quartiles, or geometric or harmonic mean.
 - The mean, the median and the weighted average are rounded to the decimal places you choose; the sum, the smallest and largest numbers and the range are exact.
 

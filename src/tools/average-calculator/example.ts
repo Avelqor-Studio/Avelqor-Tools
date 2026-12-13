@@ -144,6 +144,7 @@ export const example: ToolExample = {
     return {
       list: {
         text: inWords(typed),
+        typed: typed.join(", "),
         count: main.count,
         sum: main.sum,
         mean: main.mean,
@@ -171,6 +172,10 @@ export const example: ToolExample = {
       noMode: { text: inWords(noModeText.split(/[\s,]+/u).filter(Boolean)) },
       twoModes: {
         text: inWords(twoModesText.split(/[\s,]+/u).filter(Boolean)),
+        typed: twoModesText
+          .split(/[\s,]+/u)
+          .filter(Boolean)
+          .join(", "),
         modes: inWords(modes.map((value) => formatScaled(value, 6, "en", false))),
         sum: twoModes.sum,
         count: twoModes.count,

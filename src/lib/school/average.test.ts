@@ -233,11 +233,13 @@ describe("weightedAverage", () => {
     for (let run = 0; run < 2000; run++) {
       const count = 1 + Math.floor(next() * 20);
       const values = Array.from({ length: count }, () => Math.floor(next() * 20001) - 10000);
-      const weights = Array.from({ length: count }, () => 1 + Math.floor(next() * 1000));
+      // Weights in hundredths, 0 to 10.00, so decimals and zeros are covered; one is never 0.
+      const weights = Array.from({ length: count }, () => Math.floor(next() * 1001));
+      weights[0] = 1 + Math.floor(next() * 1000);
       const result = weightedAverage(
         values.map((v, i) => ({
           value: BigInt(v) * 10_000n,
-          weight: BigInt(weights[i] ?? 0) * 1_000_000n,
+          weight: BigInt(weights[i] ?? 0) * 10_000n,
         })),
       );
       if (!result.ok) throw new Error(result.error);

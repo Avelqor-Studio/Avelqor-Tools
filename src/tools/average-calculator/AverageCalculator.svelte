@@ -20,7 +20,6 @@
     evaluate,
     MAX_NUMBER_TEXT,
     MAX_ROWS,
-    MAX_TEXT,
     type Mode,
     MODES,
     readFragment,
@@ -196,10 +195,8 @@
         hint={label("av.numbers.hint")}
         error={!outcome.ok ? (outcome.numbers ?? undefined) : undefined}
         rows={4}
-        maxlength={MAX_TEXT}
         autocomplete="off"
         spellcheck="false"
-        inputmode="decimal"
         bind:value={draft.numbers}
       />
     {:else}
@@ -221,7 +218,6 @@
                 class="control"
                 id={`${uid}-value-${key}`}
                 type="text"
-                inputmode="decimal"
                 aria-label={label("av.row.value", { number })}
                 aria-invalid={error?.field === "value" ? "true" : undefined}
                 aria-describedby={error?.field === "value" ? errorId : undefined}
@@ -233,7 +229,6 @@
               <input
                 class="control"
                 type="text"
-                inputmode="decimal"
                 aria-label={label("av.row.weight", { number })}
                 aria-invalid={error?.field === "weight" ? "true" : undefined}
                 aria-describedby={error?.field === "weight" ? errorId : undefined}
@@ -317,7 +312,7 @@
       <p class="note">
         {view.middle.length === 2
           ? label("av.note.medianEven", { a: view.middle[0] ?? "", b: view.middle[1] ?? "" })
-          : label("av.note.medianOdd", { a: view.middle[0] ?? "", count: view.count })}
+          : label("av.note.medianOdd", { a: view.middle[0] ?? "" })}
       </p>
       <p class="note">
         {view.mode === null
@@ -345,11 +340,14 @@
         </div>
       </dl>
       <p class="note" data-result="method">
-        {label("av.note.weighted", { products: view.products, weight: view.totalWeight })}
+        {label(view.productsRounded ? "av.note.weightedRounded" : "av.note.weighted", {
+          products: view.products,
+          weight: view.totalWeight,
+        })}
       </p>
       <p class="note">{label("av.note.unweighted", { count: view.count, mean: view.mean })}</p>
     {:else if !outcome.ok}
-      <p class="note">{outcome.error || t("ln.invalid", {}, locale)}</p>
+      <p class="note" role="status">{outcome.error || t("ln.invalid", {}, locale)}</p>
     {/if}
   </section>
   <p class="visually-hidden" role="status" data-announcer>{announcement}</p>
@@ -396,7 +394,6 @@
 
     .calculator :global(textarea) {
       font-variant-numeric: tabular-nums;
-      resize: vertical;
     }
 
     .items {

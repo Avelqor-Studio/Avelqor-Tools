@@ -215,8 +215,10 @@ export interface WeightedView {
   readonly count: string;
   readonly average: string;
   readonly averageRounded: boolean;
-  /** Σ(value × weight), exactly as far as 6 decimals. */
+  /** Σ(value × weight), to 6 decimals. */
   readonly products: string;
+  /** True when Σ(value × weight) has more than 6 decimals, so `products` is rounded. */
+  readonly productsRounded: boolean;
   readonly totalWeight: string;
   /** The values counted the same. */
   readonly mean: string;
@@ -257,6 +259,10 @@ function listOutcome(draft: AverageDraft, locale: Locale): AverageOutcome {
     rows: new Map(),
     error: null,
   });
+  // The box has no maxlength, which would cut a long paste off without a word.
+  if ([...draft.numbers].length > MAX_TEXT) {
+    return fail(message("av.error.tooMuch", locale, { max: formatCount(MAX_TEXT, locale) }));
+  }
   const list = parseList(draft.numbers);
   const first = list.errors[0];
   if (first) {
@@ -337,6 +343,7 @@ function weightedOutcome(draft: AverageDraft, locale: Locale): AverageOutcome {
       average: formatRounded(result.average, draft.decimals, locale),
       averageRounded: !isExactAt(result.average, draft.decimals),
       products: formatRounded(result.products, MAX_DECIMALS, locale),
+      productsRounded: !isExactAt(result.products, MAX_DECIMALS),
       totalWeight: formatNumber(result.totalWeight, locale),
       mean: formatRounded(result.mean, draft.decimals, locale),
     },

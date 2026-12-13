@@ -338,7 +338,7 @@
         </p>
       {/if}
     {:else}
-      <p class="note">{outcome.error || t("ln.invalid", {}, locale)}</p>
+      <p class="note" role="status">{outcome.error || t("ln.invalid", {}, locale)}</p>
     {/if}
   </section>
   <p class="visually-hidden" role="status" data-announcer>{announcement}</p>

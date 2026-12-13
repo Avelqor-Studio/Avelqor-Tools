@@ -90,7 +90,7 @@ test("shows the page: sections, computed example, sources, links, axe, CSP", asy
   for (const [name, href] of [
     ["grade calculator", "/grade-calculator/"],
     ["GPA calculator", "/gpa-calculator/"],
-  ]) {
+  ] as const) {
     await expect(main.getByRole("link", { name, exact: true }).first()).toHaveAttribute(
       "href",
       href,
@@ -315,14 +315,22 @@ test("is on the School hub and linked from the grade and GPA calculators", async
   await page.goto("/school/");
   await expect(page.getByRole("heading", { level: 1, name: "School tools" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Average Calculator/ }).first()).toBeVisible();
-  for (const path of ["/grade-calculator/", "/gpa-calculator/"]) {
+  // The related card on each page, and the link in its text: "average calculator" in the grade
+  // page's Limits, "weighted average" under the GPA formula.
+  for (const [path, anchor] of [
+    ["/grade-calculator/", "average calculator"],
+    ["/gpa-calculator/", "weighted average"],
+  ] as const) {
     await page.goto(path);
-    await expect(
-      page
-        .locator("main")
-        .getByRole("link", { name: /Average Calculator/ })
-        .first(),
-    ).toHaveAttribute("href", PAGE);
+    const main = page.locator("main");
+    await expect(main.getByRole("link", { name: /Average Calculator/ }).first()).toHaveAttribute(
+      "href",
+      PAGE,
+    );
+    await expect(main.getByRole("link", { name: anchor, exact: true })).toHaveAttribute(
+      "href",
+      PAGE,
+    );
   }
 });
 

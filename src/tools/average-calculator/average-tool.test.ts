@@ -8,6 +8,7 @@ import {
   type ListView,
   MAX_MODES,
   MAX_SORTED,
+  MAX_TEXT,
   readFragment,
   resultText,
   toState,
@@ -112,6 +113,10 @@ describe("lists", () => {
     expect(failure(" ,; \n")).toBe("Enter at least one number.");
     expect(failure("5%")).toContain("“5%” is not a number");
     expect(failure("1e3")).toContain("“1e3” is not a number");
+    expect(failure(`${"1 ".repeat(MAX_TEXT / 2)}1`)).toBe(
+      "The list is longer than 10,000 characters, the most the calculator takes. Remove some numbers.",
+    );
+    expect(failure("1 ".repeat(MAX_TEXT / 2))).toBeNull();
   });
 });
 
@@ -125,8 +130,17 @@ describe("weighted average", () => {
       average: "3.23",
       averageRounded: true,
       products: "97",
+      productsRounded: false,
       totalWeight: "30",
       mean: "3.2",
+    });
+  });
+
+  it("says when Σ(value × weight) is rounded", () => {
+    // 0.000001 × 0.5 = 0.0000005: more than 6 decimals.
+    expect(weightedView([["0.000001", "0.5"]])).toMatchObject({
+      products: "0.000001",
+      productsRounded: true,
     });
   });
 
@@ -252,6 +266,7 @@ describe("the worked example", () => {
     expect(example.compute(inputs)).toEqual({
       list: {
         text: "7, 4, 15, 2, 9 and 4",
+        typed: "7, 4, 15, 2, 9, 4",
         count: "6",
         sum: "41",
         mean: "6.83",
@@ -274,6 +289,7 @@ describe("the worked example", () => {
       // 11 ÷ 5 = 2.2.
       twoModes: {
         text: "1, 2, 2, 3 and 3",
+        typed: "1, 2, 2, 3, 3",
         modes: "2 and 3",
         sum: "11",
         count: "5",
