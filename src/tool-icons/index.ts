@@ -9,6 +9,7 @@
 // its class is `ti-education`.
 import type { CategoryId } from "../tools/types";
 import ageCalculator from "./svg/age-calculator.svg?raw";
+import averageCalculator from "./svg/average-calculator.svg?raw";
 import barcodeGenerator from "./svg/barcode-generator.svg?raw";
 import breakEvenCalculator from "./svg/break-even-calculator.svg?raw";
 import business from "./svg/business.svg?raw";
@@ -55,6 +56,7 @@ export const TOOL_TILES = {
   "number-to-words": numberToWords,
   "grade-calculator": gradeCalculator,
   "gpa-calculator": gpaCalculator,
+  "average-calculator": averageCalculator,
   "barcode-generator": barcodeGenerator,
   "break-even-calculator": breakEvenCalculator,
   "compound-interest": compoundInterest,

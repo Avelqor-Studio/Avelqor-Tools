@@ -161,7 +161,7 @@ Grade points measure one course on the 4.0 scale. Schools set their own cutoffs:
 
 - Two US letter scales only. UK, Australian, Indian and other grading systems are not supported, and neither are pass/fail or standards-based grades.
 - No dropped lowest score. Leave out the score your teacher drops.
-- A category with many scores takes one row: enter the category's average with the category's weight, or split its weight across the scores.
+- A category with many scores takes one row: enter the category's average (the [average calculator](/average-calculator/) finds it) with the category's weight, or split its weight across the scores.
 - One course at a time. To combine courses into a GPA, use the [GPA calculator](/gpa-calculator/).
 - At most 20 rows.
 - The calculator does the arithmetic for the scale and weights you choose. Your school's records decide your grade.

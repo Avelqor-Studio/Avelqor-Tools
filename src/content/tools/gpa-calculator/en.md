@@ -73,6 +73,8 @@ Each letter grade is worth a number of grade points. Multiply each course's grad
 
 GPA = Σ(grade points × credits) ÷ Σ(credits)
 
+This is a [weighted average](/average-calculator/) of grade points, with credits as the weights.
+
 | Course | Grade | Credits | Grade points | Quality points |
 |---|---|---|---|---|
 | {{result.rows.a.name}} | {{result.rows.a.grade}} | {{result.rows.a.credits}} | {{result.rows.a.points}} | {{result.rows.a.quality}} |

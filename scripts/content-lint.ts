@@ -39,6 +39,7 @@ export const UI_STRING_FILES = [
   "src/i18n/ui.numberwords.en.json",
   "src/i18n/ui.grade.en.json",
   "src/i18n/ui.gpa.en.json",
+  "src/i18n/ui.average.en.json",
   "src/i18n/ui.takehome.en.json",
   "src/i18n/ui.takehome-au.en.json",
 ] as const;
