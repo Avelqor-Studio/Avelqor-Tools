@@ -1,9 +1,11 @@
 // Course grades: a grade read as a percent or as points earned out of points possible, the
-// weighted average of graded work, the score needed on a final exam, and the letter and 4.0-scale
-// grade points for a percent on a published letter scale. Grades and weights are read from their
-// digits and kept as exact fractions (BigInt numerator and denominator), so a result that lies on a
-// letter cutoff or on a rounding boundary is rounded the same way a person working it out by hand
-// would round it; floating-point sums never decide a letter.
+// weighted average of graded work, the score needed on a final exam, the letter and 4.0-scale
+// grade points for a percent on a published letter scale, and the grade points of letters on GPA
+// scales with the weighted-GPA bonus for honors and accelerated courses. Grades, weights and
+// credits are read from their digits and kept as exact fractions (BigInt numerator and
+// denominator), so a result that lies on a letter cutoff or on a rounding boundary is rounded the
+// same way a person working it out by hand would round it; floating-point sums never decide a
+// letter.
 
 /** An exact fraction `n / d`, with `d > 0`. */
 export interface Ratio {
@@ -136,6 +138,34 @@ export function parseWeight(text: string): Parsed<WeightError> {
   if (!value) return fail("format");
   return compare(value, whole(MAX_WEIGHT)) > 0 ? fail("tooHigh") : { kind: "ok", value };
 }
+
+/** The most credits (credit hours or units) one course takes. */
+export const MAX_CREDITS = 100;
+/** The most credits a GPA so far stands for. */
+export const MAX_PRIOR_CREDITS = 999;
+/** The highest GPA the page takes: a weighted GPA can pass 4.0. */
+export const MAX_GPA = 5;
+
+/** A number of credits as typed ("3", "4", "0.5", "1.25"), 0 to `max`. Empty means none. */
+export function parseCredits(text: string, max = MAX_CREDITS): Parsed<WeightError> {
+  const trimmed = text.trim();
+  if (trimmed === "") return EMPTY;
+  const value = parseDecimal(trimmed);
+  if (!value) return fail("format");
+  return compare(value, whole(max)) > 0 ? fail("tooHigh") : { kind: "ok", value };
+}
+
+/** A GPA as typed ("3.42"), 0 to MAX_GPA. Empty means none. */
+export function parseGpa(text: string): Parsed<WeightError> {
+  const trimmed = text.trim();
+  if (trimmed === "") return EMPTY;
+  const value = parseDecimal(trimmed);
+  if (!value) return fail("format");
+  return compare(value, whole(MAX_GPA)) > 0 ? fail("tooHigh") : { kind: "ok", value };
+}
+
+/** Grade points as an exact fraction: 3.7 → 37/10. Scales print at most 2 decimals. */
+export const pointsRatio = (points: number): Ratio => ratio(BigInt(Math.round(points * 100)), 100n);
 
 export type PercentError = "format" | "tooHigh" | "zero";
 
@@ -297,4 +327,77 @@ export function letterFor(percent: number, scale: ScaleId): LetterBand {
 /** The plain letters of a scale (A, B, C, D), each with the lowest percent it starts at. */
 export function letterCutoffs(scale: ScaleId): readonly LetterBand[] {
   return SCALES[scale].filter((band) => /^[A-D]$/u.test(band.letter));
+}
+
+/** A letter and its grade points on a GPA scale, which lists letters without percent cutoffs. */
+export interface GradePoints {
+  readonly letter: string;
+  readonly points: number;
+}
+
+export const GPA_SCALE_IDS = ["aToF", "plusMinus"] as const;
+export type GpaScaleId = (typeof GPA_SCALE_IDS)[number];
+
+/**
+ * The letters a GPA is worked out from, highest first, each with its published source. `aToF`:
+ * Florida Statutes s. 1003.437 (A 4, B 3, C 2, D 1, F 0). `plusMinus`: Southern Connecticut State
+ * University's undergraduate catalog (A+ and A 4.0, A− 3.7 … D− 0.7, F 0.0). Neither prints percent
+ * cutoffs, so these are not `SCALES` bands.
+ */
+export const GPA_SCALES: Readonly<Record<GpaScaleId, readonly GradePoints[]>> = {
+  aToF: [
+    { letter: "A", points: 4 },
+    { letter: "B", points: 3 },
+    { letter: "C", points: 2 },
+    { letter: "D", points: 1 },
+    { letter: "F", points: 0 },
+  ],
+  plusMinus: [
+    { letter: "A+", points: 4 },
+    { letter: "A", points: 4 },
+    { letter: "A−", points: 3.7 },
+    { letter: "B+", points: 3.3 },
+    { letter: "B", points: 3 },
+    { letter: "B−", points: 2.7 },
+    { letter: "C+", points: 2.3 },
+    { letter: "C", points: 2 },
+    { letter: "C−", points: 1.7 },
+    { letter: "D+", points: 1.3 },
+    { letter: "D", points: 1 },
+    { letter: "D−", points: 0.7 },
+    { letter: "F", points: 0 },
+  ],
+};
+
+/** A letter as typed or linked, with an ASCII hyphen read as the minus sign ("A-" → "A−"). */
+export const normalizeLetter = (text: string): string =>
+  text.trim().toUpperCase().replace(/[-–]$/u, "−");
+
+/** The grade points of a letter on a GPA scale; null when the scale has no such letter. */
+export function gradePointsFor(letter: string, scale: GpaScaleId): number | null {
+  const wanted = normalizeLetter(letter);
+  return GPA_SCALES[scale].find((entry) => entry.letter === wanted)?.points ?? null;
+}
+
+/** The letter without its plus or minus: what it is on a scale of whole letters ("B+" → "B"). */
+export const baseLetter = (letter: string): string => normalizeLetter(letter).replace(/[+−]$/u, "");
+
+export const LEVELS = ["regular", "honors", "advanced"] as const;
+export type CourseLevel = (typeof LEVELS)[number];
+
+/**
+ * Extra grade points by course level, for a weighted GPA: Florida Administrative Code Rule
+ * 6A-1.09953 adds 0.5 for honors courses and 1.0 for accelerated ones (Advanced Placement,
+ * International Baccalaureate, AICE, dual enrollment), on completion, so never on an F.
+ */
+export const LEVEL_BONUS: Readonly<Record<CourseLevel, number>> = {
+  regular: 0,
+  honors: 0.5,
+  advanced: 1,
+};
+
+/** A course's grade points with its level's bonus: a failing grade (0 points) gets none. */
+export function weightedPoints(points: number, level: CourseLevel): Ratio {
+  const base = pointsRatio(points);
+  return base.n === 0n ? base : add(base, pointsRatio(LEVEL_BONUS[level]));
 }

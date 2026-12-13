@@ -20,7 +20,7 @@
 | resize | small 2,2→17,17 | large 9,9→29,29, with a two-headed diagonal arrow | image-resize |
 | remove | as category, with an r=6 notch at the bottom on the start side | | exif-remove |
 | generate | | 8,8→27,27, with a sparkle past the corner | qr-generator |
-| calculate | stacked card 7,4→25,26 (≈80% of the width, 4px higher, centered) | 5,8→27,30 | compound-interest, markup, percent, grade-calculator |
+| calculate | stacked card 7,4→25,26 (≈80% of the width, 4px higher, centered) | 5,8→27,30 | compound-interest, markup, percent, grade-calculator, gpa-calculator (a mortarboard) |
 
 ## Colors
 - `.ti-<slug>` sets `--ti-strong` (cat-icon), `--ti-soft` and `--ti-glyph`.

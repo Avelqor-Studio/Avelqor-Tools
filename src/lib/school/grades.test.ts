@@ -1,18 +1,28 @@
 import { describe, expect, it } from "vitest";
 import {
+  baseLetter,
   compare,
+  GPA_SCALES,
+  type GpaScaleId,
+  gradePointsFor,
   gradeWithFinal,
+  LEVEL_BONUS,
+  LEVELS,
   letterCutoffs,
   letterFor,
   neededOnFinal,
+  parseCredits,
+  parseGpa,
   parseGrade,
   parsePercent,
   parseWeight,
+  pointsRatio,
   type Ratio,
   roundRatio,
   SCALES,
   shareOf,
   weightedGrade,
+  weightedPoints,
   whole,
 } from "./grades";
 
@@ -84,6 +94,40 @@ describe("parseWeight and parsePercent", () => {
     expect(parsePercent("150")).toEqual({ kind: "ok", value: r(150) });
     expect(parsePercent("201")).toEqual({ kind: "error", error: "tooHigh" });
     expect(parsePercent("4/5")).toEqual({ kind: "error", error: "format" });
+  });
+});
+
+describe("parseCredits, parseGpa and pointsRatio", () => {
+  it("reads credits of 0 to 100 with up to 3 decimals, and no percent sign", () => {
+    expect(parseCredits("3")).toEqual({ kind: "ok", value: r(3) });
+    expect(parseCredits(" 0.5 ")).toEqual({ kind: "ok", value: r(1, 2) });
+    expect(parseCredits("1.125")).toEqual({ kind: "ok", value: r(9, 8) });
+    expect(parseCredits("0")).toEqual({ kind: "ok", value: r(0) });
+    expect(parseCredits("100")).toMatchObject({ kind: "ok" });
+    expect(parseCredits("")).toEqual({ kind: "empty" });
+    expect(parseCredits("100.001")).toEqual({ kind: "error", error: "tooHigh" });
+    for (const text of ["3%", "3,5", "-1", "1.2345", "three", "3/4"]) {
+      expect(parseCredits(text), text).toEqual({ kind: "error", error: "format" });
+    }
+  });
+
+  it("reads a GPA of 0 to 5 with up to 3 decimals", () => {
+    expect(parseGpa("3.42")).toEqual({ kind: "ok", value: r(171, 50) });
+    expect(parseGpa("5")).toEqual({ kind: "ok", value: r(5) });
+    expect(parseGpa("0")).toEqual({ kind: "ok", value: r(0) });
+    expect(parseGpa("")).toEqual({ kind: "empty" });
+    expect(parseGpa("5.001")).toEqual({ kind: "error", error: "tooHigh" });
+    for (const text of ["3.4%", "A", "3,4", "-2", "3.4567"]) {
+      expect(parseGpa(text), text).toEqual({ kind: "error", error: "format" });
+    }
+  });
+
+  it("turns printed grade points into exact fractions", () => {
+    expect(pointsRatio(3.7)).toEqual(r(37, 10));
+    expect(pointsRatio(2.3)).toEqual(r(23, 10));
+    expect(pointsRatio(1.33)).toEqual(r(133, 100));
+    expect(pointsRatio(4)).toEqual(r(4));
+    expect(pointsRatio(0)).toEqual(r(0));
   });
 });
 
@@ -277,5 +321,90 @@ describe("letter scales", () => {
       "C73",
       "D60",
     ]);
+  });
+});
+
+describe("GPA scales and course levels", () => {
+  it("lists the published letters and points, highest first", () => {
+    const listed = (id: GpaScaleId) => GPA_SCALES[id].map((e) => `${e.letter} ${e.points}`);
+    expect(listed("aToF")).toEqual(["A 4", "B 3", "C 2", "D 1", "F 0"]);
+    expect(listed("plusMinus")).toEqual([
+      "A+ 4",
+      "A 4",
+      "A− 3.7",
+      "B+ 3.3",
+      "B 3",
+      "B− 2.7",
+      "C+ 2.3",
+      "C 2",
+      "C− 1.7",
+      "D+ 1.3",
+      "D 1",
+      "D− 0.7",
+      "F 0",
+    ]);
+  });
+
+  it("gives every letter of the grade calculator's scales the same points here", () => {
+    for (const band of SCALES.tenPoint)
+      expect(gradePointsFor(band.letter, "aToF")).toBe(band.points);
+    for (const band of SCALES.plusMinus) {
+      expect(gradePointsFor(band.letter, "plusMinus")).toBe(band.points);
+    }
+  });
+
+  it("reads letters with an ASCII hyphen or in lower case, and drops a plus or minus", () => {
+    expect(gradePointsFor("a-", "plusMinus")).toBe(3.7);
+    expect(gradePointsFor(" b+ ", "plusMinus")).toBe(3.3);
+    expect(gradePointsFor("B+", "aToF")).toBeNull();
+    expect(gradePointsFor("E", "aToF")).toBeNull();
+    expect(gradePointsFor("", "aToF")).toBeNull();
+    expect(baseLetter("B+")).toBe("B");
+    expect(baseLetter("A−")).toBe("A");
+    expect(baseLetter("a-")).toBe("A");
+    expect(baseLetter("F")).toBe("F");
+  });
+
+  it("adds 0.5 for honors and 1.0 for AP, IB or dual enrollment, never to an F", () => {
+    expect(weightedPoints(4, "regular")).toEqual(r(4));
+    expect(weightedPoints(4, "honors")).toEqual(r(9, 2));
+    expect(weightedPoints(4, "advanced")).toEqual(r(5));
+    expect(weightedPoints(3.7, "advanced")).toEqual(r(47, 10));
+    expect(weightedPoints(0.7, "honors")).toEqual(r(6, 5));
+    expect(weightedPoints(0, "advanced")).toEqual(r(0));
+    expect(weightedPoints(0, "honors")).toEqual(r(0));
+  });
+
+  it("works out a GPA with credits as weights, equal to integer arithmetic on 2,000 terms", () => {
+    const next = random(153);
+    const letters = GPA_SCALES.plusMinus;
+    for (let run = 0; run < 2000; run += 1) {
+      const count = 1 + Math.floor(next() * 20);
+      // Points in hundredths, credits in thousandths, so the check needs no fractions.
+      let products = 0n;
+      let credits = 0n;
+      const rows = Array.from({ length: count }, () => {
+        const entry = letters[Math.floor(next() * letters.length)] ?? letters[0];
+        const level = LEVELS[Math.floor(next() * LEVELS.length)] ?? "regular";
+        const thousandths = Math.floor(next() * 6000);
+        const bonus = entry && entry.points > 0 ? LEVEL_BONUS[level] : 0;
+        const hundredths = BigInt(Math.round(((entry?.points ?? 0) + bonus) * 100));
+        products += hundredths * BigInt(thousandths);
+        credits += BigInt(thousandths);
+        const text = (thousandths / 1000).toFixed(3);
+        const parsed = parseCredits(text);
+        if (parsed.kind !== "ok") throw new Error(`credits ${text}`);
+        return { grade: weightedPoints(entry?.points ?? 0, level), weight: parsed.value };
+      });
+      const result = weightedGrade(rows);
+      if (credits === 0n) {
+        expect(result).toMatchObject({ ok: false, error: "zeroWeight" });
+        continue;
+      }
+      if (!result.ok) throw new Error("no result");
+      // products ÷ credits is the GPA in hundredths; rounded half up with integers only.
+      const expected = Number((products * 2n + credits) / (credits * 2n)) / 100;
+      expect(roundRatio(result.percent, 2, "nearest"), `run ${run}`).toBe(expected);
+    }
   });
 });
