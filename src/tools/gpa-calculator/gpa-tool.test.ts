@@ -68,6 +68,8 @@ describe("the GPA", () => {
   });
 
   it("rounds to 2 decimals, half away from zero, on exact fractions", () => {
+    // A tie: 4 × 1 + 3 × 7 = 25, ÷ 8 = 3.125 → 3.13, half away from zero.
+    expect(gpa({ rows: rows(["A", "1"], ["B", "7"]) }).unweighted.gpa).toBe("3.13");
     // 3.7 × 1 + 3.3 × 1 + 3 × 2 = 13, ÷ 4 = 3.25 exactly.
     expect(gpa({ rows: rows(["A−", "1"], ["B+", "1"], ["B", "2"]) }).unweighted.gpa).toBe("3.25");
     // 4 × 1 + 3.7 × 7 = 29.9, ÷ 8 = 3.7375 → 3.74.

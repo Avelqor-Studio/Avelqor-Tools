@@ -203,7 +203,7 @@ test("shows a message on the row, the GPA so far or the list, and removes the re
 
 test("drops a plus or minus on the A to F scale", async ({ page }) => {
   await openTool(page, PAGE, "");
-  await field(page, "Letter grades").selectOption("aToF");
+  await field(page, "Letter scale").selectOption("aToF");
   await expect(cell(page, "Grade", 1)).toHaveValue("B");
   await expect(cell(page, "Grade", 2)).toHaveValue("A");
   // 3 × 3 + 4 × 4 + 3 × 4 + 4 × 1 + 2 × 3 = 47; ÷ 15 = 3.13.
@@ -269,7 +269,7 @@ test("Copy result, the share link, an edit and Reset", async ({ page }) => {
   await broken.close();
 });
 
-test("works by keyboard: a grade, the levels checkbox, then Copy result", async ({ page }) => {
+test("works by keyboard: credits, the levels checkbox, then Copy result", async ({ page }) => {
   await recordClipboard(page);
   await openTool(page, PAGE, "");
   await cell(page, "Credits", 4).focus();

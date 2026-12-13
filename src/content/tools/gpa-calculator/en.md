@@ -33,7 +33,7 @@ workedExample:
   results:
     - label: "Quality points"
       value: "{{result.term.qualityPoints}} over {{result.term.credits}} credits"
-    - label: "GPA (plus and minus scale)"
+    - label: "GPA (plus/minus scale)"
       value: "{{result.term.gpa}}"
     - label: "Cumulative GPA, with {{result.cumulative.priorGpa}} over {{result.cumulative.priorCredits}} credits so far"
       value: "{{result.cumulative.gpa}}"
@@ -43,24 +43,24 @@ faq:
   - q: "What is the difference between a weighted and an unweighted GPA?"
     a: "An unweighted GPA uses the 4.0 scale for every class. A weighted GPA adds points for harder classes, so an A in an AP class can count as {{result.bonus.apA}}. In the high school example, the same grades give an unweighted GPA of {{result.hs.gpa}} and a weighted GPA of {{result.hs.weighted}}. Check which one your school reports."
   - q: "How many points do honors and AP classes add?"
-    a: "It depends on the school. Under Florida's statewide rule, an honors class adds {{result.bonus.honors}} and an AP, IB, AICE or dual enrollment class adds {{result.bonus.advanced}} to a passing grade, and an F adds nothing. The calculator uses these amounts. Other systems differ: the University of California adds 1 point for its approved honors-level classes and none for a D or an F."
+    a: "It depends on the school. Under Florida's statewide rule for high schools, an honors class adds {{result.bonus.honors}} points and an AP, IB, AICE or dual enrollment class adds {{result.bonus.advanced}} points to any grade from A to D, and an F adds nothing. The calculator uses these amounts. Other systems differ: the University of California adds 1 point per semester of an approved honors-level class and none for a D or an F."
   - q: "How do I calculate my cumulative GPA?"
-    a: "Multiply your GPA so far by the credits it covers to get your quality points so far, add this term's quality points and divide by all the credits. A {{result.cumulative.priorGpa}} GPA over {{result.cumulative.priorCredits}} credits is {{result.cumulative.priorQuality}} quality points; with this term's {{result.term.qualityPoints}} the total is {{result.cumulative.totalQuality}} over {{result.cumulative.totalCredits}} credits, a cumulative GPA of {{result.cumulative.gpa}}. Colleges report this cumulative GPA across all your terms."
+    a: "Multiply your GPA so far by the credits it covers to get your quality points so far, add this term's quality points and divide by all the credits. A {{result.cumulative.priorGpa}} GPA over {{result.cumulative.priorCredits}} credits is {{result.cumulative.priorQuality}} quality points; with this term's {{result.term.qualityPoints}} the total is {{result.cumulative.totalQuality}} over {{result.cumulative.totalCredits}} credits, a cumulative GPA of {{result.cumulative.gpa}}. This is the cumulative college GPA your transcript shows across all your terms."
   - q: "Is an A+ worth more than 4.0?"
-    a: "On the plus and minus scale here an A+ is worth {{result.scales.plusMinus.Ap.points}}, the same as an A, as in Southern Connecticut State University's catalog. Some programs count it higher: the University of Chicago's Business scale gives an A+ 4.33. Check your school's catalog."
+    a: "On the plus/minus scale here an A+ is worth {{result.scales.plusMinus.Ap.points}}, the same as an A, as in Southern Connecticut State University's catalog. Some programs count it higher: the University of Chicago's Business scale gives an A+ 4.33. Check your school's catalog."
   - q: "Do pass/fail, withdrawn or incomplete classes count in my GPA?"
     a: "Usually not. Southern Connecticut State University, for example, leaves Pass, Withdrawn and Incomplete grades out of the GPA. Leave those classes out, or leave their grade empty. An F does count: it is worth 0 points, and its credits are added to the total."
   - q: "Does a class with more credits affect my GPA more?"
     a: "Yes. In the example, the {{result.rows.b.credits}}-credit {{result.rows.b.grade}} adds {{result.rows.b.quality}} quality points and the {{result.rows.d.credits}}-credit {{result.rows.d.grade}} adds {{result.rows.d.quality}}. Counted as equal classes, the same grades would give {{result.term.equalGpa}} instead of {{result.term.gpa}}."
   - q: "Do colleges use my weighted GPA?"
-    a: "Not always. Colleges may adjust or remove weighting to compare applicants from different schools, and some apply their own. The University of California, for example, recalculates a GPA from 10th and 11th grade courses, with at most 8 extra points for honors-level classes."
+    a: "Not always. Colleges may adjust or remove the weighting on your high school GPA to compare applicants from different schools, and some apply their own. The University of California, for example, recalculates a GPA from 10th and 11th grade courses, with at most 8 extra points for honors-level classes."
 ---
 
 Use this GPA calculator to work out your grade point average from your letter grades and credits. As a college GPA calculator, it adds this term to your GPA so far to give your cumulative GPA. As a high school GPA calculator, it gives your unweighted GPA and, when you mark honors, AP, IB or dual enrollment classes, your weighted GPA. To turn a percent into a letter first, use the [grade calculator](/grade-calculator/).
 
 ## How to use the GPA calculator
 
-1. Choose the Letter grades your school uses: A to F, or plus and minus (A+ to D−). Switching to A to F drops each plus or minus, so a B+ becomes a B.
+1. Choose the Letter scale your school uses: A to F, or plus/minus (A+ to D−). Switching to A to F drops each plus or minus, so a B+ becomes a B.
 2. Enter a row for each course: an optional name, the letter grade and the credits (credit hours or units). Add course adds a row, up to 20.
 3. Leave the grade empty for a course without a grade yet, or one that doesn't count, such as a pass/fail class. Leave every credit empty to count each course the same.
 4. For a weighted GPA, select Count honors and AP classes, then choose each course's Level: Regular, Honors, or AP, IB or dual enrollment.
@@ -83,9 +83,9 @@ GPA = Σ(grade points × credits) ÷ Σ(credits)
 
 The quality points add up to {{result.term.qualityPoints}} over {{result.term.credits}} credits: {{result.term.qualityPoints}} ÷ {{result.term.credits}} = {{result.term.gpa}}.
 
-- Without credits, every course counts the same: add the grade points and divide by the number of courses. The same grades give {{result.term.equalSum}} ÷ {{result.term.equalCount}} = {{result.term.equalGpa}}, because the 1-credit lab counts as much as a 4-credit course.
+- Without credits, every course counts the same: add the grade points and divide by the number of courses. The same grades give {{result.term.equalSum}} ÷ {{result.term.equalCount}} = {{result.term.equalGpa}}, because the {{result.rows.d.credits}}-credit {{result.rows.d.name}} counts as much as the {{result.rows.b.credits}}-credit {{result.rows.b.name}}.
 - A course with credits but no grade is not counted.
-- The GPA is rounded to 2 decimals, half up: 3.125 becomes 3.13. Some schools show more decimals or cut off the rest; your transcript shows how yours does it.
+- The GPA is rounded to 2 decimals, half up: 3.125 becomes 3.13. Your transcript shows how your school rounds.
 
 ## Letter grades on the 4.0 scale
 
@@ -99,9 +99,9 @@ The calculator turns each letter into grade points on one of two published scale
 | {{result.scales.aToF.D.letter}} | {{result.scales.aToF.D.points}} |
 | {{result.scales.aToF.F.letter}} | {{result.scales.aToF.F.points}} |
 
-The A to F scale is Florida's statewide grading system for middle and high schools.
+The A to F scale is Florida's statewide grading system for middle and high schools, the scale the grade calculator calls 10-point.
 
-| Plus and minus | Grade points |
+| Plus/minus | Grade points |
 |---|---|
 | {{result.scales.plusMinus.Ap.letter}} | {{result.scales.plusMinus.Ap.points}} |
 | {{result.scales.plusMinus.A.letter}} | {{result.scales.plusMinus.A.points}} |
@@ -117,11 +117,11 @@ The A to F scale is Florida's statewide grading system for middle and high schoo
 | {{result.scales.plusMinus.Dm.letter}} | {{result.scales.plusMinus.Dm.points}} |
 | {{result.scales.plusMinus.F.letter}} | {{result.scales.plusMinus.F.points}} |
 
-The plus and minus scale is the one in Southern Connecticut State University's undergraduate catalog. Schools set their own points: some have no A+ or D−, and some count an A+ above 4.0. The percent each letter starts at is on the [grade calculator](/grade-calculator/).
+The plus/minus scale is the one in Southern Connecticut State University's undergraduate catalog. Schools set their own points: some have no A+ or D−, and some count an A+ above 4.0. To find the letter for a percent, use the [grade calculator](/grade-calculator/); its plus/minus scale has no A+, D+ or D−.
 
 ## High school GPA: unweighted and weighted
 
-An unweighted high school GPA counts every class on the 4.0 scale. A weighted GPA adds points for harder classes. Under Florida's statewide rule, an honors class adds {{result.bonus.honors}} and an AP, IB, AICE or dual enrollment class adds {{result.bonus.advanced}} to a passing grade, so an A in an honors class is worth {{result.bonus.honorsA}} and an A in an AP class {{result.bonus.apA}}. An F adds nothing. The calculator uses these amounts, and adds the same points to a plus or minus grade, which is its own choice: the rule lists whole letters only.
+An unweighted high school GPA counts every class on the 4.0 scale. A weighted GPA adds points for harder classes. Under Florida's statewide rule, an honors class adds {{result.bonus.honors}} and an AP, IB, AICE or dual enrollment class adds {{result.bonus.advanced}} to any grade from A to D, so an A in an honors class is worth {{result.bonus.honorsA}} and an A in an AP class {{result.bonus.apA}}. An F adds nothing. The calculator uses these amounts. The rule lists whole letters only, so adding the same points to a plus or minus grade is this calculator's own choice.
 
 | Course | Grade | Level | Unweighted | Weighted |
 |---|---|---|---|---|
@@ -138,11 +138,11 @@ With 1 credit each, the unweighted GPA is {{result.hs.sum}} ÷ {{result.hs.credi
 
 ## College GPA: your cumulative GPA across terms
 
-A college GPA is usually reported two ways: the GPA for one term and the cumulative GPA for all your terms. To add a term to your GPA so far, turn the GPA so far back into quality points:
+A college transcript can show two GPAs: the GPA for one term and the cumulative GPA for all your terms. To add a term to your GPA so far, turn the GPA so far back into quality points:
 
 cumulative GPA = (GPA so far × credits so far + this term's quality points) ÷ (credits so far + this term's credits)
 
-A {{result.cumulative.priorGpa}} GPA over {{result.cumulative.priorCredits}} credits is {{result.cumulative.priorQuality}} quality points. With this term's {{result.term.qualityPoints}}, the total is {{result.cumulative.totalQuality}} over {{result.cumulative.totalCredits}} credits, a cumulative GPA of {{result.cumulative.gpa}}.
+In the example, that is ({{result.cumulative.priorQuality}} + {{result.term.qualityPoints}}) ÷ {{result.cumulative.totalCredits}} = {{result.cumulative.gpa}}.
 
 - A GPA on a transcript is already rounded, so the cumulative GPA can differ from your school's by 0.01.
 - Transfer credits are often left out of the GPA: enter only the credits your GPA so far is based on.
@@ -153,23 +153,24 @@ A {{result.cumulative.priorGpa}} GPA over {{result.cumulative.priorCredits}} cre
 - Pass/fail, withdrawn and incomplete classes are usually left out of the GPA. Leave them out, or leave their grade empty.
 - An F counts: 0 grade points, with its credits added to the total.
 - A course of 0 credits counts nothing.
-- A repeated class follows your school's rules: some count only the newer grade, others both.
+- A repeated class counts the way your school's rules say.
 
 ## Limits
 
 - Two US letter scales and Florida's honors and AP weights only. UK, Indian 10-point CGPA, Australian 7-point and other grading systems are not supported.
 - Letter grades only: to turn a percent into a letter, use the [grade calculator](/grade-calculator/).
 - At most 20 courses: enter earlier terms as your GPA so far.
-- No grade replacement for repeated classes, and no mix of quarter and semester credits: convert them to one kind first.
+- No grade replacement for repeated classes.
+- No mix of quarter and semester credits: convert them to one kind first.
 - The calculator does the arithmetic for the scale, credits and levels you choose. Your school's records decide your GPA.
 
 ## Sources
 
 - [Florida Statutes 2026, s. 1003.437, Middle and high school grading system](https://www.flsenate.gov/Laws/Statutes/2026/1003.437) (The Florida Senate; accessed 2026-12-13). Supports: the A to F scale, worth 4 to 0 points.
 - [Rule 6A-1.09953, Statewide Uniform Weighted Grading System in Honors and Articulated Accelerated Courses](https://www.flrules.org/gateway/ruleNo.asp?id=6A-1.09953) (Florida Administrative Code, effective 2026-09-02; accessed 2026-12-13). Supports: 0.5 extra points for honors and 1.0 for AP, IB, AICE and dual enrollment classes on completion, none for an F, and the students it applies to.
-- [Grades and Grade Point Average (GPA)](https://catalog.southernct.edu/undergraduate/grade-policies/grade-system-and-grade-point-average.html) (Southern Connecticut State University, Undergraduate Catalog 2026–2027; accessed 2026-12-13). Supports: the plus and minus scale from A+ 4.0 to D− 0.7, quality points divided by credits, and the grades left out of the GPA.
+- [Grades and Grade Point Average (GPA)](https://catalog.southernct.edu/undergraduate/grade-policies/grade-system-and-grade-point-average.html) (Southern Connecticut State University, Undergraduate Catalog 2026–2027; accessed 2026-12-13). Supports: the plus/minus scale from A+ 4.0 to D− 0.7, quality points divided by credits, and the grades and transfer credits left out of the GPA.
 - [How to Convert Your GPA to a 4.0 Scale](https://bigfuture.collegeboard.org/plan-for-college/college-basics/how-to-convert-gpa-4.0-scale) (BigFuture, College Board; accessed 2026-12-13). Supports: a GPA without credits divides by the number of classes, some schools weight AP and honors classes, and colleges may adjust or remove weighting.
-- [GPA requirement](https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html) (University of California Admissions; accessed 2026-12-13). Supports: 1 extra point for UC-approved honors-level classes, none for a D or an F, at most 8, from 10th and 11th grade courses.
+- [GPA requirement](https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html) (University of California Admissions; accessed 2026-12-13). Supports: 1 extra point per semester of a UC-approved honors-level class, none for a D or an F, at most 8, from 10th and 11th grade courses.
 - [Grading System](https://registrar.uchicago.edu/records/grading/grading-system) (University of Chicago, Office of the Registrar; accessed 2026-12-13). Supports: an A+ worth 4.33 on the Business scale.
 
 ## Your grades stay on your device
