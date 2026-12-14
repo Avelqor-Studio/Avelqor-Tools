@@ -4,6 +4,7 @@
 import ToolPage from "../../components/layout/ToolPage.astro";
 import { loadTaxRates } from "../../data/tax-rates";
 import { type ToolPageProps, toolPaths } from "../../pages/_site-paths";
+import { localeProps } from "../island-props";
 import { islandData } from "./island-data";
 import VatCalculator from "./VatCalculator.svelte";
 
@@ -11,10 +12,12 @@ export const getStaticPaths = () => toolPaths("vat-calculator");
 
 type Props = ToolPageProps;
 
-// The default country's rows and their source, read from the tax rates dataset.
-const data = islandData(await loadTaxRates());
+const { tool, locale } = Astro.props;
+// The default country's rows and their source, read from the tax rates dataset, and on a page in
+// another locale the translations of the dataset's text.
+const props = islandData(await loadTaxRates(), locale);
 ---
 
 <ToolPage {...Astro.props}>
-  <VatCalculator client:warm {data} />
+  <VatCalculator client:warm {...props} {...localeProps(tool, locale)} />
 </ToolPage>

@@ -20,12 +20,14 @@
   import Field from "../../components/core/Field.svelte";
   import { loadTaxRates } from "../../data/tax-rates";
   import {
+    addDeferredUi,
     browserLocale,
     contentFormatters,
     i18nConfig,
     type Locale,
     t,
     toolFormatters,
+    type UiStrings,
   } from "../../i18n";
   import { type CurrencyCode, minorDigits } from "../../lib/finance/currency";
   import { MAX_AMOUNT, RATE_RULE } from "../../lib/finance/vat";
@@ -35,13 +37,13 @@
     ANNOUNCE_MS,
     CUSTOM,
     checkedDate,
-    codec,
     countryChoices,
     countryRows,
     customCurrency,
     DEBOUNCE_MS,
     decodeState,
     evaluate,
+    type DatasetText,
     type FIELDS,
     modeOf,
     NEXT_STEP,
@@ -53,6 +55,7 @@
     type VatDraft,
     type VatFormats,
     type VatRates,
+    vatCodec,
     vatRates,
   } from "./vat-tool";
 
@@ -60,11 +63,20 @@
     /** The default country's rows and their source, read on the server. */
     data: VatRates;
     locale?: Locale;
+    /** The page locale's strings of this tool (`localeStrings`), on pages in another locale. */
+    strings?: UiStrings;
+    /** The translations of the dataset's English text, on pages in another locale. */
+    text?: DatasetText;
   }
 
-  let { data, locale = i18nConfig.defaultLocale }: Props = $props();
+  let { data, locale = i18nConfig.defaultLocale, strings, text }: Props = $props();
+  // An island on a page in another locale registers the strings its page passed it before any
+  // string is read, so it renders and hydrates in the page's language.
+  untrack(() => strings && addDeferredUi(locale, strings));
 
   const uid = $props.id();
+  // The page's default country is the one whose rows it passed.
+  const codec = vatCodec(untrack(() => data.rows[0]?.country ?? ""));
   const defaults = (): VatDraft => ({ ...codec.defaults }) as VatDraft;
   const sync = createFragmentSync(codec);
 
@@ -86,8 +98,11 @@
   const rates = $derived(loadedRates ?? data);
   const loaded = $derived(loadedRates !== null);
   const fallbackCurrency = $derived((data.rows[0]?.currency ?? "GBP") as CurrencyCode);
+  // A page in another locale keeps its own number format; English pages take the browser's.
   const formats = $derived(
-    formatLocale === null ? contentFormatters(locale) : toolFormatters(formatLocale),
+    formatLocale === null
+      ? contentFormatters(locale)
+      : toolFormatters(locale === i18nConfig.defaultLocale ? formatLocale : locale),
   );
   const plain = $derived(formats.number());
   // Percent units ("9.975" means 9.975 %), so "unit" and not "percent", which would print 997.5 %.
@@ -164,7 +179,7 @@
     loading = "loading";
     loadTaxRates().then(
       (dataset) => {
-        loadedRates = vatRates(dataset);
+        loadedRates = vatRates(dataset, undefined, text);
         loading = "idle";
       },
       () => {
@@ -174,7 +189,7 @@
   }
 
   function restore(hash: string): void {
-    const { state, replaced } = decodeState(hash);
+    const { state, replaced } = decodeState(hash, codec);
     draft = { ...state };
     committed = { ...state };
     linkIssues = replaced;
@@ -439,8 +454,8 @@
               },
               locale,
             )}
-            {t("vt.source", {}, locale)}
-            {resultSource.authority}, <a href={resultSource.url}>{resultSource.title}</a>.
+            {t("vt.source", { authority: resultSource.authority }, locale)}
+            <a href={resultSource.url}>{resultSource.title}</a>.
             <span data-result="checked"
               >{t("vt.checked", { date: checkedDate(resultRow.checked, locale) }, locale)}</span
             >

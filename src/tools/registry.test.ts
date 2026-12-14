@@ -396,6 +396,7 @@ describe("siteRoutes", () => {
       "tool markup-calculator",
       "tool profit-margin-calculator",
       "tool roi-calculator",
+      "tool vat-calculator",
       "hub finance",
       "hub business",
     ]);

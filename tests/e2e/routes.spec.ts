@@ -49,7 +49,7 @@ function pages(dir = "dist", prefix = "/"): string[] {
 }
 
 // An Arabic page is built only from reviewed Arabic content: the home, the finance hub
-// and the loan calculator, the business hub and its three tools. No Arabic tools
+// and the loan calculator, the business hub and its four tools. No Arabic tools
 // directory or blog yet.
 test("builds the Arabic pages with reviewed content, and only those", () => {
   built();
@@ -67,6 +67,7 @@ test("builds the Arabic pages with reviewed content, and only those", () => {
     "/ar/markup-calculator/",
     "/ar/profit-margin-calculator/",
     "/ar/roi-calculator/",
+    "/ar/vat-calculator/",
   ]);
 });
 

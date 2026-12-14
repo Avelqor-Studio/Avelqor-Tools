@@ -49,11 +49,11 @@ function frozen(inputs: ExampleInputs): ExampleInputs {
 }
 
 /** The tool's result for its example. Runs compute twice: a pure function returns equal results. */
-function computeResult(tool: ToolMeta, inputs: ExampleInputs): Plain {
+function computeResult(tool: ToolMeta, inputs: ExampleInputs, locale: Locale): Plain {
   const where = `Worked example of "${tool.id}"`;
   const run = (): unknown => {
     try {
-      return tool.example.compute(frozen(inputs));
+      return tool.example.compute(frozen(inputs), locale);
     } catch (error) {
       throw new Error(`${where}: logic.ts threw: ${messageOf(error)}`, { cause: error });
     }
@@ -103,7 +103,7 @@ export function exampleResolver(
   example: ExampleInputs,
   locale: Locale,
 ): ExampleResolver {
-  const result = computeResult(tool, example);
+  const result = computeResult(tool, example, locale);
   const roots = { example, result };
   const formats = tool.example.formats ?? {};
   const { number } = contentFormatters(locale);

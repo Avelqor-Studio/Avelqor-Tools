@@ -1,4 +1,16 @@
-import type { Page } from "@playwright/test";
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
+import type { Locator, Page } from "@playwright/test";
+import {
+  arabicStrings,
+  expectArabicPage,
+  expectToolCards,
+  FSI,
+  hintLineCounts,
+  labelStart,
+  PDI,
+  sar,
+} from "./helpers/arabic";
 import { expect, test } from "./helpers/fixtures";
 import {
   expectFitsNarrowScreen,
@@ -360,4 +372,171 @@ test("makes no request carrying user data; the rates chunk is a plain static fil
 
 test("fits a 360 px screen with no sideways page scroll", async ({ page }) => {
   await expectFitsNarrowScreen(page, PAGE, "#v=1&k=CH&t=reduced-1");
+});
+
+// --- The Arabic page -----------------------------------------------------------------
+// /ar/vat-calculator/ in Arabic, right to left: the UAE's standard rate in AED by default (the
+// page's worked example), every dataset text the island shows in its reviewed Arabic (tax names,
+// rate labels, authorities, source titles marked «(بالإنجليزية)» unless the page is Arabic), a
+// share link that leaves the UAE out, a custom rate in SAR, and the related and next-step cards.
+
+const AR_PAGE = "/ar/vat-calculator/";
+const ar = arabicStrings("ui.vat.ar.json", "ui.ar.json");
+const arText: { names: Record<string, string>; titles: Record<string, string> } = JSON.parse(
+  readFileSync("src/tools/vat-calculator/dataset-text.ar.json", "utf8"),
+);
+/** An amount as the Arabic page writes it: `ar` with Western digits. */
+const arMoney = (code: string, value: number) =>
+  new Intl.NumberFormat("ar", {
+    style: "currency",
+    currency: code,
+    numberingSystem: "latn",
+  }).format(value);
+/** An element's text without format characters (LRM, RLM, FSI, PDI): what the reader sees. */
+const shown = (locator: Locator) =>
+  locator.evaluate((node) =>
+    (node.textContent ?? "")
+      .replace(/\p{Cf}/gu, "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
+const plain = (text: string) =>
+  text
+    .replace(/\p{Cf}/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+const arAmount = (page: Page) => page.getByRole("spinbutton", { name: /^المبلغ/ });
+const arCountry = (page: Page) => page.getByLabel(ar("vt.country"), { exact: true });
+const arRateType = (page: Page) => page.getByLabel(ar("vt.rateType"), { exact: true });
+
+test("server-renders the Arabic worked example: 100 AED plus 5% is 105 AED", async ({
+  request,
+}) => {
+  const html = await (await request.get(AR_PAGE)).text();
+  const value = (key: string) =>
+    plain(new RegExp(`data-result="${key}"[^>]*>([^<]*)<`).exec(html)?.[1] ?? "");
+  expect(value("net")).toBe(plain(arMoney("AED", 100)));
+  expect(value("vat")).toBe(plain(arMoney("AED", 5)));
+  expect(value("gross")).toBe(plain(arMoney("AED", 105)));
+  expect(html).toMatch(/<option value="AE" selected/);
+  expect(html).toContain('<meta name="robots" content="noindex">');
+});
+
+for (const width of [360, 768, 1280] as const) {
+  test.describe(`in Arabic at ${width} px`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+    });
+
+    test("hydrates in Arabic, matches the AED worked example, keeps hints to two lines, passes axe", async ({
+      page,
+    }) => {
+      const problems = await openTool(page, AR_PAGE, "");
+      await expectArabicPage(
+        page,
+        "حساب الضريبة: إضافة ضريبة القيمة المضافة واستخراجها",
+        "حاسبة ضريبة القيمة المضافة",
+      );
+      for (const count of await hintLineCounts(page)) expect(count).toBeLessThanOrEqual(2);
+      await expect(arCountry(page)).toHaveValue("AE");
+      await expect.poll(() => shown(result(page, "gross"))).toBe(plain(arMoney("AED", 105)));
+      await expect
+        .poll(() => shown(result(page, "message")))
+        .toBe(
+          `المبلغ ${plain(arMoney("AED", 100))} مع ضريبة القيمة المضافة بنسبة 5% يساوي ${plain(arMoney("AED", 105))}`,
+        );
+      // The source line: the authority in Arabic, then the translated title as the only link.
+      const source = result(page, "source");
+      await expect
+        .poll(() => shown(source))
+        .toContain(
+          `${ar("vt.source").replace("{authority}", arText.names["Federal Tax Authority (UAE)"] ?? "")} ${arText.titles.VAT}.`,
+        );
+      await expect(source.getByRole("link")).toHaveText(arText.titles.VAT ?? "");
+      const example = page.locator('[data-section="worked-example"]');
+      await expect(example).toContainText(`${FSI}${arMoney("AED", 105)}${PDI}`);
+      await expect(example).not.toContainText("£");
+
+      // The result labels stay inside their row.
+      for (const label of await page.locator(".item dt").all())
+        expect(
+          await label.evaluate((node) => node.scrollWidth - node.clientWidth),
+        ).toBeLessThanOrEqual(0);
+
+      // Related: the Business tools in Arabic, number to words on its English page, marked.
+      await expectToolCards(page, "related", [
+        "/ar/profit-margin-calculator/",
+        "/ar/markup-calculator/",
+        "/ar/break-even-calculator/",
+        "/number-to-words/",
+      ]);
+      await expect(page.locator("section.next-step").getByRole("link")).toHaveAttribute(
+        "href",
+        /^\/ar\/profit-margin-calculator\/#/,
+      );
+      expect(problems).toEqual([]);
+    });
+  });
+}
+
+test("shows Bahrain, Japan and Oman in Arabic: 3-decimal dinar, consumption tax, rate labels", async ({
+  page,
+}) => {
+  await openTool(page, AR_PAGE, "");
+  await page.getByRole("radio", { name: ar("vt.mode.remove"), exact: true }).check();
+  await arAmount(page).fill("105");
+  await arCountry(page).selectOption("BH");
+  // 105 including 10%: VAT 105 × 10 ÷ 110 = 9.545, net 95.455 (fils, three decimals).
+  await expect.poll(() => shown(result(page, "vat"))).toBe(plain(arMoney("BHD", 9.545)));
+  await expect.poll(() => shown(result(page, "net"))).toBe(plain(arMoney("BHD", 95.455)));
+  const source = result(page, "source");
+  // The Bahrain page is in Arabic, so its title has no language mark.
+  await expect(source.getByRole("link")).toHaveText(arText.titles["VAT FAQs (Arabic)"] ?? "");
+  await expect
+    .poll(() => shown(source))
+    .toContain(arText.names["National Bureau for Revenue (Bahrain)"]);
+  await expect.poll(() => shown(source)).not.toContain("(بالإنجليزية)");
+
+  await arCountry(page).selectOption("JP");
+  // The country's hint names its tax, isolated inside the sentence.
+  await expect
+    .poll(() => shown(page.locator("p.hint", { hasText: "ضريبة الاستهلاك" })))
+    .toBe("نوع الضريبة: ضريبة الاستهلاك (الوطنية والمحلية)");
+  await arRateType(page).selectOption("reduced-1");
+  const label =
+    "Food and drink excluding alcoholic drink and dining out; newspapers issued twice a week or more, by subscription";
+  await expect(page.getByText(arText.names[label] ?? label, { exact: true })).toBeVisible();
+  await expect.poll(() => shown(page.locator(".item dt").nth(1))).toBe("ضريبة الاستهلاك بنسبة 8%");
+
+  await arCountry(page).selectOption("OM");
+  await arRateType(page).selectOption("zero");
+  const zero = "For example, exports, essential goods (513 items) and international transport";
+  await expect(page.getByText(arText.names[zero] ?? zero, { exact: true })).toBeVisible();
+  // 105 rial at the zero rate: no VAT, in thousandths (baisa).
+  await expect.poll(() => shown(result(page, "vat"))).toBe(plain(arMoney("OMR", 0)));
+  // No English text anywhere, in the island included.
+  await expectArabicPage(
+    page,
+    "حساب الضريبة: إضافة ضريبة القيمة المضافة واستخراجها",
+    "حاسبة ضريبة القيمة المضافة",
+  );
+});
+
+test("leaves the UAE out of an Arabic share link, restores another country, works out a custom rate in SAR", async ({
+  page,
+}) => {
+  await openTool(page, AR_PAGE, "");
+  await arAmount(page).fill("200");
+  await expect.poll(() => fragment(page)).toEqual({ v: "1", a: "200" });
+  await openTool(page, AR_PAGE, "#v=1&k=GB");
+  await expect(arCountry(page)).toHaveValue("GB");
+  await expect.poll(() => shown(result(page, "gross"))).toBe(plain(arMoney("GBP", 120)));
+
+  await arCountry(page).selectOption("custom");
+  await page.getByRole("spinbutton", { name: labelStart(ar("vt.rate")) }).fill("8.875");
+  const currency = page.getByLabel(ar("ln.currency"), { exact: true });
+  await currency.focus();
+  await currency.selectOption("SAR");
+  await expect.poll(() => shown(result(page, "vat"))).toBe(plain(sar.format(8.88)));
+  await expect(result(page, "source")).toHaveText(ar("vt.custom"));
 });

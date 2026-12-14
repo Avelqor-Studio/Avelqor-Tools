@@ -52,9 +52,10 @@ function people(value: unknown): Record<string, unknown>[] {
 }
 
 test("there are Arabic pages to check", () => {
-  expect(arPages.length).toBeGreaterThanOrEqual(9);
+  expect(arPages.length).toBeGreaterThanOrEqual(10);
   expect(arPages).toContain("ar/roi-calculator/index.html");
   expect(arPages).toContain("ar/compound-interest-calculator/index.html");
+  expect(arPages).toContain("ar/vat-calculator/index.html");
 });
 
 test("ar/compound-interest-calculator/: the chart description has its amounts and no doubled period", () => {

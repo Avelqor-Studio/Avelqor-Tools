@@ -40,6 +40,7 @@ const ARABIC_TWINS: Readonly<Record<string, string>> = {
   "/ar/markup-calculator/": "/markup-calculator/",
   "/ar/profit-margin-calculator/": "/profit-margin-calculator/",
   "/ar/roi-calculator/": "/roi-calculator/",
+  "/ar/vat-calculator/": "/vat-calculator/",
 };
 
 /** LRM, RLM, ALM, U+202A–U+202E and U+2066–U+2069: never in JSON-LD (src/lib/schema). */
@@ -80,16 +81,16 @@ test("the sitemap lists exactly the built indexable pages, the 404 and fixtures 
 
 test("builds exactly the reviewed Arabic pages", () => {
   expect(builtPages.filter((path) => path.startsWith("/ar/"))).toEqual(
-    [...Object.keys(ARABIC_TWINS), ...HELD].toSorted(),
+    Object.keys(ARABIC_TWINS).toSorted(),
   );
 });
 
-test("holds no Arabic page out of search once the ROI and compound interest pages are approved", async ({
+test("holds a published Arabic page out of search until it is approved", async ({
   page,
   request,
 }) => {
-  // Empty: every enabled locale is indexed.
-  expect(HELD).toEqual([]);
+  // Only the Arabic VAT calculator may be held, until its review is approved.
+  for (const arabic of HELD) expect(arabic).toBe("/ar/vat-calculator/");
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const arabic of HELD) {
     const english = arabic.slice("/ar".length);
@@ -113,6 +114,7 @@ test("indexes the approved Arabic pages, with hreflang both ways", async ({ page
   expect(i18nConfig.noindex).toEqual([]);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const [arabic, english] of Object.entries(ARABIC_TWINS)) {
+    if (inNoindexLocale(arabic)) continue;
     // In the sitemap, so IndexNow sends it after the merge: with its copy's `updated` date as
     // lastmod; a home page has no such date, as on `/` (src/pages/sitemap.xml.ts).
     const lastmod = arabic === "/ar/" ? "" : "<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>";

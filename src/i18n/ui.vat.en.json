@@ -27,7 +27,7 @@
   "vt.message.remove": "{gross} including {rate} {tax} is {net} before {tax}.",
   "vt.rounding": "The {tax} amount is rounded half up to the smallest unit of the currency, so the net amount and the {tax} add up exactly to the gross amount.",
   "vt.source.rate": "{taxName}, {type}: {rate}.",
-  "vt.source": "Source:",
+  "vt.source": "Source: {authority},",
   "vt.checked": "Rates checked {date}.",
   "vt.crossCheck": "Cross-checked against the European Commission's Taxes in Europe Database (TEDB).",
   "vt.custom": "Custom rate: the rate you entered. It is not checked against any source.",

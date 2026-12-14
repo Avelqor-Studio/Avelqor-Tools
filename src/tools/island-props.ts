@@ -17,6 +17,7 @@ export const LOCALIZED_ISLANDS: ReadonlySet<string> = new Set([
   "markup-calculator",
   "break-even-calculator",
   "roi-calculator",
+  "vat-calculator",
 ]);
 
 /**
