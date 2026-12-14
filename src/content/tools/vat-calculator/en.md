@@ -5,7 +5,7 @@ h1: "VAT Calculator"
 subtitle: "Add VAT to a net price or take it out of a gross price, at a country's official rate or at your own."
 primaryKeyword: "vat calculator"
 directAnswer: "To add VAT at the UK standard rate of {{result.uk.rate}}, multiply the net price by {{result.uk.multiplier}}, so {{result.add.net}} becomes {{result.add.gross}}. To remove VAT, divide the gross price by {{result.uk.multiplier}}, so {{result.remove.gross}} becomes {{result.remove.net}} again. This VAT calculator does both, at the rate of any country it lists or at a rate you enter."
-updated: 2026-12-04
+updated: 2026-12-14
 example:
   mode: "add"
   amount: 100
@@ -45,7 +45,7 @@ faq:
   - q: "Where do the rates come from, and how up to date are they?"
     a: "Each rate is copied from an official page or data service, and the lines it was read from are kept as evidence. EU rates come from the European Commission's Your Europe table and are kept only when the Commission's Taxes in Europe Database lists the same rate. Under the result, the calculator links to the source of the rate you chose and shows the date its rates were last checked. They are checked again every quarter."
   - q: "How does the calculator round VAT?"
-    a: "It works out the VAT exactly and rounds only the VAT amount, half up, to the smallest unit of the currency: a cent or a penny, a whole yen, or a thousandth for currencies with three decimal places such as the Bahraini dinar. The amount you entered stays as it is, and the third figure is that amount plus or minus the VAT, so the net amount and the VAT always add up to the gross amount. Your tax authority may have its own rules for rounding VAT on an invoice, so check them before you issue one."
+    a: "It works out the VAT exactly and rounds only the VAT amount, half up, to the smallest unit of the currency: a cent or a penny, a whole yen, or a thousandth for currencies with three decimal places such as the Bahraini dinar and the Omani rial. The amount you entered stays as it is, and the third figure is that amount plus or minus the VAT, so the net amount and the VAT always add up to the gross amount. Your tax authority may have its own rules for rounding VAT on an invoice, so check them before you issue one."
   - q: "Can I use this calculator for US sales tax?"
     a: "No. There are no US rates here. In the United States, most states and municipalities charge a sales tax, each at its own percentages, and some items are taxed at a different rate or not at all. This page covers value added taxes only. You can still enter any percentage as a custom rate to add it to a price."
 ---
@@ -109,6 +109,7 @@ Rates (each country's rates as read on the date given):
 - [{{result.sources.isSkatturinn.title}}](https://www.skatturinn.is/english/companies/value-added-tax/) ({{result.sources.isSkatturinn.authority}}; rates checked {{result.sources.isSkatturinn.checked}}).
 - [{{result.sources.aeFta.title}}](https://tax.gov.ae/en/taxes/vat.aspx) ({{result.sources.aeFta.authority}}; rates checked {{result.sources.aeFta.checked}}).
 - [{{result.sources.bhNbr.title}}](https://www.nbr.gov.bh/vat_faqs) ({{result.sources.bhNbr.authority}}; rates checked {{result.sources.bhNbr.checked}}).
+- [{{result.sources.omTaxAuthority.title}}](https://tms.taxoman.gov.om/portal/tax-rate) ({{result.sources.omTaxAuthority.authority}}; rates checked {{result.sources.omTaxAuthority.checked}}).
 - [{{result.sources.jpNta.title}}](https://www.nta.go.jp/english/taxes/consumption_tax/01.htm) ({{result.sources.jpNta.authority}}; rates checked {{result.sources.jpNta.checked}}).
 
 Other facts on this page:

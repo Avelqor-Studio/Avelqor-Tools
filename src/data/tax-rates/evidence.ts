@@ -3,7 +3,14 @@
 // by `scripts/tax-rates-evidence.ts` (date, final URL, SHA-256, size), `---`, then the lines kept
 // verbatim from the source as text. Used by the capture script and the tests; never by a page.
 
-type EvidenceMethod = "page" | "tedb-soap";
+/**
+ * "page" and "tedb-soap" are captured by the script. "browser": a person read the page in a
+ * browser and pasted its text, because the page is rendered by script or the host refuses
+ * automated clients; the capture record is
+ * the day it was read and the SHA-256 and size of the pasted text, and the script leaves the file
+ * alone (re-check it by hand).
+ */
+type EvidenceMethod = "page" | "tedb-soap" | "browser";
 
 export interface EvidenceHeader {
   url: string;
@@ -56,8 +63,10 @@ export function parseEvidence(text: string): Evidence {
     else throw new Error(`unknown header key: ${key}`);
   }
   if (header.url === undefined) throw new Error("no url");
-  if (header.method !== "page" && header.method !== "tedb-soap")
-    throw new Error(`method must be "page" or "tedb-soap", not ${String(header.method)}`);
+  if (header.method !== "page" && header.method !== "tedb-soap" && header.method !== "browser")
+    throw new Error(
+      `method must be "page", "tedb-soap" or "browser", not ${String(header.method)}`,
+    );
   const lines = normalized
     .slice(split + 5)
     .split("\n")

@@ -242,6 +242,24 @@ describe("tax rates evidence trail", () => {
     }
   });
 
+  // Captured files keep only matching lines by construction; lines copied from a browser are
+  // checked here, so each kept line matches a pattern and each pattern keeps a line.
+  it.each([...evidence].filter(([, file]) => file.header.method === "browser"))(
+    "%s: browser lines and keep patterns match each other",
+    (_, file) => {
+      for (const line of file.lines)
+        expect(
+          file.keep.some((rx) => rx.test(line)),
+          line,
+        ).toBe(true);
+      for (const rx of file.keep)
+        expect(
+          file.lines.some((line) => rx.test(line)),
+          String(rx),
+        ).toBe(true);
+    },
+  );
+
   // The dataset's core rule: every number traces to a line read from its official source.
   it.each(
     dataset.rates.map(
@@ -319,6 +337,9 @@ describe("tax rates evidence trail", () => {
     expect(() => parseEvidence("url: https://example.org\nmethod: page\n")).toThrow('"---"');
     expect(() => parseEvidence("method: page\n---\nx\n")).toThrow("no url");
     expect(() => parseEvidence("url: https://a.b\nmethod: pdf\n---\nx\n")).toThrow("method");
+    expect(parseEvidence("url: https://a.b\nmethod: browser\n---\nx\n").header.method).toBe(
+      "browser",
+    );
     const parsed = parseEvidence(
       "# note\r\nurl: https://a.b\r\nmethod: page\r\nkeep: ^A\r\nbytes: 12\r\n---\r\nA 5%\r\n",
     );
@@ -381,7 +402,7 @@ describe("tax rates coverage", () => {
 
   it("covers every country, province and state whose official source could be read", () => {
     expect(countries(dataset.rates)).toEqual(
-      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG", "US"].sort(),
+      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "OM", "SG", "US"].sort(),
     );
     const subdivisions = (country: string) =>
       dataset.rates
@@ -401,7 +422,7 @@ describe("tax rates coverage", () => {
     expect(subdivisions("US")).toEqual(
       "AL CA DC IA MD ME MI NC ND NJ NV OH PA SC SD TN".split(" ").map((state) => `US-${state}`),
     );
-    expect(dataset.rates).toHaveLength(125);
+    expect(dataset.rates).toHaveLength(127);
   });
 
   it("keeps rates the two EU sources disagree on, and territories, out (Excluded)", () => {

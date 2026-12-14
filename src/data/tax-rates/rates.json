@@ -50,6 +50,12 @@
       "url": "https://www.nbr.gov.bh/vat_faqs",
       "method": "page"
     },
+    "om-tax-authority": {
+      "authority": "Tax Authority (Oman)",
+      "title": "Tax Rates",
+      "url": "https://tms.taxoman.gov.om/portal/tax-rate",
+      "method": "page"
+    },
     "au-legislation": {
       "authority": "Federal Register of Legislation (Australian Government)",
       "title": "A New Tax System (Goods and Services Tax) Act 1999, compilation from 2026-01-01, section 9-70",
@@ -1661,6 +1667,31 @@
       "source": "bh-nbr",
       "checked": "2026-11-30",
       "excerpt": "النسبة الأساسية (10%):"
+    },
+    {
+      "country": "OM",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "OMR",
+      "rateType": "standard",
+      "rate": "5",
+      "source": "om-tax-authority",
+      "checked": "2026-12-14",
+      "excerpt": "Basic rate: 5% applied on most goods and services"
+    },
+    {
+      "country": "OM",
+      "level": "national",
+      "tax": "vat",
+      "taxName": "Value added tax",
+      "currency": "OMR",
+      "rateType": "zero",
+      "rate": "0",
+      "label": "For example, exports, essential goods (513 items) and international transport",
+      "source": "om-tax-authority",
+      "checked": "2026-12-14",
+      "excerpt": "Zero rate (0%) for certain goods and services, such as: Exports Essential goods (513 items) International transport"
     },
     {
       "country": "AU",
