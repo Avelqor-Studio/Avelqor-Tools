@@ -1,0 +1,10 @@
+# Ohio Department of Taxation: "Sales and Use Tax".
+url: https://tax.ohio.gov/business/sales-and-use-tax
+method: page
+keep: ^Counties and regional transit authorities in Ohio can add sales tax
+retrieved: 2026-12-14
+final-url: https://tax.ohio.gov/business/sales-and-use-tax
+sha256: 5e6d9ff3a571815ee42a6787e5018a41bbed71bd53caafbead80c404340bb617
+bytes: 422395
+---
+Counties and regional transit authorities in Ohio can add sales tax in small increments (multiples of 0.05%) up to a maximum of 3 percent. When combined with the state rate—which is 5.75 percent—the overall tax rate (state, local, and transit) cannot exceed 8.75 percent. Below are the current Sales and Use Tax rates for each county.

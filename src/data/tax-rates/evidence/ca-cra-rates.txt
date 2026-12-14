@@ -1,0 +1,21 @@
+# Canada Revenue Agency (canada.ca): "GST/HST calculator (and rates)".
+url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html
+method: page
+keep: ^(Province|New Brunswick|Newfoundland and Labrador|Nova Scotia|Ontario|Prince Edward Island) \|
+retrieved: 2026-12-14
+final-url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html
+sha256: 8044ab318fdfa8b04f1c5e7e3f0ef534b31acef6dbbcd79b686003bf606dea07
+bytes: 59854
+---
+Province | GST and HST | PST |
+New Brunswick | 15% | N/A |
+Newfoundland and Labrador | 15% | N/A |
+Nova Scotia | 14% | N/A |
+Ontario | 13% | N/A |
+Prince Edward Island | 15% | N/A |
+Province | On or after April 1, 2025 | October 1, 2016 to March 31, 2025 | July 1, 2016 to September 30, 2016 | April 1, 2013 to June 30, 2016 |
+New Brunswick | 15% | 15% | 13% | 13% |
+Newfoundland and Labrador | 15% | 15% | 15% | 13% |
+Nova Scotia | 14% | 15% | 15% | 15% |
+Ontario | 13% | 13% | 13% | 13% |
+Prince Edward Island | 15% | 15% | 14% | 14% |

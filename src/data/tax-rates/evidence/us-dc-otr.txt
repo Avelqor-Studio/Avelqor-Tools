@@ -1,0 +1,10 @@
+# District of Columbia Office of Tax and Revenue: "Notice of Oct. 1, 2026, Tax Changes".
+url: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes
+method: page
+keep: ^General Tax Rate Increase Delay
+retrieved: 2026-12-14
+final-url: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes
+sha256: f399a5f7b369ad6d7229d437860edbfa531512ebb9c7aa66fe571e9aaa974643
+bytes: 106956
+---
+General Tax Rate Increase Delay: The District’s general sales and use tax rate will remain 6.0% through Sept. 30, 2027. The rate will increase to 7.0% beginning Oct. 1, 2027.

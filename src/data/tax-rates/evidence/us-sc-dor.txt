@@ -1,0 +1,10 @@
+# South Carolina Department of Revenue: "Sales Tax".
+url: https://dor.sc.gov/sales-use-tax-index/sales-tax
+method: page
+keep: ^Sales Tax is imposed on the sale of goods
+retrieved: 2026-12-14
+final-url: https://dor.sc.gov/sales-use-tax-index/sales-tax
+sha256: 75cef4c86eafc387142b2a4d1663417cbd88ce77818a5332080bcb90d8f589bd
+bytes: 192393
+---
+Sales Tax is imposed on the sale of goods and certain services in South Carolina. The statewide Sales & Use Tax rate is 6%. Generally, all retail sales are subject to the Sales Tax.

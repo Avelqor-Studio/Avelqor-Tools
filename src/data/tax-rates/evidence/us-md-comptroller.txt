@@ -1,0 +1,10 @@
+# Comptroller of Maryland: "Business Tax Tip #8: Calculating Maryland's Sales and Use Tax".
+url: https://www.marylandcomptroller.gov/legal-library/btt-8-jan-31-2022.html
+method: page
+keep: ^The Maryland sales and use tax rate is
+retrieved: 2026-12-14
+final-url: https://www.marylandcomptroller.gov/legal-library/btt-8-jan-31-2022.html
+sha256: b6e7942361c87da41f0df9fa1e68c35be30d5e7f02e4bfd6c6d79aac9bfc867b
+bytes: 104112
+---
+The Maryland sales and use tax rate is 6% on taxable sales. The 6% sales and use tax is imposed on 60% of the price of new modular buildings or new mobile homes. There are no general local sales taxes in Maryland.

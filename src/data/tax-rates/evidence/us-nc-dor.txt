@@ -1,0 +1,11 @@
+# North Carolina Department of Revenue: "Historical Total General State, Local, and Transit Sales and Use Tax Rates".
+url: https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/historical-total-general-state-local-and-transit-sales-and-use-tax-rates
+method: page
+keep: ^(Effective Dates \| State Rate \||7\/1\/2011 – Current \|)
+retrieved: 2026-12-14
+final-url: https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/historical-total-general-state-local-and-transit-sales-and-use-tax-rates
+sha256: dd3aeb37fd56b1559b6eb4e0014087ead3cd3bf8c24527654275aa56e8bc35f6
+bytes: 173141
+---
+Effective Dates | State Rate |
+7/1/2011 – Current | 4.75% |

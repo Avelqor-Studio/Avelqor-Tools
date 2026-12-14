@@ -1,0 +1,10 @@
+# Alabama Department of Revenue: "What are the state sales tax rates?".
+url: https://www.revenue.alabama.gov/faqs/what-are-the-state-sales-tax-rates/
+method: page
+keep: ^4% of the gross proceeds of sales
+retrieved: 2026-12-14
+final-url: https://www.revenue.alabama.gov/faqs/what-are-the-state-sales-tax-rates/
+sha256: 789b2a5223a3824a4a1717d217b7481e1d6628115f4686af8c1536c8b488344e
+bytes: 316253
+---
+4% of the gross proceeds of sales of all tangible personal property, other than that listed previously and specifically exempted by law, and the gross receipts from places of entertainment or amusements.

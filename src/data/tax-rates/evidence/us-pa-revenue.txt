@@ -1,0 +1,10 @@
+# Pennsylvania Department of Revenue: "Sales, Use and Hotel Occupancy Tax".
+url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax
+method: page
+keep: ^The Pennsylvania sales tax rate is [^<]*$
+retrieved: 2026-12-14
+final-url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax
+sha256: 49d6d49925b6ba2e42ea6f4561e0467a0de4fa3cf4f908dccb6a5e70f6445870
+bytes: 454167
+---
+The Pennsylvania sales tax rate is 6 percent. By law, a 1 percent local tax is added to purchases made in Allegheny County, and 2 percent local tax is added to purchases made in Philadelphia.

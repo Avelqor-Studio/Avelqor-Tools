@@ -67,6 +67,12 @@ export interface TaxRate {
   effective?: TaxDate;
   /** An official, already-legislated change, where the source gives one. */
   scheduled?: TaxDate & { rate: string };
+  /**
+   * The row is the state's base rate only: county, city and district taxes, where a place levies
+   * them, come on top and are not in the dataset. Set on every US state row, so a page never shows
+   * the base rate as the total a buyer pays.
+   */
+  localTaxesExcluded?: true;
   /** Key in `sources`. */
   source: string;
   /** "Rates checked": the day the source was read, "YYYY-MM-DD". */
@@ -176,6 +182,12 @@ function validateRate(
     issues.push(...validateDate(row["effective"], `${at}.effective`, false));
   if (row["scheduled"] !== undefined)
     issues.push(...validateDate(row["scheduled"], `${at}.scheduled`, true));
+  const local = row["localTaxesExcluded"];
+  if (local !== undefined && local !== true) issues.push(`${at}.localTaxesExcluded: not true`);
+  else if (local === true && level === "national")
+    issues.push(`${at}.localTaxesExcluded: set on a national row`);
+  else if (local === undefined && country === "US" && level === "state")
+    issues.push(`${at}.localTaxesExcluded: missing on a US state row`);
   if (!isText(row["source"])) issues.push(`${at}.source: missing`);
   else if (!(row["source"] in sources))
     issues.push(`${at}.source: "${row["source"]}" is not in sources`);

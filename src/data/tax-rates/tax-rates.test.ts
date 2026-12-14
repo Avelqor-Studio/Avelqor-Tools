@@ -167,6 +167,19 @@ describe("tax rates schema", () => {
     expect(issues).toContain(`rates[${data.rates.indexOf(gb)}].subdivision: set on a national row`);
   });
 
+  it("flags every US state row as excluding local taxes, and no national row", () => {
+    const data = clone();
+    const tn = data.rates.find((row) => row.subdivision === "US-TN");
+    const gb = data.rates.find((row) => row.country === "GB");
+    if (tn === undefined || gb === undefined) throw new Error("no US-TN or GB");
+    delete tn.localTaxesExcluded;
+    gb.localTaxesExcluded = true;
+    expect(validateTaxRates(data)).toEqual([
+      `rates[${data.rates.indexOf(gb)}].localTaxesExcluded: set on a national row`,
+      `rates[${data.rates.indexOf(tn)}].localTaxesExcluded: missing on a US state row`,
+    ]);
+  });
+
   it("rejects a cross-check against the row's own source, and an incomplete scheduled change", () => {
     const data = clone();
     const row = first(data);
@@ -351,12 +364,28 @@ describe("tax rates coverage", () => {
 
   it("covers the countries and provinces of blocks 1 to 4 that could be verified", () => {
     expect(countries(dataset.rates)).toEqual(
-      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG"].sort(),
+      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG", "US"].sort(),
     );
-    expect(
-      dataset.rates.filter((row) => row.level !== "national").map((row) => row.subdivision),
-    ).toEqual(["CA-MB", "CA-SK"]);
-    expect(dataset.rates).toHaveLength(104);
+    const subdivisions = (country: string) =>
+      dataset.rates
+        .filter((row) => row.country === country && row.level !== "national")
+        .map((row) => row.subdivision)
+        .sort();
+    expect(subdivisions("CA")).toEqual([
+      "CA-MB",
+      "CA-NB",
+      "CA-NL",
+      "CA-NS",
+      "CA-ON",
+      "CA-PE",
+      "CA-SK",
+    ]);
+    // The states whose revenue department page could be read when the data was captured.
+    expect(subdivisions("US")).toEqual(
+      "AL CA DC IA MD ME MI NC ND NJ NV OH PA SC SD TN".split(" ").map((state) => `US-${state}`),
+    );
+    expect(dataset.rates.every((row) => row.country !== "US" || row.localTaxesExcluded)).toBe(true);
+    expect(dataset.rates).toHaveLength(125);
   });
 
   it("keeps rates the two EU sources disagree on, and territories, out (Excluded)", () => {

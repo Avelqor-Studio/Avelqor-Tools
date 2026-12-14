@@ -1,0 +1,10 @@
+# Iowa Department of Revenue: "Sales & Use Tax Guide".
+url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide
+method: page
+keep: ^The state sales tax and use tax rates are the same
+retrieved: 2026-12-14
+final-url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide
+sha256: dd16de3641a17c886f9a6818a3dccccd09af349e5252c770a496d149f4793e9d
+bytes: 263886
+---
+The state sales tax and use tax rates are the same. The rate is 6%.
