@@ -167,16 +167,29 @@ describe("tax rates schema", () => {
     expect(issues).toContain(`rates[${data.rates.indexOf(gb)}].subdivision: set on a national row`);
   });
 
-  it("flags every US state row as excluding local taxes, and no national row", () => {
+  it("requires localTaxes on every US state row only, with an excerpt for added or none", () => {
     const data = clone();
-    const tn = data.rates.find((row) => row.subdivision === "US-TN");
-    const gb = data.rates.find((row) => row.country === "GB");
-    if (tn === undefined || gb === undefined) throw new Error("no US-TN or GB");
-    delete tn.localTaxesExcluded;
-    gb.localTaxesExcluded = true;
+    const find = (subdivision: string) => {
+      const row = data.rates.find((candidate) => candidate.subdivision === subdivision);
+      if (row === undefined) throw new Error(`no ${subdivision}`);
+      return row;
+    };
+    const tn = find("US-TN");
+    const md = find("US-MD");
+    const al = find("US-AL");
+    const mb = find("CA-MB");
+    delete tn.localTaxes;
+    delete tn.localTaxesExcerpt;
+    delete md.localTaxesExcerpt;
+    al.localTaxesExcerpt = "4% of the gross proceeds";
+    mb.localTaxes = "none";
+    mb.localTaxesExcerpt = "x";
+    const at = (row: TaxRate) => `rates[${data.rates.indexOf(row)}]`;
     expect(validateTaxRates(data)).toEqual([
-      `rates[${data.rates.indexOf(gb)}].localTaxesExcluded: set on a national row`,
-      `rates[${data.rates.indexOf(tn)}].localTaxesExcluded: missing on a US state row`,
+      `${at(mb)}.localTaxes: set on a row that is not a US state`,
+      `${at(al)}.localTaxesExcerpt: required with "added" or "none", and only then`,
+      `${at(md)}.localTaxesExcerpt: required with "added" or "none", and only then`,
+      `${at(tn)}.localTaxes: missing on a US state row`,
     ]);
   });
 
@@ -248,6 +261,10 @@ describe("tax rates evidence trail", () => {
         );
         expect(statesRate(row.crossCheck.excerpt, row.rate)).toBe(true);
       }
+      if (row.localTaxesExcerpt !== undefined)
+        expect(evidenceText(source)).toContain(collapse(row.localTaxesExcerpt));
+      if (row.scheduled !== undefined)
+        expect(statesRate(row.scheduled.excerpt, row.scheduled.rate)).toBe(true);
       for (const dated of [row.effective, row.scheduled])
         if (dated !== undefined) {
           expect(evidenceText(source)).toContain(collapse(dated.excerpt));
@@ -362,7 +379,7 @@ describe("tax rates coverage", () => {
     expect(eu.every((row) => row.crossCheck?.source === "eu-tedb")).toBe(true);
   });
 
-  it("covers the countries and provinces of blocks 1 to 4 that could be verified", () => {
+  it("covers every country, province and state whose official source could be read", () => {
     expect(countries(dataset.rates)).toEqual(
       [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG", "US"].sort(),
     );
@@ -384,7 +401,6 @@ describe("tax rates coverage", () => {
     expect(subdivisions("US")).toEqual(
       "AL CA DC IA MD ME MI NC ND NJ NV OH PA SC SD TN".split(" ").map((state) => `US-${state}`),
     );
-    expect(dataset.rates.every((row) => row.country !== "US" || row.localTaxesExcluded)).toBe(true);
     expect(dataset.rates).toHaveLength(125);
   });
 

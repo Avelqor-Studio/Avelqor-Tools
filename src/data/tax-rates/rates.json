@@ -1804,7 +1804,7 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "4",
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-al-revenue",
       "checked": "2026-12-14",
       "excerpt": "4% of the gross proceeds of sales of all tangible personal property"
@@ -1818,7 +1818,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "7.25",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "In most areas of California, local jurisdictions have added district taxes that increase the tax owed by a seller.",
       "source": "us-ca-cdtfa",
       "checked": "2026-12-14",
       "excerpt": "The statewide tax rate is 7.25%."
@@ -1837,7 +1838,7 @@
         "rate": "7",
         "excerpt": "The rate will increase to 7.0% beginning Oct. 1, 2027."
       },
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-dc-otr",
       "checked": "2026-12-14",
       "excerpt": "The District’s general sales and use tax rate will remain 6.0% through Sept. 30, 2027."
@@ -1851,7 +1852,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "In addition to the state sales tax, most local jurisdictions impose a local option sales tax.",
       "source": "us-ia-revenue",
       "checked": "2026-12-14",
       "excerpt": "The state sales tax and use tax rates are the same. The rate is 6%."
@@ -1865,7 +1867,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6",
-      "localTaxesExcluded": true,
+      "localTaxes": "none",
+      "localTaxesExcerpt": "There are no general local sales taxes in Maryland.",
       "source": "us-md-comptroller",
       "checked": "2026-12-14",
       "excerpt": "The Maryland sales and use tax rate is 6% on taxable sales."
@@ -1879,7 +1882,7 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "5.5",
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-me-revenue",
       "checked": "2026-12-14",
       "excerpt": "Rate Type | Effective 10/01/2013 | Effective 01/01/2016 | Effective 10/01/2019 | Effective 01/01/2026 | General Sales | 5.5% | 5.5% | 5.5% | 5.5% |"
@@ -1893,7 +1896,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6",
-      "localTaxesExcluded": true,
+      "localTaxes": "none",
+      "localTaxesExcerpt": "Michigan does not allow city or local units to impose sales tax.",
       "source": "us-mi-treasury",
       "checked": "2026-12-14",
       "excerpt": "are required to remit a 6% sales tax on the total price of their taxable retail sales to the State of Michigan."
@@ -1911,7 +1915,7 @@
         "date": "2011-07-01",
         "excerpt": "7/1/2011 – Current | 4.75% |"
       },
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-nc-dor",
       "checked": "2026-12-14",
       "excerpt": "Effective Dates | State Rate | 7/1/2011 – Current | 4.75% |"
@@ -1925,7 +1929,7 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "5",
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-nd-tax",
       "checked": "2026-12-14",
       "excerpt": "The North Dakota sales tax rate is 5% for most retail sales."
@@ -1943,7 +1947,7 @@
         "date": "2018-01-01",
         "excerpt": "Sales Tax is to be charged at the rate of 6.625% on January 1, 2018."
       },
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-nj-taxation",
       "checked": "2026-12-14",
       "excerpt": "Sales Tax is to be charged at the rate of 6.625% on January 1, 2018."
@@ -1957,7 +1961,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6.85",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "However, local jurisdictions can add additional taxes, which can make the total sales tax rate vary significantly from one area to another.",
       "source": "us-nv-tax",
       "checked": "2026-12-14",
       "excerpt": "The base state sales tax rate in Nevada is 6.85%."
@@ -1971,7 +1976,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "5.75",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "Counties and regional transit authorities in Ohio can add sales tax",
       "source": "us-oh-tax",
       "checked": "2026-12-14",
       "excerpt": "When combined with the state rate—which is 5.75 percent—"
@@ -1985,7 +1991,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "By law, a 1 percent local tax is added to purchases made in Allegheny County, and 2 percent local tax is added to purchases made in Philadelphia.",
       "source": "us-pa-revenue",
       "checked": "2026-12-14",
       "excerpt": "The Pennsylvania sales tax rate is 6 percent."
@@ -1999,7 +2006,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "6",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "Counties may impose an additional 1% local sales tax if voters in that county approve the tax.",
       "source": "us-sc-dor",
       "checked": "2026-12-14",
       "excerpt": "The statewide Sales & Use Tax rate is 6%."
@@ -2013,7 +2021,7 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "4.2",
-      "localTaxesExcluded": true,
+      "localTaxes": "not-stated",
       "source": "us-sd-dor",
       "checked": "2026-12-14",
       "excerpt": "The South Dakota sales tax and use tax rates are 4.2%."
@@ -2027,7 +2035,8 @@
       "currency": "USD",
       "rateType": "standard",
       "rate": "7",
-      "localTaxesExcluded": true,
+      "localTaxes": "added",
+      "localTaxesExcerpt": "The local tax rate varies by county and/or city.",
       "source": "us-tn-revenue",
       "checked": "2026-12-14",
       "excerpt": "The general state tax rate is 7%."
