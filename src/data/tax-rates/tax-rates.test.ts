@@ -167,6 +167,32 @@ describe("tax rates schema", () => {
     expect(issues).toContain(`rates[${data.rates.indexOf(gb)}].subdivision: set on a national row`);
   });
 
+  it("requires localTaxes on every US state row only, with an excerpt for added or none", () => {
+    const data = clone();
+    const find = (subdivision: string) => {
+      const row = data.rates.find((candidate) => candidate.subdivision === subdivision);
+      if (row === undefined) throw new Error(`no ${subdivision}`);
+      return row;
+    };
+    const tn = find("US-TN");
+    const md = find("US-MD");
+    const al = find("US-AL");
+    const mb = find("CA-MB");
+    delete tn.localTaxes;
+    delete tn.localTaxesExcerpt;
+    delete md.localTaxesExcerpt;
+    al.localTaxesExcerpt = "4% of the gross proceeds";
+    mb.localTaxes = "none";
+    mb.localTaxesExcerpt = "x";
+    const at = (row: TaxRate) => `rates[${data.rates.indexOf(row)}]`;
+    expect(validateTaxRates(data)).toEqual([
+      `${at(mb)}.localTaxes: set on a row that is not a US state`,
+      `${at(al)}.localTaxesExcerpt: required with "added" or "none", and only then`,
+      `${at(md)}.localTaxesExcerpt: required with "added" or "none", and only then`,
+      `${at(tn)}.localTaxes: missing on a US state row`,
+    ]);
+  });
+
   it("rejects a cross-check against the row's own source, and an incomplete scheduled change", () => {
     const data = clone();
     const row = first(data);
@@ -235,6 +261,10 @@ describe("tax rates evidence trail", () => {
         );
         expect(statesRate(row.crossCheck.excerpt, row.rate)).toBe(true);
       }
+      if (row.localTaxesExcerpt !== undefined)
+        expect(evidenceText(source)).toContain(collapse(row.localTaxesExcerpt));
+      if (row.scheduled !== undefined)
+        expect(statesRate(row.scheduled.excerpt, row.scheduled.rate)).toBe(true);
       for (const dated of [row.effective, row.scheduled])
         if (dated !== undefined) {
           expect(evidenceText(source)).toContain(collapse(dated.excerpt));
@@ -349,14 +379,29 @@ describe("tax rates coverage", () => {
     expect(eu.every((row) => row.crossCheck?.source === "eu-tedb")).toBe(true);
   });
 
-  it("covers the countries and provinces of blocks 1 to 4 that could be verified", () => {
+  it("covers every country, province and state whose official source could be read", () => {
     expect(countries(dataset.rates)).toEqual(
-      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG"].sort(),
+      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG", "US"].sort(),
     );
-    expect(
-      dataset.rates.filter((row) => row.level !== "national").map((row) => row.subdivision),
-    ).toEqual(["CA-MB", "CA-SK"]);
-    expect(dataset.rates).toHaveLength(104);
+    const subdivisions = (country: string) =>
+      dataset.rates
+        .filter((row) => row.country === country && row.level !== "national")
+        .map((row) => row.subdivision)
+        .sort();
+    expect(subdivisions("CA")).toEqual([
+      "CA-MB",
+      "CA-NB",
+      "CA-NL",
+      "CA-NS",
+      "CA-ON",
+      "CA-PE",
+      "CA-SK",
+    ]);
+    // The states whose revenue department page could be read when the data was captured.
+    expect(subdivisions("US")).toEqual(
+      "AL CA DC IA MD ME MI NC ND NJ NV OH PA SC SD TN".split(" ").map((state) => `US-${state}`),
+    );
+    expect(dataset.rates).toHaveLength(125);
   });
 
   it("keeps rates the two EU sources disagree on, and territories, out (Excluded)", () => {

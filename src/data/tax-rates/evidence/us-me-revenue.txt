@@ -1,0 +1,12 @@
+# Maine Revenue Services: "Sales and Use Tax Rates & Due Dates".
+url: https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates
+method: page
+keep: ^Rate Type \|
+keep: ^General Sales \|
+retrieved: 2026-12-14
+final-url: https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates
+sha256: 2d4250c45beeebed775b645d58a69474fe508391cfc05d3ac4b15ff0b40eeb01
+bytes: 32608
+---
+Rate Type | Effective 10/01/2013 | Effective 01/01/2016 | Effective 10/01/2019 | Effective 01/01/2026 |
+General Sales | 5.5% | 5.5% | 5.5% | 5.5% |

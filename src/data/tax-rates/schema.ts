@@ -9,8 +9,8 @@ export { isRate };
 const TAX_RATES_SCHEMA_VERSION = 1;
 
 /**
- * Days after which a row's "rates checked" date is old enough to warn (never to fail, decision
- * 046 D-a): a quarter plus the slack for a re-check run late.
+ * Days after which a row's "rates checked" date is old enough to warn (never to fail: a late
+ * re-check must not block an unrelated change): a quarter plus the slack for a re-check run late.
  */
 export const TAX_RATES_MAX_AGE_DAYS = 100;
 
@@ -67,6 +67,16 @@ export interface TaxRate {
   effective?: TaxDate;
   /** An official, already-legislated change, where the source gives one. */
   scheduled?: TaxDate & { rate: string };
+  /**
+   * US state rows only. The row is the state's base rate; the dataset holds no county, city,
+   * district or transit rate. Whether such taxes exist, as the row's source states it: `added`
+   * (some places add their own, so the base rate is not always the total due), `none` (the
+   * source says no local sales tax is levied), or `not-stated` (the captured lines do not say;
+   * a page should treat local taxes as possible).
+   */
+  localTaxes?: "added" | "none" | "not-stated";
+  /** Verbatim fragment of the row's source that states `localTaxes` when it is `added` or `none`. */
+  localTaxesExcerpt?: string;
   /** Key in `sources`. */
   source: string;
   /** "Rates checked": the day the source was read, "YYYY-MM-DD". */
@@ -176,6 +186,18 @@ function validateRate(
     issues.push(...validateDate(row["effective"], `${at}.effective`, false));
   if (row["scheduled"] !== undefined)
     issues.push(...validateDate(row["scheduled"], `${at}.scheduled`, true));
+  const local = row["localTaxes"];
+  const usState = country === "US" && level === "state";
+  if (local === undefined) {
+    if (usState) issues.push(`${at}.localTaxes: missing on a US state row`);
+  } else if (!usState) issues.push(`${at}.localTaxes: set on a row that is not a US state`);
+  else if (local !== "added" && local !== "none" && local !== "not-stated")
+    issues.push(`${at}.localTaxes: not "added", "none" or "not-stated"`);
+  const localExcerpt = row["localTaxesExcerpt"];
+  if ((local === "added" || local === "none") !== (localExcerpt !== undefined))
+    issues.push(`${at}.localTaxesExcerpt: required with "added" or "none", and only then`);
+  else if (localExcerpt !== undefined && !isText(localExcerpt))
+    issues.push(`${at}.localTaxesExcerpt: empty`);
   if (!isText(row["source"])) issues.push(`${at}.source: missing`);
   else if (!(row["source"] in sources))
     issues.push(`${at}.source: "${row["source"]}" is not in sources`);

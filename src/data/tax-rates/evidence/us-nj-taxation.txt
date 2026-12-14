@@ -1,0 +1,13 @@
+# New Jersey Division of Taxation: "Rates and Boundaries".
+url: https://www.nj.gov/treasury/taxation/salestax.shtml
+method: page
+keep: ^Sales Tax is to be charged at the rate of
+retrieved: 2026-12-14
+final-url: https://www.nj.gov/treasury/taxation/salestax.shtml
+sha256: c90fd743b1c5767eb5be4ca6aa478422af03b41ee28fd1a66761b722d6d279fa
+bytes: 49975
+---
+Sales Tax is to be charged at the rate of 6% prior to July 15, 2006.
+Sales Tax is to be charged at the rate of 7% on July 15, 2006 through December 31, 2016.
+Sales Tax is to be charged at the rate of 6.875% on January 1, 2017 through December 31, 2017.
+Sales Tax is to be charged at the rate of 6.625% on January 1, 2018.

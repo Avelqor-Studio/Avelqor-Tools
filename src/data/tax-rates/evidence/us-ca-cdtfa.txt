@@ -1,0 +1,10 @@
+# California Department of Tax and Fee Administration: "Sales and Use Tax Rates".
+url: https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+method: page
+keep: ^The statewide tax rate is
+retrieved: 2026-12-14
+final-url: https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+sha256: ecdd753abfc5b0dd5f73b9a93f2ae4f482b2d8449e738a5bf67a9a3dff79060a
+bytes: 32407
+---
+The statewide tax rate is 7.25%. In most areas of California, local jurisdictions have added district taxes that increase the tax owed by a seller. Those district tax rates range from 0.10% to 2.00%. Some areas may have more than one district tax in effect. Sellers are required to report and pay the applicable district taxes for their taxable sales and purchases.

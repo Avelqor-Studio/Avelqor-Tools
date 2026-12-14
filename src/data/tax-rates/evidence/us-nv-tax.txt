@@ -1,0 +1,10 @@
+# Nevada Department of Taxation: "Sales & Use Tax Publications".
+url: https://tax.nv.gov/news-publications/sales-use-tax-publications/
+method: page
+keep: ^Rate Sheets: The base state sales tax rate
+retrieved: 2026-12-14
+final-url: https://tax.nv.gov/news-publications/sales-use-tax-publications/
+sha256: 88580d6014d0b49881424f17cf74978f32899a4e88b1a863c8857464e3a7fe33
+bytes: 117937
+---
+Rate Sheets: The base state sales tax rate in Nevada is 6.85%. However, local jurisdictions can add additional taxes, which can make the total sales tax rate vary significantly from one area to another.

@@ -1,0 +1,10 @@
+# Michigan Department of Treasury: "Sales and Use Tax".
+url: https://www.michigan.gov/taxes/business-taxes/sales-use-tax
+method: page
+keep: ^Individuals or businesses that sell tangible personal property to the final consumer
+retrieved: 2026-12-14
+final-url: https://www.michigan.gov/taxes/business-taxes/sales-use-tax
+sha256: 6967ff650c24b4924cdb37b4082d2d2c5593fe6f19351a3b11ce4e5b3569bf74
+bytes: 390923
+---
+Individuals or businesses that sell tangible personal property to the final consumer are required to remit a 6% sales tax on the total price of their taxable retail sales to the State of Michigan. Sales of electricity, natural or artificial gas and home heating fuels for residential use are taxed at a 4% rate. Michigan does not allow city or local units to impose sales tax.

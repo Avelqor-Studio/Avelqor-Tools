@@ -1,0 +1,10 @@
+# Tennessee Department of Revenue: "Sales and Use Tax".
+url: https://www.tn.gov/revenue/taxes/sales-and-use-tax.html
+method: page
+keep: general state tax rate is
+retrieved: 2026-12-14
+final-url: https://www.tn.gov/revenue/taxes/sales-and-use-tax.html
+sha256: 0d1b0b2f4c16018653e0a72a9d9dc969d60d61507c880b1f8cf97a908c0b9f3b
+bytes: 47601
+---
+The sales tax is Tennessee’s principal source of state tax revenue accounting for approximately 60% of all tax collections. The sales tax is comprised of two parts, a state portion and a local portion. The general state tax rate is 7%. The local tax rate varies by county and/or city. Please click on the links to the left for more information about tax rates, registration and filing.

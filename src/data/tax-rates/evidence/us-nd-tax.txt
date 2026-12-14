@@ -1,0 +1,10 @@
+# North Dakota Office of State Tax Commissioner: "Sales and Use Tax".
+url: https://www.tax.nd.gov/sales-and-use-tax
+method: page
+keep: ^State Sales Tax – 
+retrieved: 2026-12-14
+final-url: https://www.tax.nd.gov/sales-and-use-tax
+sha256: 6d7c516944e5084429c3fb1cf78fc85bab7877454c23d97f1117690ff16e1ce6
+bytes: 205473
+---
+State Sales Tax – The North Dakota sales tax rate is 5% for most retail sales.

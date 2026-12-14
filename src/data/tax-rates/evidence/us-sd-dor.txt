@@ -1,0 +1,10 @@
+# South Dakota Department of Revenue: "Sales & Use Tax" (individuals).
+url: https://dor.sd.gov/individuals/taxes/sales-use-tax/
+method: page
+keep: ^The South Dakota sales tax and use tax rates are
+retrieved: 2026-12-14
+final-url: https://dor.sd.gov/individuals/taxes/sales-use-tax/
+sha256: 2fc6b89aad39f6a2dabf8d4bf70ece7233a00352831f09e615874eb53e2846f6
+bytes: 131481
+---
+The South Dakota sales tax and use tax rates are 4.2%.

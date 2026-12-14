@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-14",
   "sources": {
     "eu-youreurope": {
       "authority": "European Commission (Your Europe)",
@@ -90,6 +90,108 @@
       "authority": "National Tax Agency (Japan)",
       "title": "Consumption Tax, Basic knowledge, No.10 Consumption Tax rate",
       "url": "https://www.nta.go.jp/english/taxes/consumption_tax/01.htm",
+      "method": "page"
+    },
+    "us-al-revenue": {
+      "authority": "Alabama Department of Revenue",
+      "title": "What are the state sales tax rates?",
+      "url": "https://www.revenue.alabama.gov/faqs/what-are-the-state-sales-tax-rates/",
+      "method": "page"
+    },
+    "us-ca-cdtfa": {
+      "authority": "California Department of Tax and Fee Administration",
+      "title": "Sales and Use Tax Rates",
+      "url": "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+      "method": "page"
+    },
+    "us-dc-otr": {
+      "authority": "District of Columbia Office of Tax and Revenue",
+      "title": "Notice of Oct. 1, 2026, Tax Changes",
+      "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+      "method": "page"
+    },
+    "us-ia-revenue": {
+      "authority": "Iowa Department of Revenue",
+      "title": "Sales & Use Tax Guide",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide",
+      "method": "page"
+    },
+    "us-md-comptroller": {
+      "authority": "Comptroller of Maryland",
+      "title": "Business Tax Tip #8: Calculating Maryland's Sales and Use Tax",
+      "url": "https://www.marylandcomptroller.gov/legal-library/btt-8-jan-31-2022.html",
+      "method": "page"
+    },
+    "us-me-revenue": {
+      "authority": "Maine Revenue Services",
+      "title": "Sales and Use Tax Rates & Due Dates",
+      "url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates",
+      "method": "page"
+    },
+    "us-mi-treasury": {
+      "authority": "Michigan Department of Treasury",
+      "title": "Sales and Use Tax",
+      "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax",
+      "method": "page"
+    },
+    "us-nc-dor": {
+      "authority": "North Carolina Department of Revenue",
+      "title": "Historical Total General State, Local, and Transit Sales and Use Tax Rates",
+      "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/historical-total-general-state-local-and-transit-sales-and-use-tax-rates",
+      "method": "page"
+    },
+    "us-nd-tax": {
+      "authority": "North Dakota Office of State Tax Commissioner",
+      "title": "Sales and Use Tax",
+      "url": "https://www.tax.nd.gov/sales-and-use-tax",
+      "method": "page"
+    },
+    "us-nj-taxation": {
+      "authority": "New Jersey Division of Taxation",
+      "title": "Rates and Boundaries",
+      "url": "https://www.nj.gov/treasury/taxation/salestax.shtml",
+      "method": "page"
+    },
+    "us-nv-tax": {
+      "authority": "Nevada Department of Taxation",
+      "title": "Sales & Use Tax Publications",
+      "url": "https://tax.nv.gov/news-publications/sales-use-tax-publications/",
+      "method": "page"
+    },
+    "us-oh-tax": {
+      "authority": "Ohio Department of Taxation",
+      "title": "Sales and Use Tax",
+      "url": "https://tax.ohio.gov/business/sales-and-use-tax",
+      "method": "page"
+    },
+    "us-pa-revenue": {
+      "authority": "Pennsylvania Department of Revenue",
+      "title": "Sales, Use and Hotel Occupancy Tax",
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+      "method": "page"
+    },
+    "us-sc-dor": {
+      "authority": "South Carolina Department of Revenue",
+      "title": "Sales Tax",
+      "url": "https://dor.sc.gov/sales-use-tax-index/sales-tax",
+      "method": "page"
+    },
+    "us-sd-dor": {
+      "authority": "South Dakota Department of Revenue",
+      "title": "Sales & Use Tax (individuals)",
+      "url": "https://dor.sd.gov/individuals/taxes/sales-use-tax/",
+      "method": "page"
+    },
+    "us-tn-revenue": {
+      "authority": "Tennessee Department of Revenue",
+      "title": "Sales and Use Tax",
+      "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax.html",
+      "method": "page"
+    },
+    "ca-cra-rates": {
+      "authority": "Canada Revenue Agency (canada.ca)",
+      "title": "GST/HST calculator (and rates)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
       "method": "page"
     }
   },
@@ -1692,6 +1794,321 @@
       "source": "jp-nta",
       "checked": "2026-11-30",
       "excerpt": "Total | 8.0％ | 10.0％ | 8.0％ |"
+    },
+    {
+      "country": "US",
+      "subdivision": "US-AL",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "4",
+      "localTaxes": "not-stated",
+      "source": "us-al-revenue",
+      "checked": "2026-12-14",
+      "excerpt": "4% of the gross proceeds of sales of all tangible personal property"
+    },
+    {
+      "country": "US",
+      "subdivision": "US-CA",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "7.25",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "In most areas of California, local jurisdictions have added district taxes that increase the tax owed by a seller.",
+      "source": "us-ca-cdtfa",
+      "checked": "2026-12-14",
+      "excerpt": "The statewide tax rate is 7.25%."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-DC",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "scheduled": {
+        "date": "2027-10-01",
+        "rate": "7",
+        "excerpt": "The rate will increase to 7.0% beginning Oct. 1, 2027."
+      },
+      "localTaxes": "not-stated",
+      "source": "us-dc-otr",
+      "checked": "2026-12-14",
+      "excerpt": "The District’s general sales and use tax rate will remain 6.0% through Sept. 30, 2027."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-IA",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "In addition to the state sales tax, most local jurisdictions impose a local option sales tax.",
+      "source": "us-ia-revenue",
+      "checked": "2026-12-14",
+      "excerpt": "The state sales tax and use tax rates are the same. The rate is 6%."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-MD",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "localTaxes": "none",
+      "localTaxesExcerpt": "There are no general local sales taxes in Maryland.",
+      "source": "us-md-comptroller",
+      "checked": "2026-12-14",
+      "excerpt": "The Maryland sales and use tax rate is 6% on taxable sales."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-ME",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "5.5",
+      "localTaxes": "not-stated",
+      "source": "us-me-revenue",
+      "checked": "2026-12-14",
+      "excerpt": "Rate Type | Effective 10/01/2013 | Effective 01/01/2016 | Effective 10/01/2019 | Effective 01/01/2026 | General Sales | 5.5% | 5.5% | 5.5% | 5.5% |"
+    },
+    {
+      "country": "US",
+      "subdivision": "US-MI",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "localTaxes": "none",
+      "localTaxesExcerpt": "Michigan does not allow city or local units to impose sales tax.",
+      "source": "us-mi-treasury",
+      "checked": "2026-12-14",
+      "excerpt": "are required to remit a 6% sales tax on the total price of their taxable retail sales to the State of Michigan."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-NC",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "4.75",
+      "effective": {
+        "date": "2011-07-01",
+        "excerpt": "7/1/2011 – Current | 4.75% |"
+      },
+      "localTaxes": "not-stated",
+      "source": "us-nc-dor",
+      "checked": "2026-12-14",
+      "excerpt": "Effective Dates | State Rate | 7/1/2011 – Current | 4.75% |"
+    },
+    {
+      "country": "US",
+      "subdivision": "US-ND",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "5",
+      "localTaxes": "not-stated",
+      "source": "us-nd-tax",
+      "checked": "2026-12-14",
+      "excerpt": "The North Dakota sales tax rate is 5% for most retail sales."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-NJ",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6.625",
+      "effective": {
+        "date": "2018-01-01",
+        "excerpt": "Sales Tax is to be charged at the rate of 6.625% on January 1, 2018."
+      },
+      "localTaxes": "not-stated",
+      "source": "us-nj-taxation",
+      "checked": "2026-12-14",
+      "excerpt": "Sales Tax is to be charged at the rate of 6.625% on January 1, 2018."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-NV",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6.85",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "However, local jurisdictions can add additional taxes, which can make the total sales tax rate vary significantly from one area to another.",
+      "source": "us-nv-tax",
+      "checked": "2026-12-14",
+      "excerpt": "The base state sales tax rate in Nevada is 6.85%."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-OH",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "5.75",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "Counties and regional transit authorities in Ohio can add sales tax",
+      "source": "us-oh-tax",
+      "checked": "2026-12-14",
+      "excerpt": "When combined with the state rate—which is 5.75 percent—"
+    },
+    {
+      "country": "US",
+      "subdivision": "US-PA",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "By law, a 1 percent local tax is added to purchases made in Allegheny County, and 2 percent local tax is added to purchases made in Philadelphia.",
+      "source": "us-pa-revenue",
+      "checked": "2026-12-14",
+      "excerpt": "The Pennsylvania sales tax rate is 6 percent."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-SC",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "6",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "Counties may impose an additional 1% local sales tax if voters in that county approve the tax.",
+      "source": "us-sc-dor",
+      "checked": "2026-12-14",
+      "excerpt": "The statewide Sales & Use Tax rate is 6%."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-SD",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "4.2",
+      "localTaxes": "not-stated",
+      "source": "us-sd-dor",
+      "checked": "2026-12-14",
+      "excerpt": "The South Dakota sales tax and use tax rates are 4.2%."
+    },
+    {
+      "country": "US",
+      "subdivision": "US-TN",
+      "level": "state",
+      "tax": "sales_tax",
+      "taxName": "Sales and use tax",
+      "currency": "USD",
+      "rateType": "standard",
+      "rate": "7",
+      "localTaxes": "added",
+      "localTaxesExcerpt": "The local tax rate varies by county and/or city.",
+      "source": "us-tn-revenue",
+      "checked": "2026-12-14",
+      "excerpt": "The general state tax rate is 7%."
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-NB",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Harmonized sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "15",
+      "source": "ca-cra-rates",
+      "checked": "2026-12-14",
+      "excerpt": "New Brunswick | 15% | N/A |"
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-NL",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Harmonized sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "15",
+      "source": "ca-cra-rates",
+      "checked": "2026-12-14",
+      "excerpt": "Newfoundland and Labrador | 15% | N/A |"
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-NS",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Harmonized sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "14",
+      "effective": {
+        "date": "2025-04-01",
+        "excerpt": "Province | On or after April 1, 2025 | October 1, 2016 to March 31, 2025 |"
+      },
+      "source": "ca-cra-rates",
+      "checked": "2026-12-14",
+      "excerpt": "Nova Scotia | 14% | N/A |"
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-ON",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Harmonized sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "13",
+      "source": "ca-cra-rates",
+      "checked": "2026-12-14",
+      "excerpt": "Ontario | 13% | N/A |"
+    },
+    {
+      "country": "CA",
+      "subdivision": "CA-PE",
+      "level": "province",
+      "tax": "sales_tax",
+      "taxName": "Harmonized sales tax",
+      "currency": "CAD",
+      "rateType": "standard",
+      "rate": "15",
+      "source": "ca-cra-rates",
+      "checked": "2026-12-14",
+      "excerpt": "Prince Edward Island | 15% | N/A |"
     }
   ]
 }
