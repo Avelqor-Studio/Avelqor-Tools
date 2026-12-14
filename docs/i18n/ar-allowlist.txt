@@ -42,6 +42,15 @@ ROI
 FV
 Investor.gov
 
+# The VAT page: VAT at its first mention, the rate sources' sites and short names
+VAT
+Your Europe
+GOV.UK
+ESTV
+TEDB
+Skatteetaten
+Skatturinn
+
 # Currency codes (ISO 4217)
 AED
 ARS

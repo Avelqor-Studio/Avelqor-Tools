@@ -364,6 +364,7 @@ test.describe("header and language switcher", () => {
       ["/break-even-calculator/", "/ar/break-even-calculator/"],
       ["/roi-calculator/", "/ar/roi-calculator/"],
       ["/compound-interest-calculator/", "/ar/compound-interest-calculator/"],
+      ["/vat-calculator/", "/ar/vat-calculator/"],
       ["/investment-calculator/", "/ar/"],
       ["/privacy/", "/ar/"],
     ] as const) {
@@ -892,7 +893,7 @@ test.describe("text pages", () => {
 
 test("dist/ holds no dev fixture and no unreviewed Arabic page", () => {
   // The reviewed Arabic pages only: the home, the finance hub and the loan calculator, the
-  // business hub and its three tools, the ROI and compound interest calculators.
+  // business hub and its four tools, the ROI and compound interest calculators.
   // Never the investment calculator, a finance tool not yet translated.
   expect(readdirSync("dist/ar").toSorted()).toEqual([
     "break-even-calculator",
@@ -904,6 +905,7 @@ test("dist/ holds no dev fixture and no unreviewed Arabic page", () => {
     "markup-calculator",
     "profit-margin-calculator",
     "roi-calculator",
+    "vat-calculator",
   ]);
   expect(existsSync("dist/blog")).toBe(false);
   const all = (dir: string): string[] =>
@@ -932,6 +934,7 @@ const ARABIC_PAGES = [
   "/ar/break-even-calculator/",
   "/ar/roi-calculator/",
   "/ar/compound-interest-calculator/",
+  "/ar/vat-calculator/",
 ];
 /** A tool each page lists, with its Arabic name. */
 const LISTED: Readonly<Record<string, readonly [string, string]>> = {

@@ -6,6 +6,7 @@ import "../../i18n/vat";
 import { fillPlaceholders } from "../../lib/content/placeholders";
 import { exampleResolver } from "../../lib/content/worked-example";
 import type { StateOf } from "../../lib/url-state";
+import { datasetTextOf } from "./dataset-text";
 import { islandData } from "./island-data";
 import tool from "./tool";
 import {
@@ -23,6 +24,7 @@ import {
   type VatContext,
   type VatFormats,
   type VatRates,
+  vatCodec,
   vatRates,
 } from "./vat-tool";
 
@@ -36,7 +38,7 @@ let seed: VatRates;
 beforeAll(async () => {
   dataset = await loadTaxRates();
   all = vatRates(dataset);
-  seed = islandData(dataset);
+  seed = islandData(dataset, "en").data;
 });
 
 const format: VatFormats = {
@@ -97,7 +99,7 @@ describe("the page and the data agree", () => {
   it("prints the example from the stored rates: 1/6 of a gross price is VAT at 20%", () => {
     const resolve = exampleResolver(tool, { ...DEFAULTS, currency: "GBP" }, "en");
     const fill = (text: string) => fillPlaceholders(text, resolve);
-    expect(fill("{{result.uk.rate}} {{result.uk.multiplier}} {{result.uk.fraction}}")).toBe(
+    expect(fill("{{result.vat.rate}} {{result.vat.multiplier}} {{result.vat.fraction}}")).toBe(
       "20% 1.20 1/6",
     );
     expect(fill("{{result.add.net}} {{result.add.vat}} {{result.add.gross}}")).toBe(
@@ -105,13 +107,82 @@ describe("the page and the data agree", () => {
     );
     expect(fill("{{result.remove.gross}} {{result.remove.net}}")).toBe("£120.00 £100.00");
     expect(fill("{{result.mistake.off}} {{result.mistake.wrong}}")).toBe("£24.00 £96.00");
-    expect(fill("{{result.uk.reduced}} {{result.uk.reducedFraction}}")).toBe("5% 1/21");
+    expect(fill("{{result.vat.reduced}} {{result.vat.reducedFraction}}")).toBe("5% 1/21");
     expect(fill("{{result.reducedRemove.net}} {{result.reducedRemove.vat}}")).toBe("£114.29 £5.71");
     expect(fill("{{result.countries}} {{result.euCountries}}")).toBe("35 27");
     // The house list style: no serial comma.
     expect(fill("{{result.others}}")).toBe(
       "United Kingdom, Norway, Switzerland, Iceland, United Arab Emirates, Bahrain, Oman and Japan",
     );
+  });
+});
+
+describe("the Arabic page", () => {
+  const AR = readFileSync("src/content/tools/vat-calculator/ar.md", "utf8");
+
+  it("opens on its worked example: the UAE's standard rate, in AED", () => {
+    const example = /^example:\n((?: {2}.+\n)+)/m.exec(AR)?.[1] ?? "";
+    const { data } = islandData(dataset, "ar");
+    expect(new Set(data.rows.map((row) => row.country))).toEqual(new Set(["AE"]));
+    expect(example).toContain('country: "AE"\n');
+    expect(example).toContain(`currency: "${data.rows[0]?.currency}"\n`);
+    expect(example).toContain(`mode: "${DEFAULTS.mode}"\n`);
+    expect(example).toContain(`amount: ${DEFAULTS.amount}\n`);
+  });
+
+  it("leaves its own default country out of a link, and decodes a link against it", () => {
+    const ae = vatCodec("AE");
+    expect(vatCodec("GB")).toBe(codec);
+    expect(ae.defaults.country).toBe("AE");
+    expect(ae.encode({ ...ae.defaults, amount: 200 })).toBe("v=1&a=200");
+    expect(decodeState("v=1&a=200", ae).state["country"]).toBe("AE");
+    expect(decodeState("v=1&k=ae", ae)).toMatchObject({ state: { country: "AE" }, replaced: true });
+    expect(ae.encode({ ...ae.defaults, country: "GB" })).toBe("v=1&k=GB");
+  });
+
+  it("has a reviewed translation of every dataset text it shows, and no other", () => {
+    const text = datasetTextOf("ar");
+    if (!text) throw new Error("no Arabic dataset text");
+    const vat = dataset.rates.filter((row) => row.tax === "vat" && row.level === "national");
+    const ids = [...new Set(vat.map((row) => row.source)), "eu-tedb"];
+    const names = [
+      ...vat.map((row) => row.taxName),
+      ...vat.flatMap((row) => (row.label === undefined ? [] : [row.label])),
+      ...ids.map((id) => dataset.sources[id]?.authority ?? id),
+    ];
+    const titles = Object.keys(all.sources).map((id) => dataset.sources[id]?.title ?? id);
+    expect(Object.keys(text.names).toSorted()).toEqual([...new Set(names)].toSorted());
+    expect(Object.keys(text.titles).toSorted()).toEqual([...new Set(titles)].toSorted());
+    for (const value of [...Object.values(text.names), ...Object.values(text.titles)])
+      expect(value).toMatch(/\p{Script=Arabic}/u);
+  });
+
+  it("prints its example from the UAE's stored rate, names and dates in Arabic", () => {
+    const resolve = exampleResolver(tool, { ...DEFAULTS, country: "AE", currency: "AED" }, "ar");
+    const fill = (text: string) =>
+      fillPlaceholders(text, resolve)
+        .replace(/\p{Cf}/gu, "")
+        .replace(/\u00a0/g, " ");
+    expect(fill("{{result.vat.rate}} {{result.vat.multiplier}} {{result.vat.fraction}}")).toBe(
+      "5% 1.05 1/21",
+    );
+    expect(fill("{{result.add.gross}}")).toBe("105.00 د.إ.");
+    expect(fill("{{result.mistake.off}} {{result.mistake.wrong}}")).toBe("5.25 د.إ. 99.75 د.إ.");
+    expect(fill("{{result.vat.country}}")).toBe("الإمارات العربية المتحدة");
+    expect(fill("{{result.mode}}")).toBe("أضف الضريبة");
+    expect(fill("{{result.rates.bh.standard}} {{result.rates.om.zero}}")).toBe("10% 0%");
+    expect(fill("{{result.sources.aeFta.authority}}")).toBe("الهيئة الاتحادية للضرائب (الإمارات)");
+    expect(fill("{{result.sources.euTedb.checked}}")).toMatch(
+      /^\d{1,2} \p{Script=Arabic}+ \d{4}$/u,
+    );
+    expect(() => fill("{{result.vat.reduced}}")).toThrow(/unknown key "reduced"/);
+  });
+
+  it("links every VAT source of the dataset in Sources, at the dataset's URL, and no other", () => {
+    const sources = AR.slice(AR.indexOf("## المصادر"), AR.indexOf("حقائق أخرى"));
+    const linked = [...sources.matchAll(/\]\((https:[^)]+)\)/g)].map((match) => match[1]);
+    const ids = [...Object.keys(all.sources), "eu-tedb"];
+    expect(linked.toSorted()).toEqual(ids.map((id) => dataset.sources[id]?.url).toSorted());
   });
 });
 

@@ -327,11 +327,12 @@ for (const width of [360, 768, 1280] as const) {
             .map((link) => link.getAttribute("href") ?? "")
             .filter((href) => href.startsWith("/")),
         );
-      // The margin page first, then break-even, then the hub.
+      // The margin page first, then break-even, then the hub, then the VAT page from Limits.
       expect(hrefs).toEqual([
         "/ar/profit-margin-calculator/",
         "/ar/break-even-calculator/",
         "/ar/business/",
+        "/ar/vat-calculator/",
       ]);
       expect(problems).toEqual([]);
     });
