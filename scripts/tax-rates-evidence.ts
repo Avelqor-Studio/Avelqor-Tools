@@ -196,11 +196,11 @@ async function main() {
   const failures: string[] = [];
   for (const name of files) {
     const path = resolve(dir, name);
-    if (parseEvidence(readFileSync(path, "utf8")).header.method === "browser") {
-      console.log(`skip  ${name}: copied from a browser; re-check it by hand`);
-      continue;
-    }
     try {
+      if (parseEvidence(readFileSync(path, "utf8")).header.method === "browser") {
+        console.log(`skip  ${name}: copied from a browser; re-check it by hand`);
+        continue;
+      }
       writeFileSync(path, await capture(path));
       console.log(`ok    ${name}`);
     } catch (error) {

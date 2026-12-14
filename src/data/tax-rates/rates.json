@@ -51,7 +51,7 @@
       "method": "page"
     },
     "om-tax-authority": {
-      "authority": "Tax Authority (Sultanate of Oman)",
+      "authority": "Tax Authority (Oman)",
       "title": "Tax Rates",
       "url": "https://tms.taxoman.gov.om/portal/tax-rate",
       "method": "page"
@@ -1688,7 +1688,7 @@
       "currency": "OMR",
       "rateType": "zero",
       "rate": "0",
-      "label": "Exports, essential goods (513 items) and international transport",
+      "label": "For example, exports, essential goods (513 items) and international transport",
       "source": "om-tax-authority",
       "checked": "2026-12-14",
       "excerpt": "Zero rate (0%) for certain goods and services, such as: Exports Essential goods (513 items) International transport"

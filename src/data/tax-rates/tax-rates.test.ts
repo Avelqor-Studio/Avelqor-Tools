@@ -242,6 +242,24 @@ describe("tax rates evidence trail", () => {
     }
   });
 
+  // Captured files keep only matching lines by construction; lines copied from a browser are
+  // checked here, so each kept line matches a pattern and each pattern keeps a line.
+  it.each([...evidence].filter(([, file]) => file.header.method === "browser"))(
+    "%s: browser lines and keep patterns match each other",
+    (_, file) => {
+      for (const line of file.lines)
+        expect(
+          file.keep.some((rx) => rx.test(line)),
+          line,
+        ).toBe(true);
+      for (const rx of file.keep)
+        expect(
+          file.lines.some((line) => rx.test(line)),
+          String(rx),
+        ).toBe(true);
+    },
+  );
+
   // The dataset's core rule: every number traces to a line read from its official source.
   it.each(
     dataset.rates.map(

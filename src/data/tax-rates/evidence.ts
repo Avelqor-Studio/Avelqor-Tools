@@ -5,7 +5,8 @@
 
 /**
  * "page" and "tedb-soap" are captured by the script. "browser": a person read the page in a
- * browser and pasted its text, because the host refuses automated clients; the capture record is
+ * browser and pasted its text, because the page is rendered by script or the host refuses
+ * automated clients; the capture record is
  * the day it was read and the SHA-256 and size of the pasted text, and the script leaves the file
  * alone (re-check it by hand).
  */
