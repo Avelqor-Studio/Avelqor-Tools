@@ -107,10 +107,10 @@ describe("the page and the data agree", () => {
     expect(fill("{{result.mistake.off}} {{result.mistake.wrong}}")).toBe("£24.00 £96.00");
     expect(fill("{{result.uk.reduced}} {{result.uk.reducedFraction}}")).toBe("5% 1/21");
     expect(fill("{{result.reducedRemove.net}} {{result.reducedRemove.vat}}")).toBe("£114.29 £5.71");
-    expect(fill("{{result.countries}} {{result.euCountries}}")).toBe("34 27");
+    expect(fill("{{result.countries}} {{result.euCountries}}")).toBe("35 27");
     // The house list style: no serial comma.
     expect(fill("{{result.others}}")).toBe(
-      "United Kingdom, Norway, Switzerland, Iceland, United Arab Emirates, Bahrain and Japan",
+      "United Kingdom, Norway, Switzerland, Iceland, United Arab Emirates, Bahrain, Oman and Japan",
     );
   });
 });

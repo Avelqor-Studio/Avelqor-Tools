@@ -109,6 +109,7 @@ Rates (each country's rates as read on the date given):
 - [{{result.sources.isSkatturinn.title}}](https://www.skatturinn.is/english/companies/value-added-tax/) ({{result.sources.isSkatturinn.authority}}; rates checked {{result.sources.isSkatturinn.checked}}).
 - [{{result.sources.aeFta.title}}](https://tax.gov.ae/en/taxes/vat.aspx) ({{result.sources.aeFta.authority}}; rates checked {{result.sources.aeFta.checked}}).
 - [{{result.sources.bhNbr.title}}](https://www.nbr.gov.bh/vat_faqs) ({{result.sources.bhNbr.authority}}; rates checked {{result.sources.bhNbr.checked}}).
+- [{{result.sources.omTaxAuthority.title}}](https://tms.taxoman.gov.om/portal/tax-rate) ({{result.sources.omTaxAuthority.authority}}; rates checked {{result.sources.omTaxAuthority.checked}}).
 - [{{result.sources.jpNta.title}}](https://www.nta.go.jp/english/taxes/consumption_tax/01.htm) ({{result.sources.jpNta.authority}}; rates checked {{result.sources.jpNta.checked}}).
 
 Other facts on this page:

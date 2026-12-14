@@ -1,0 +1,25 @@
+# Tax Authority (Sultanate of Oman), tax portal: "Tax Rates".
+# The portal renders this page in the browser, so the capture script cannot read it. The lines
+# below were copied from the page in a browser on the retrieved date and pasted; sha256 and bytes
+# are those of the pasted page text (UTF-8, leading and trailing blank lines removed).
+url: https://tms.taxoman.gov.om/portal/tax-rate
+method: browser
+keep: ^Tax Rates$
+keep: ^VAT:$
+keep: ^Basic rate: 
+keep: ^Zero rate \(
+keep: ^(Exports|Essential goods \(\d+ items\)|International transport)$
+keep: ^Last updated: 
+retrieved: 2026-12-14
+final-url: https://tms.taxoman.gov.om/portal/tax-rate
+sha256: e9df7f566c521fa0f000c6a25a634eae15e311d88986f8ac374aaaf1b3e98c20
+bytes: 1670
+---
+Tax Rates
+VAT:
+Basic rate: 5% applied on most goods and services
+Zero rate (0%) for certain goods and services, such as:
+Exports
+Essential goods (513 items)
+International transport
+Last updated: 29 October 2025

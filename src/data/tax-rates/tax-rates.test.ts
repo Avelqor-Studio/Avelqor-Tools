@@ -319,6 +319,9 @@ describe("tax rates evidence trail", () => {
     expect(() => parseEvidence("url: https://example.org\nmethod: page\n")).toThrow('"---"');
     expect(() => parseEvidence("method: page\n---\nx\n")).toThrow("no url");
     expect(() => parseEvidence("url: https://a.b\nmethod: pdf\n---\nx\n")).toThrow("method");
+    expect(parseEvidence("url: https://a.b\nmethod: browser\n---\nx\n").header.method).toBe(
+      "browser",
+    );
     const parsed = parseEvidence(
       "# note\r\nurl: https://a.b\r\nmethod: page\r\nkeep: ^A\r\nbytes: 12\r\n---\r\nA 5%\r\n",
     );
@@ -381,7 +384,7 @@ describe("tax rates coverage", () => {
 
   it("covers every country, province and state whose official source could be read", () => {
     expect(countries(dataset.rates)).toEqual(
-      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "SG", "US"].sort(),
+      [...EU, "AE", "AU", "BH", "CA", "CH", "GB", "IS", "JP", "NO", "NZ", "OM", "SG", "US"].sort(),
     );
     const subdivisions = (country: string) =>
       dataset.rates
@@ -401,7 +404,7 @@ describe("tax rates coverage", () => {
     expect(subdivisions("US")).toEqual(
       "AL CA DC IA MD ME MI NC ND NJ NV OH PA SC SD TN".split(" ").map((state) => `US-${state}`),
     );
-    expect(dataset.rates).toHaveLength(125);
+    expect(dataset.rates).toHaveLength(127);
   });
 
   it("keeps rates the two EU sources disagree on, and territories, out (Excluded)", () => {
