@@ -443,7 +443,7 @@ for (const width of [360, 768, 1280] as const) {
       await expect
         .poll(() => shown(result(page, "message")))
         .toBe(
-          `المبلغ ${plain(arMoney("AED", 100))} مع ضريبة القيمة المضافة بنسبة 5% يساوي ${plain(arMoney("AED", 105))}`,
+          `المبلغ ${plain(arMoney("AED", 100))} مضافاً إليه ضريبة القيمة المضافة بنسبة 5% يساوي ${plain(arMoney("AED", 105))}`,
         );
       // The source line: the authority in Arabic, then the translated title as the only link.
       const source = result(page, "source");
@@ -539,4 +539,10 @@ test("leaves the UAE out of an Arabic share link, restores another country, work
   await currency.selectOption("SAR");
   await expect.poll(() => shown(result(page, "vat"))).toBe(plain(sar.format(8.88)));
   await expect(result(page, "source")).toHaveText(ar("vt.custom"));
+  // A custom rate has no tax name: the results call it «الضريبة», never the Latin "VAT".
+  await expect
+    .poll(() => shown(result(page, "message")))
+    .toContain(`مضافاً إليه ${ar("vt.tax")} بنسبة 8.875%`);
+  await expect.poll(() => shown(result(page, "rounding"))).toContain(`مبلغ ${ar("vt.tax")}`);
+  await expect(page.locator("section.results")).not.toContainText("VAT");
 });

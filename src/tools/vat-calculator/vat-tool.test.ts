@@ -132,7 +132,7 @@ describe("the Arabic page", () => {
 
   it("leaves its own default country out of a link, and decodes a link against it", () => {
     const ae = vatCodec("AE");
-    expect(vatCodec("GB")).toBe(codec);
+    expect(vatCodec("GB").encode({ ...codec.defaults, amount: 200 })).toBe("v=1&a=200");
     expect(ae.defaults.country).toBe("AE");
     expect(ae.encode({ ...ae.defaults, amount: 200 })).toBe("v=1&a=200");
     expect(decodeState("v=1&a=200", ae).state["country"]).toBe("AE");

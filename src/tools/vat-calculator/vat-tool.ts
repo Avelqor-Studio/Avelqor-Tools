@@ -158,21 +158,20 @@ export const STATE_KEYS = {
   currency: "c",
 } as const satisfies Record<keyof typeof FIELDS, string>;
 
-export const codec = defineUrlState(FIELDS, { stateKeys: STATE_KEYS, sensitiveKeys: [] });
-
-export type VatCodec = typeof codec;
-
 /**
- * The codec of a page whose default country is `country`: `codec` for the UK, else the same
- * fields with that country as the default, so a link leaves out the page's own default.
+ * The codec of a page whose default country is `country`, so a link leaves out the page's own
+ * default country.
  */
-export const vatCodec = (country: string): VatCodec =>
-  country === DEFAULTS.country
-    ? codec
-    : defineUrlState(
-        { ...FIELDS, country: stringField({ maxLength: 6, default: country }) },
-        { stateKeys: STATE_KEYS, sensitiveKeys: [] },
-      );
+export const vatCodec = (country: string) =>
+  defineUrlState(
+    { ...FIELDS, country: stringField({ maxLength: 6, default: country }) },
+    { stateKeys: STATE_KEYS, sensitiveKeys: [] },
+  );
+
+export type VatCodec = ReturnType<typeof vatCodec>;
+
+/** The English page's codec, with the UK as its default country. */
+export const codec = vatCodec(DEFAULTS.country);
 
 const COUNTRY = /^[A-Z]{2}$/;
 const RATE_TYPE = /^(standard|reduced-[1-9]|super-reduced|parking|zero)$/;
@@ -327,16 +326,21 @@ export function rateChoices(
 export const selectedRow = (rates: VatRates, draft: VatDraft): VatRow | undefined =>
   rates.rows.find((row) => row.country === draft["country"] && row.rateType === draft["rateType"]);
 
-/** "VAT" for a value added tax, else the tax's name without its note: "Consumption tax". */
-function taxShort(taxName: string | undefined): string {
-  if (taxName === undefined || taxName === "Value added tax") return "VAT";
+/**
+ * "VAT" in the page's language (`vt.tax`) for a value added tax or a custom rate, else the tax's
+ * name without its note: "Consumption tax".
+ */
+function taxShort(taxName: string | undefined, locale: Locale): string {
+  if (taxName === undefined || taxName === "Value added tax") return t("vt.tax", {}, locale);
   return taxName.replace(/\s*\(.*\)$/, "");
 }
 
 /** The tax's short name inside a sentence: "VAT", "consumption tax". */
-export const taxInline = (taxName: string | undefined): string => {
-  const short = taxShort(taxName);
-  return short === "VAT" ? short : short.charAt(0).toLowerCase() + short.slice(1);
+export const taxInline = (taxName: string | undefined, locale: Locale): string => {
+  const short = taxShort(taxName, locale);
+  return taxName === undefined || taxName === "Value added tax"
+    ? short
+    : short.charAt(0).toLowerCase() + short.slice(1);
 };
 
 // --- Results -------------------------------------------------------------------------------------
@@ -427,7 +431,7 @@ export function evaluate(draft: VatDraft, context: VatContext): VatOutcome {
 
   const result = calculateVat({ ...input, rate });
   const money = (value: number) => format.money(value, currency);
-  const tax = taxInline(taxName);
+  const tax = taxInline(taxName, locale);
   const shownRate = format.percent(rate);
   const items: SummaryItem[] = [
     {
@@ -438,7 +442,7 @@ export function evaluate(draft: VatDraft, context: VatContext): VatOutcome {
     },
     {
       key: "vat",
-      label: t("vt.result.vat", { tax: taxShort(taxName), rate: shownRate }, locale),
+      label: t("vt.result.vat", { tax: taxShort(taxName, locale), rate: shownRate }, locale),
       value: money(result.vat),
     },
     {

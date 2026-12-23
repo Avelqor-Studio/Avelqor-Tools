@@ -89,7 +89,7 @@ describe("the reviewed Arabic strings", () => {
     expect(needed.filter((key) => key.startsWith("gr."))).toEqual(["gr.error.whole"]);
     expect(count(/^ri\./)).toBe(21);
     expect(count(/^ci\./)).toBe(63);
-    expect(count(/^vt\./)).toBe(38);
+    expect(count(/^vt\./)).toBe(39);
     // The chrome, with the Arabic names of 23 tools (`toolName.*`): the English-only tools' and the
     // VAT calculator's, which the build asks for because every server string is chrome.
     expect(count(/^toolName\./)).toBe(23);

@@ -98,11 +98,12 @@
   const rates = $derived(loadedRates ?? data);
   const loaded = $derived(loadedRates !== null);
   const fallbackCurrency = $derived((data.rows[0]?.currency ?? "GBP") as CurrencyCode);
-  // A page in another locale keeps its own number format; English pages take the browser's.
+  // A translated page (one given its strings) keeps its own number format; English pages take
+  // the browser's.
   const formats = $derived(
     formatLocale === null
       ? contentFormatters(locale)
-      : toolFormatters(locale === i18nConfig.defaultLocale ? formatLocale : locale),
+      : toolFormatters(strings ? locale : formatLocale),
   );
   const plain = $derived(formats.number());
   // Percent units ("9.975" means 9.975 %), so "unit" and not "percent", which would print 997.5 %.
@@ -467,7 +468,7 @@
       {/if}
       {#if outcome.kind === "ok"}
         <p class="note" data-result="rounding">
-          {t("vt.rounding", { tax: taxInline(resultRow?.taxName) }, locale)}
+          {t("vt.rounding", { tax: taxInline(resultRow?.taxName, locale) }, locale)}
         </p>
       {/if}
     </Deferred>

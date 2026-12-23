@@ -6,6 +6,7 @@
   "vt.amount.add.hint": "The price before VAT.",
   "vt.amount.remove": "Gross amount (including VAT)",
   "vt.amount.remove.hint": "The price with VAT included.",
+  "vt.tax": "VAT",
   "vt.country": "Country",
   "vt.country.hint": "Tax: {tax}.",
   "vt.country.custom": "Custom rate (any other country)",

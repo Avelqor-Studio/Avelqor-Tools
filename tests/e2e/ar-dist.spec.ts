@@ -86,3 +86,23 @@ for (const file of arPages) {
     if (byline) for (const url of urls) expect(url).toBe(new URL(byline, SITE).href);
   });
 }
+
+test("no client chunk carries the Arabic rates text or the Arabic VAT strings", () => {
+  // Both are read on the server and passed to the island as props, never bundled. The rates
+  // data itself quotes official Arabic pages, so a phrase it also holds proves nothing.
+  const text = JSON.parse(readFileSync("src/tools/vat-calculator/dataset-text.ar.json", "utf8"));
+  const strings = JSON.parse(readFileSync("src/i18n/ui.vat.ar.json", "utf8"));
+  const data = readFileSync("src/data/tax-rates/rates.json", "utf8");
+  const arabic = [...Object.values(text.names), ...Object.values(strings)].filter(
+    (value): value is string => typeof value === "string" && !data.includes(value),
+  );
+  const chunks = readdirSync(join(DIST, "_astro")).filter((file) => file.endsWith(".js"));
+  expect(chunks.length).toBeGreaterThan(0);
+  for (const file of chunks) {
+    const code = readFileSync(join(DIST, "_astro", file), "utf8");
+    const found = arabic.filter(
+      (value) => /\p{Script=Arabic}{4}/u.test(value) && code.includes(value),
+    );
+    expect(found, file).toEqual([]);
+  }
+});
