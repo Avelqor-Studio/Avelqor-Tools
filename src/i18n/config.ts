@@ -47,9 +47,9 @@ export function isIndexableLocale(locale: Locale, config: I18nConfig = i18nConfi
  * object: islands import `i18nConfig`, which ships in the shared client chunk, and this list is
  * server-only (it cost every tool page about 58 B there).
  *
- * Empty: the Arabic ROI and compound interest pages are approved.
+ * The Arabic VAT calculator, until its review is approved.
  */
-export const NOINDEX_PAGES: readonly string[] = [];
+export const NOINDEX_PAGES: readonly string[] = ["/ar/vat-calculator/"];
 
 /** Whether the built page at `path` (root-relative) may be indexed (`NOINDEX_PAGES`). */
 export function isIndexablePath(path: string, pages: readonly string[] = NOINDEX_PAGES): boolean {

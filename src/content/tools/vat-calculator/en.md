@@ -4,7 +4,7 @@ description: "Add or remove VAT on any amount: the UK 20% rate or any country's 
 h1: "VAT Calculator"
 subtitle: "Add VAT to a net price or take it out of a gross price, at a country's official rate or at your own."
 primaryKeyword: "vat calculator"
-directAnswer: "To add VAT at the UK standard rate of {{result.uk.rate}}, multiply the net price by {{result.uk.multiplier}}, so {{result.add.net}} becomes {{result.add.gross}}. To remove VAT, divide the gross price by {{result.uk.multiplier}}, so {{result.remove.gross}} becomes {{result.remove.net}} again. This VAT calculator does both, at the rate of any country it lists or at a rate you enter."
+directAnswer: "To add VAT at the UK standard rate of {{result.vat.rate}}, multiply the net price by {{result.vat.multiplier}}, so {{result.add.net}} becomes {{result.add.gross}}. To remove VAT, divide the gross price by {{result.vat.multiplier}}, so {{result.remove.gross}} becomes {{result.remove.net}} again. This VAT calculator does both, at the rate of any country it lists or at a rate you enter."
 updated: 2026-12-14
 example:
   mode: "add"
@@ -17,9 +17,9 @@ workedExample:
     - label: "Calculation"
       value: "{{result.mode}}"
     - label: "Country"
-      value: "{{result.uk.country}}"
+      value: "{{result.vat.country}}"
     - label: "Rate"
-      value: "{{result.uk.rateLabel}}"
+      value: "{{result.vat.rateLabel}}"
     - label: "Net amount"
       value: "{{result.add.net}}"
   results:
@@ -35,11 +35,11 @@ workedExample:
       value: "{{result.remove.net}}"
 faq:
   - q: "How do I remove VAT from a price?"
-    a: "Divide the price including VAT by 1 plus the rate. At the UK standard rate of {{result.uk.rate}}, divide by {{result.uk.multiplier}}: {{result.remove.gross}} becomes {{result.remove.net}}, and the VAT in it is {{result.remove.vat}}. In the calculator, choose Remove VAT, enter the gross amount and read the net amount."
+    a: "Divide the price including VAT by 1 plus the rate. At the UK standard rate of {{result.vat.rate}}, divide by {{result.vat.multiplier}}: {{result.remove.gross}} becomes {{result.remove.net}}, and the VAT in it is {{result.remove.vat}}. In the calculator, choose Remove VAT, enter the gross amount and read the net amount."
   - q: "Why can't I just take the VAT rate off a price that includes VAT?"
-    a: "Because the rate is a percentage of the net price, not of the gross price. {{result.uk.rate}} of {{result.add.gross}} is {{result.mistake.off}}, which would leave {{result.mistake.wrong}}, but the net price was {{result.add.net}}. The VAT inside a gross price is the rate divided by 1 plus the rate: {{result.uk.fraction}} of the price at {{result.uk.rate}}, and {{result.uk.reducedFraction}} at {{result.uk.reduced}}."
+    a: "Because the rate is a percentage of the net price, not of the gross price. {{result.vat.rate}} of {{result.add.gross}} is {{result.mistake.off}}, which would leave {{result.mistake.wrong}}, but the net price was {{result.add.net}}. The VAT inside a gross price is the rate divided by 1 plus the rate: {{result.vat.fraction}} of the price at {{result.vat.rate}}, and {{result.vat.reducedFraction}} at {{result.vat.reduced}}."
   - q: "What are the VAT rates in the UK?"
-    a: "The standard rate is {{result.uk.rate}} and applies to most goods and services. The reduced rate of {{result.uk.reduced}} applies to some goods and services, for example children's car seats and home energy. The zero rate of {{result.uk.zero}} applies, for example, to most food and children's clothes. Some things are exempt from VAT, such as postage stamps and financial and property transactions. These are HM Revenue & Customs' rates on GOV.UK, checked {{result.sources.gbHmrc.checked}}."
+    a: "The standard rate is {{result.vat.rate}} and applies to most goods and services. The reduced rate of {{result.vat.reduced}} applies to some goods and services, for example children's car seats and home energy. The zero rate of {{result.vat.zero}} applies, for example, to most food and children's clothes. Some things are exempt from VAT, such as postage stamps and financial and property transactions. These are HM Revenue & Customs' rates on GOV.UK, checked {{result.sources.gbHmrc.checked}}."
   - q: "Which countries' VAT rates does the calculator have?"
     a: "{{result.countries}} countries: the {{result.euCountries}} EU member states and {{result.otherCount}} others ({{result.others}}). For Japan the tax is the consumption tax. Each rate comes from the country's tax authority, or for EU countries from the European Commission. For a country that is not listed, choose Custom rate and enter its rate."
   - q: "Where do the rates come from, and how up to date are they?"
@@ -50,7 +50,7 @@ faq:
     a: "No. There are no US rates here. In the United States, most states and municipalities charge a sales tax, each at its own percentages, and some items are taxed at a different rate or not at all. This page covers value added taxes only. You can still enter any percentage as a custom rate to add it to a price."
 ---
 
-A VAT calculator adds VAT to a price or takes it back out. At the UK standard rate of {{result.uk.rate}}, a net price of {{result.add.net}} comes to {{result.add.gross}} with {{result.add.vat}} of VAT, and a gross price of {{result.remove.gross}} holds {{result.remove.vat}} of VAT on a net price of {{result.remove.net}}.
+A VAT calculator adds VAT to a price or takes it back out. At the UK standard rate of {{result.vat.rate}}, a net price of {{result.add.net}} comes to {{result.add.gross}} with {{result.add.vat}} of VAT, and a gross price of {{result.remove.gross}} holds {{result.remove.vat}} of VAT on a net price of {{result.remove.net}}.
 
 ## How to use the calculator
 
@@ -67,12 +67,12 @@ Rates are stored exactly as their sources write them, with up to {{result.rateDe
 
 ## How to add VAT to a price
 
-With the rate written as a decimal (the UK standard rate of {{result.uk.rate}} is {{result.uk.decimal}}):
+With the rate written as a decimal (the UK standard rate of {{result.vat.rate}} is {{result.vat.decimal}}):
 
 - VAT = net price × rate
 - Gross price = net price × (1 + rate)
 
-At the UK standard rate, {{result.add.net}} × {{result.uk.multiplier}} = {{result.add.gross}}, of which {{result.add.vat}} is VAT.
+At the UK standard rate, {{result.add.net}} × {{result.vat.multiplier}} = {{result.add.gross}}, of which {{result.add.vat}} is VAT.
 
 ## Reverse VAT calculator: remove VAT from a price
 
@@ -81,9 +81,9 @@ Choose Remove VAT to use the calculator as a reverse VAT calculator: enter the p
 - Net price = gross price ÷ (1 + rate)
 - VAT = gross price × rate ÷ (1 + rate)
 
-So the VAT inside a gross price is the fraction rate ÷ (1 + rate) of it: {{result.uk.fraction}} at the UK standard rate of {{result.uk.rate}}, and {{result.uk.reducedFraction}} at the reduced rate of {{result.uk.reduced}}. From a gross price of {{result.remove.gross}}, the net price is {{result.remove.net}} at {{result.uk.rate}}, and {{result.reducedRemove.net}} at {{result.uk.reduced}}, with {{result.reducedRemove.vat}} of VAT.
+So the VAT inside a gross price is the fraction rate ÷ (1 + rate) of it: {{result.vat.fraction}} at the UK standard rate of {{result.vat.rate}}, and {{result.vat.reducedFraction}} at the reduced rate of {{result.vat.reduced}}. From a gross price of {{result.remove.gross}}, the net price is {{result.remove.net}} at {{result.vat.rate}}, and {{result.reducedRemove.net}} at {{result.vat.reduced}}, with {{result.reducedRemove.vat}} of VAT.
 
-**The common mistake: don't take {{result.uk.rate}} off the gross price.** The rate is a percentage of the net price. {{result.uk.rate}} of {{result.add.gross}} is {{result.mistake.off}}, and {{result.add.gross}} minus {{result.mistake.off}} is {{result.mistake.wrong}}, not the net price of {{result.add.net}}. Divide by {{result.uk.multiplier}} instead.
+**The common mistake: don't take {{result.vat.rate}} off the gross price.** The rate is a percentage of the net price. {{result.vat.rate}} of {{result.add.gross}} is {{result.mistake.off}}, and {{result.add.gross}} minus {{result.mistake.off}} is {{result.mistake.wrong}}, not the net price of {{result.add.net}}. Divide by {{result.vat.multiplier}} instead.
 
 ## Limits
 

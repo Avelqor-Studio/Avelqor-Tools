@@ -55,6 +55,7 @@ import takeHome from "./ui.takehome.en.json";
 import takeHomeAu from "./ui.takehome-au.en.json";
 import textCompare from "./ui.textcompare.en.json";
 import timeCard from "./ui.timecard.en.json";
+import arVat from "./ui.vat.ar.json";
 import vat from "./ui.vat.en.json";
 import wordCounter from "./ui.wordcounter.en.json";
 
@@ -94,7 +95,7 @@ const ALL_KEYS = [
  * Business pages', the ROI and compound interest calculators'.
  */
 const REVIEWED_AR = new Set(
-  [arClient, arServer, arMargin, arBreakEven, arRoi].flatMap((file) => Object.keys(file)),
+  [arClient, arServer, arMargin, arBreakEven, arRoi, arVat].flatMap((file) => Object.keys(file)),
 );
 
 const SITE = "https://tools.avelqor.com";
@@ -126,8 +127,8 @@ describe("locale config", () => {
     expect(isIndexableLocale("ar", { ...i18nConfig, noindex: ["ar"] })).toBe(false);
   });
 
-  it("indexes the Arabic ROI and compound interest pages now that they are approved", () => {
-    expect(NOINDEX_PAGES).toEqual([]);
+  it("indexes every approved Arabic page; only the Arabic VAT page may be held for review", () => {
+    for (const page of NOINDEX_PAGES) expect(page).toBe("/ar/vat-calculator/");
     const approved = ["/ar/roi-calculator/", "/ar/compound-interest-calculator/"];
     for (const page of approved) expect(isIndexablePath(page)).toBe(true);
     const pages = ["/ar/business/", "/ar/profit-margin-calculator/", "/ar/markup-calculator/"];
@@ -427,8 +428,9 @@ describe("VAT calculator strings", () => {
     const current = await import("./index");
     await import("./vat");
     expect(current.t("vt.mode.add")).toBe(vat["vt.mode.add"]);
-    // English only: no reviewed Arabic string yet.
-    expect(current.missingUiKeys("ar")).toContain("vt.mode.add");
+    // Reviewed in Arabic, read on the server only.
+    expect(current.missingUiKeys("ar")).not.toContain("vt.mode.add");
+    expect(current.t("vt.mode.add", {}, "ar")).toBe(arVat["vt.mode.add"]);
   });
 });
 
@@ -708,13 +710,14 @@ describe("Arabic dictionary files", () => {
     }
   });
 
-  it("are the chrome, loan, Business and ROI files, every value filled", () => {
+  it("are the chrome, loan, Business, ROI and VAT files, every value filled", () => {
     expect(files.toSorted()).toEqual([
       "ui.ar.json",
       "ui.breakeven.ar.json",
       "ui.margin.ar.json",
       "ui.roi.ar.json",
       "ui.server.ar.json",
+      "ui.vat.ar.json",
     ]);
     for (const file of files) {
       const values = Object.values(JSON.parse(readFileSync(`src/i18n/${file}`, "utf8")));
@@ -722,8 +725,8 @@ describe("Arabic dictionary files", () => {
     }
   });
 
-  it("translate every key of the Business and ROI dictionaries", () => {
-    for (const part of ["margin", "breakeven", "roi"]) {
+  it("translate every key of the Business, ROI and VAT dictionaries", () => {
+    for (const part of ["margin", "breakeven", "roi", "vat"]) {
       const keys = (locale: string) =>
         Object.keys(JSON.parse(readFileSync(`src/i18n/ui.${part}.${locale}.json`, "utf8")));
       expect(keys("ar"), part).toEqual(keys("en"));

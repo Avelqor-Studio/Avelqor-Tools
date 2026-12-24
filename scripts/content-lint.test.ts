@@ -471,7 +471,9 @@ describe("Arabic rules", () => {
     const business = ["markup", "OpenStax", "Rice University", "Business Queensland", "BDC", "SBA"];
     // The ROI and compound interest pages: ROI at its first mention, FV, the SEC's site.
     const finance = ["ROI", "FV", "Investor.gov"];
-    kept.push(...vendors, ...business, ...finance);
+    // The VAT page: VAT at its first mention, the rate sources' sites and short names.
+    const vat = ["VAT", "Your Europe", "GOV.UK", "ESTV", "TEDB", "Skatteetaten", "Skatturinn"];
+    kept.push(...vendors, ...business, ...finance, ...vat);
     expect(allowed.slice(2, 2 + kept.length)).toEqual(kept);
     expect(allowed.slice(2 + kept.length).every((entry) => /^[A-Z]{3}$/.test(entry))).toBe(true);
     expect(allowed).toContain("SAR");
@@ -506,6 +508,7 @@ directAnswer: "a"
       "src/i18n/ui.margin.ar.json",
       "src/i18n/ui.roi.ar.json",
       "src/i18n/ui.server.ar.json",
+      "src/i18n/ui.vat.ar.json",
     ]);
     expect(arUiStringFiles(`${ARABIC}/ui-valid`)).toEqual([`${ARABIC}/ui-valid/ui.ar.json`]);
   });

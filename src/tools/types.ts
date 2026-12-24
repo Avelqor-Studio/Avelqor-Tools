@@ -1,6 +1,6 @@
 // Node runs scripts/new-tool.ts against this file via type stripping: keep it to erasable
 // TypeScript syntax and `import type`.
-import type { Slugs } from "../i18n";
+import type { Locale, Slugs } from "../i18n";
 import type { ToolTileName } from "../tool-icons";
 import type { ToolIconName } from "./icons";
 
@@ -64,9 +64,10 @@ export interface ToolExample {
   /**
    * Calls logic.ts with the frontmatter `example` and returns its result object. Pure and
    * deterministic; checks the inputs it needs and throws, naming the key, when one is missing
-   * or of the wrong type.
+   * or of the wrong type. `locale` is the page locale (the default locale when left out), for a
+   * result that names things in words (a country, a date) rather than as a number or an input value.
    */
-  readonly compute: (inputs: ExampleInputs) => unknown;
+  readonly compute: (inputs: ExampleInputs, locale?: Locale) => unknown;
   /**
    * `Intl.NumberFormat` options per number path (`result.total`); plain `Intl` defaults for
    * paths not listed. The island formats the same values with the same options.

@@ -54,6 +54,14 @@ export const CUSTOM = "custom";
  */
 export const DEFAULTS = { mode: "add", amount: 100, country: "GB", rateType: "standard" } as const;
 
+/**
+ * The default country of a page locale, the one its worked example uses: the UAE on the Arabic
+ * page, the UK elsewhere. The page passes that country's rows to the island, which takes its
+ * default from them (vatCodec), so this map stays on the server.
+ */
+export const defaultCountry = (locale: Locale): string =>
+  locale === "ar" ? "AE" : DEFAULTS.country;
+
 /** A dataset row as the island needs it. */
 export type VatRow = Pick<
   TaxRate,
@@ -75,8 +83,20 @@ export interface VatRates {
   readonly sources: Readonly<Record<string, VatSource>>;
 }
 
-/** The national `vat` rows of the dataset (VAT only), optionally of one country. */
-export function vatRates(dataset: TaxRatesDataset, country?: string): VatRates {
+/** Translations of the dataset's English text, keyed by it (dataset-text.ts). */
+export interface DatasetText {
+  /** Tax names, rate labels and source authorities. */
+  readonly names: Readonly<Record<string, string>>;
+  /** Source page titles. */
+  readonly titles: Readonly<Record<string, string>>;
+}
+
+/**
+ * The national `vat` rows of the dataset (VAT only), optionally of one country. On a page in
+ * another locale, `text` translates the dataset's English text; a text it lacks stays as written.
+ */
+export function vatRates(dataset: TaxRatesDataset, country?: string, text?: DatasetText): VatRates {
+  const tr = (english: string) => text?.names[english] ?? english;
   const rows = dataset.rates
     .filter(
       (row) =>
@@ -87,11 +107,11 @@ export function vatRates(dataset: TaxRatesDataset, country?: string): VatRates {
     .map(
       (row): VatRow => ({
         country: row.country,
-        taxName: row.taxName,
+        taxName: tr(row.taxName),
         currency: row.currency,
         rateType: row.rateType,
         rate: row.rate,
-        ...(row.label === undefined ? {} : { label: row.label }),
+        ...(row.label === undefined ? {} : { label: tr(row.label) }),
         source: row.source,
         checked: row.checked,
         crossChecked: row.crossCheck !== undefined,
@@ -101,7 +121,14 @@ export function vatRates(dataset: TaxRatesDataset, country?: string): VatRates {
     [...new Set(rows.map((row) => row.source))].map((id) => {
       const source = dataset.sources[id];
       if (!source) throw new Error(`The tax rates dataset has no source "${id}"`);
-      return [id, { authority: source.authority, title: source.title, url: source.url }];
+      return [
+        id,
+        {
+          authority: tr(source.authority),
+          title: text?.titles[source.title] ?? source.title,
+          url: source.url,
+        },
+      ];
     }),
   );
   return { rows, sources };
@@ -131,7 +158,20 @@ export const STATE_KEYS = {
   currency: "c",
 } as const satisfies Record<keyof typeof FIELDS, string>;
 
-export const codec = defineUrlState(FIELDS, { stateKeys: STATE_KEYS, sensitiveKeys: [] });
+/**
+ * The codec of a page whose default country is `country`, so a link leaves out the page's own
+ * default country.
+ */
+export const vatCodec = (country: string) =>
+  defineUrlState(
+    { ...FIELDS, country: stringField({ maxLength: 6, default: country }) },
+    { stateKeys: STATE_KEYS, sensitiveKeys: [] },
+  );
+
+export type VatCodec = ReturnType<typeof vatCodec>;
+
+/** The English page's codec, with the UK as its default country. */
+export const codec = vatCodec(DEFAULTS.country);
 
 const COUNTRY = /^[A-Z]{2}$/;
 const RATE_TYPE = /^(standard|reduced-[1-9]|super-reduced|parking|zero)$/;
@@ -141,13 +181,16 @@ const RATE_TYPE = /^(standard|reduced-[1-9]|super-reduced|parking|zero)$/;
  * reported, like any unreadable value; a well-formed country or rate type that the dataset lacks is
  * kept, so the page can say so instead of showing another country's rate.
  */
-export function decodeState(hash: string): { state: VatDraft; replaced: boolean } {
-  const { state, issues } = codec.decode(hash);
+export function decodeState(
+  hash: string,
+  use: VatCodec = codec,
+): { state: VatDraft; replaced: boolean } {
+  const { state, issues } = use.decode(hash);
   const draft: VatDraft = { ...state };
   let replaced = issues.length > 0;
   const country = text(draft["country"]);
   if (country !== CUSTOM && !COUNTRY.test(country)) {
-    draft["country"] = DEFAULTS.country;
+    draft["country"] = use.defaults.country;
     replaced = true;
   }
   if (!RATE_TYPE.test(text(draft["rateType"]))) {
@@ -283,16 +326,21 @@ export function rateChoices(
 export const selectedRow = (rates: VatRates, draft: VatDraft): VatRow | undefined =>
   rates.rows.find((row) => row.country === draft["country"] && row.rateType === draft["rateType"]);
 
-/** "VAT" for a value added tax, else the tax's name without its note: "Consumption tax". */
-function taxShort(taxName: string | undefined): string {
-  if (taxName === undefined || taxName === "Value added tax") return "VAT";
+/**
+ * "VAT" in the page's language (`vt.tax`) for a value added tax or a custom rate, else the tax's
+ * name without its note: "Consumption tax".
+ */
+function taxShort(taxName: string | undefined, locale: Locale): string {
+  if (taxName === undefined || taxName === "Value added tax") return t("vt.tax", {}, locale);
   return taxName.replace(/\s*\(.*\)$/, "");
 }
 
 /** The tax's short name inside a sentence: "VAT", "consumption tax". */
-export const taxInline = (taxName: string | undefined): string => {
-  const short = taxShort(taxName);
-  return short === "VAT" ? short : short.charAt(0).toLowerCase() + short.slice(1);
+export const taxInline = (taxName: string | undefined, locale: Locale): string => {
+  const short = taxShort(taxName, locale);
+  return taxName === undefined || taxName === "Value added tax"
+    ? short
+    : short.charAt(0).toLowerCase() + short.slice(1);
 };
 
 // --- Results -------------------------------------------------------------------------------------
@@ -383,7 +431,7 @@ export function evaluate(draft: VatDraft, context: VatContext): VatOutcome {
 
   const result = calculateVat({ ...input, rate });
   const money = (value: number) => format.money(value, currency);
-  const tax = taxInline(taxName);
+  const tax = taxInline(taxName, locale);
   const shownRate = format.percent(rate);
   const items: SummaryItem[] = [
     {
@@ -394,7 +442,7 @@ export function evaluate(draft: VatDraft, context: VatContext): VatOutcome {
     },
     {
       key: "vat",
-      label: t("vt.result.vat", { tax: taxShort(taxName), rate: shownRate }, locale),
+      label: t("vt.result.vat", { tax: taxShort(taxName, locale), rate: shownRate }, locale),
       value: money(result.vat),
     },
     {

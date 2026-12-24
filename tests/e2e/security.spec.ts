@@ -2,6 +2,7 @@
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { THEME_SCRIPT_HASH } from "../../src/config/theme";
+import { isIndexablePath } from "../../src/i18n/config";
 import { expect, test } from "./helpers/fixtures";
 
 // every built page, served by the Pages runtime with the generated
@@ -55,10 +56,11 @@ function expectSec01(headers: Record<string, string>, where: string) {
     expect(permissions, where).toContain(`${feature}=()`);
   expect(permissions, where).not.toContain("clipboard-write");
   expect(permissions, where).not.toContain("web-share");
-  // Never set. Only *.pages.dev is noindex; this local host is not one of them.
+  // Never set. Only *.pages.dev, and a page held out of search until approved, are noindex;
+  // this local host is not one of them.
   expect(headers["cross-origin-opener-policy"], where).toBeUndefined();
   expect(headers["cross-origin-embedder-policy"], where).toBeUndefined();
-  expect(headers["x-robots-tag"], where).toBeUndefined();
+  expect(headers["x-robots-tag"], where).toBe(isIndexablePath(where) ? undefined : "noindex");
 }
 
 test("the build has pages to check", () => {

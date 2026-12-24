@@ -6,6 +6,7 @@ import en from "../../i18n/ui.en.json";
 import arMargin from "../../i18n/ui.margin.ar.json";
 import arRoi from "../../i18n/ui.roi.ar.json";
 import arServer from "../../i18n/ui.server.ar.json";
+import arVat from "../../i18n/ui.vat.ar.json";
 import {
   createRegistry,
   getHub,
@@ -57,7 +58,7 @@ describe("uiScope", () => {
 describe("the reviewed Arabic strings", () => {
   // Every published Arabic page is the chrome, the loan calculator (`ln`), a Business tool
   // (`pr`, `pm`, `mu`, `be` and the growth shell's `gr.error.whole`), or the ROI
-  // (`ri`) or compound interest (`ci`) calculator: the files hold exactly the keys the
+  // (`ri`), compound interest (`ci`) or VAT (`vt`) calculator: the files hold exactly the keys the
   // scoped gate asks for there, and no other.
   const published = siteRegistry.liveTools.filter((meta) => meta.slugs.ar !== undefined);
   const scope = uiScope(published, siteRegistry);
@@ -70,13 +71,14 @@ describe("the reviewed Arabic strings", () => {
       "markup-calculator",
       "profit-margin-calculator",
       "roi-calculator",
+      "vat-calculator",
     ]);
     expect(missingUiKeys("ar", undefined, scope)).toEqual([]);
   });
 
   it("hold no key those pages don't need", () => {
     const needed = missingUiKeys("ar", { en, ar: {} }, scope);
-    const reviewed = [arClient, arServer, arMargin, arBreakEven, arRoi].flatMap((file) =>
+    const reviewed = [arClient, arServer, arMargin, arBreakEven, arRoi, arVat].flatMap((file) =>
       Object.keys(file),
     );
     expect(reviewed.toSorted()).toEqual(needed.toSorted());
@@ -87,11 +89,11 @@ describe("the reviewed Arabic strings", () => {
     expect(needed.filter((key) => key.startsWith("gr."))).toEqual(["gr.error.whole"]);
     expect(count(/^ri\./)).toBe(21);
     expect(count(/^ci\./)).toBe(63);
-    // The chrome, with the Arabic names of the 23 English-only tools: the VAT calculator's, linked
-    // from the profit margin and markup pages, and the UK and Australian take-home pay
-    // calculators', which the build asks for because every server string is chrome.
+    expect(count(/^vt\./)).toBe(39);
+    // The chrome, with the Arabic names of 23 tools (`toolName.*`): the English-only tools' and the
+    // VAT calculator's, which the build asks for because every server string is chrome.
     expect(count(/^toolName\./)).toBe(23);
-    expect(count(/^(?!ln\.|pr\.|pm\.|mu\.|be\.|gr\.|ri\.|ci\.)/)).toBe(193);
+    expect(count(/^(?!ln\.|pr\.|pm\.|mu\.|be\.|gr\.|ri\.|ci\.|vt\.)/)).toBe(193);
   });
 });
 

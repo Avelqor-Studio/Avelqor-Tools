@@ -149,6 +149,7 @@ const TRACED = new Set([
   "/ar/business/",
   "/ar/roi-calculator/",
   "/ar/compound-interest-calculator/",
+  "/ar/vat-calculator/",
 ]);
 
 async function attach(testInfo: TestInfo, path: string, result: Recorded, released: number) {

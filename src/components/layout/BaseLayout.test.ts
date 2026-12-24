@@ -21,6 +21,7 @@ const ARABIC_TOOLS = [
   "break-even-calculator",
   "compound-interest",
   "roi-calculator",
+  "vat-calculator",
 ];
 const site = (locale: "en" | "ar") =>
   locale === "ar"

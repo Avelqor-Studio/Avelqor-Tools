@@ -310,17 +310,13 @@ for (const width of [360, 768, 1280] as const) {
       const related = page
         .locator("section", { has: page.getByRole("heading", { name: "أدوات ذات صلة" }) })
         .getByRole("link");
-      // The two Arabic siblings, then the VAT calculator, English only: its Arabic
-      // name, hreflang="en" and «(بالإنجليزية)».
+      // The two Arabic siblings, then the VAT calculator, all in Arabic.
       await expect(related).toHaveCount(3);
-      for (const link of (await related.all()).slice(0, 2)) {
+      for (const link of await related.all()) {
         await expect(link).toHaveAttribute("href", /^\/ar\//);
         await expect(link).not.toContainText("(بالإنجليزية)");
       }
-      const vat = related.nth(2);
-      await expect(vat).toHaveAttribute("href", "/vat-calculator/");
-      await expect(vat).toHaveAttribute("hreflang", "en");
-      await expect(vat).toContainText("حاسبة ضريبة القيمة المضافة (بالإنجليزية)");
+      await expect(related.nth(2)).toHaveAttribute("href", "/ar/vat-calculator/");
       expect(problems).toEqual([]);
     });
 
